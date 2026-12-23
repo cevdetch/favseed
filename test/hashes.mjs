@@ -1,5 +1,5 @@
-// CI compares this deterministic manifest on Linux, macOS and Windows, as well as
-// against the reviewed baseline. Updating that baseline is always explicit.
+// CI checks this deterministic manifest against the reviewed baseline on Linux, macOS and
+// Windows, so all three write the same bytes. Updating that baseline is always explicit.
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -56,13 +56,14 @@ try {
       `Updated test/bytes.json (${Object.keys(current.files).length} files); review size, accuracy and release version before committing.\n`,
     );
   } else {
-    process.stdout.write(json);
+    if (mode !== '--check') process.stdout.write(json);
     if (mode) {
       const report = formatDifferences(compareManifests(JSON.parse(readFileSync(baseline, 'utf8')), current));
       if (report)
         throw new Error(
           `Generated files differ from test/bytes.json:\n${report}\nReview size/accuracy before explicitly accepting with node test/hashes.mjs --write.`,
         );
+      process.stderr.write(`${Object.keys(current.files).length} files match test/bytes.json\n`);
       if (mode === '--release') {
         const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
         const message = checkReleasePolicy({ current, version, previous: previousRelease(root, version) });

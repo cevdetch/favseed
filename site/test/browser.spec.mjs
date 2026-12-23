@@ -120,60 +120,61 @@ test('production policy protects documents and workers while generation and prev
   expect(artifact.split('\n').every((line) => line.length <= 2000)).toBe(true);
 });
 
-test('head markup copies exact text with keyboard/touch feedback and rejection recovery', async ({
-  page,
-  isMobile,
-}) => {
-  await clipboardStub(page);
-  if (isMobile) await page.setViewportSize({ width: 320, height: 640 });
-  await page.goto('/');
-  const copy = page.getByRole('button', { name: 'Copy markup', exact: true });
-  await expect(copy).toBeHidden();
-  const markup = await generateHead(page);
-  const expected = await buildFiles({ input: fixture('tiles'), manifest: true, sizes: [32] });
-  expect(markup).toBe(expected.links.trim());
-  const zip = await page.locator('#zip').getAttribute('href');
-  await expect(copy).toBeVisible();
-  await expect(copy).toHaveAttribute('type', 'button');
-  await expect(page.locator('#copy-status')).toHaveAttribute('role', 'status');
-  await expect(page.locator('#copy-status')).toHaveAttribute('aria-atomic', 'true');
-  if (isMobile) await copy.tap();
-  else {
-    await copy.focus();
-    await page.keyboard.press('Enter');
-  }
-  await expect(copy).toBeDisabled();
-  if (!isMobile) {
-    await expect(copy).toBeFocused();
-    await page.keyboard.press('Enter'); // A second activation must not queue another write.
-  } else await copy.evaluate((button) => button.click());
-  expect(await page.evaluate(() => window.favseedClipboard.writes)).toEqual([markup]);
-  await page.evaluate(() => window.favseedClipboard.pending.shift().resolve());
-  await expect(page.locator('#copy-status')).toHaveText('Copied head markup.');
-  await expect(copy).toBeEnabled();
-  if (!isMobile) await expect(copy).toBeFocused();
-  await copy.click();
-  await expect(page.locator('#copy-status')).toHaveText('');
-  await page.evaluate(() =>
-    window.favseedClipboard.pending.shift().reject(new DOMException('Denied', 'NotAllowedError')),
-  );
-  await expect(page.locator('#copy-status')).toHaveText('Could not copy. Select and copy the markup below.');
-  await expect(copy).toBeEnabled();
-  await expect(page.locator('#links')).toHaveText(markup);
-  await expect(page.locator('#links link')).toHaveCount(0);
-  await expect(page.locator('#zip')).toHaveAttribute('href', zip);
-  await copy.click();
-  await page.evaluate(() => window.favseedClipboard.pending.shift().resolve());
-  await expect(page.locator('#copy-status')).toHaveText('Copied head markup.');
-  await generateHead(page);
-  await expect(page.locator('#copy-status')).toHaveText('');
-  if (isMobile) {
-    expect((await copy.boundingBox()).height).toBeGreaterThanOrEqual(44);
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
-    ).toBe(true);
-  }
-});
+test(
+  'head markup copies exact text with keyboard/touch feedback and rejection recovery',
+  { tag: '@mobile' },
+  async ({ page, isMobile }) => {
+    await clipboardStub(page);
+    if (isMobile) await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/');
+    const copy = page.getByRole('button', { name: 'Copy markup', exact: true });
+    await expect(copy).toBeHidden();
+    const markup = await generateHead(page);
+    const expected = await buildFiles({ input: fixture('tiles'), manifest: true, sizes: [32] });
+    expect(markup).toBe(expected.links.trim());
+    const zip = await page.locator('#zip').getAttribute('href');
+    await expect(copy).toBeVisible();
+    await expect(copy).toHaveAttribute('type', 'button');
+    await expect(page.locator('#copy-status')).toHaveAttribute('role', 'status');
+    await expect(page.locator('#copy-status')).toHaveAttribute('aria-atomic', 'true');
+    if (isMobile) await copy.tap();
+    else {
+      await copy.focus();
+      await page.keyboard.press('Enter');
+    }
+    await expect(copy).toBeDisabled();
+    if (!isMobile) {
+      await expect(copy).toBeFocused();
+      await page.keyboard.press('Enter'); // A second activation must not queue another write.
+    } else await copy.evaluate((button) => button.click());
+    expect(await page.evaluate(() => window.favseedClipboard.writes)).toEqual([markup]);
+    await page.evaluate(() => window.favseedClipboard.pending.shift().resolve());
+    await expect(page.locator('#copy-status')).toHaveText('Copied head markup.');
+    await expect(copy).toBeEnabled();
+    if (!isMobile) await expect(copy).toBeFocused();
+    await copy.click();
+    await expect(page.locator('#copy-status')).toHaveText('');
+    await page.evaluate(() =>
+      window.favseedClipboard.pending.shift().reject(new DOMException('Denied', 'NotAllowedError')),
+    );
+    await expect(page.locator('#copy-status')).toHaveText('Could not copy. Select and copy the markup below.');
+    await expect(copy).toBeEnabled();
+    await expect(page.locator('#links')).toHaveText(markup);
+    await expect(page.locator('#links link')).toHaveCount(0);
+    await expect(page.locator('#zip')).toHaveAttribute('href', zip);
+    await copy.click();
+    await page.evaluate(() => window.favseedClipboard.pending.shift().resolve());
+    await expect(page.locator('#copy-status')).toHaveText('Copied head markup.');
+    await generateHead(page);
+    await expect(page.locator('#copy-status')).toHaveText('');
+    if (isMobile) {
+      expect((await copy.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+      ).toBe(true);
+    }
+  },
+);
 
 for (const outcome of ['resolve', 'reject']) {
   test(`head markup ignores stale clipboard ${outcome} after new results`, async ({ page }) => {
@@ -214,7 +215,6 @@ test('head markup stays selectable with manual guidance when clipboard support i
 for (const compatibility of [false, true])
   test(`${compatibility ? 'compatibility' : 'threaded'} files and metadata match the CLI; archives, cache and page timers work`, async ({
     page,
-    isMobile,
   }) => {
     const errors = [];
     const images = new Set();
@@ -223,26 +223,8 @@ for (const compatibility of [false, true])
     });
     page.on('pageerror', (error) => errors.push(error.message));
     await checkPage(page, compatibility);
-    const selected = isMobile
-      ? cases.filter((item) =>
-          [
-            'small-mark/placement',
-            'aspect-wide/proportions',
-            'aspect-tall/proportions',
-            'aspect-percent/transparent',
-            'grid-1/precision',
-            'grid-tiny/precision',
-            'grid-fallback/precision',
-            'gradient/fast',
-            'tiles/max',
-            'gradient/quality60-default',
-            'transparent-aliases',
-            'custom-manifest',
-          ].includes(item.name),
-        )
-      : cases;
     let fileCount = 0;
-    for (const item of selected) {
+    for (const item of cases) {
       await test.step(item.name, async () => {
         const input = fixture(item.mark),
           original = await readFile(input, 'utf8');
@@ -276,7 +258,7 @@ for (const compatibility of [false, true])
     expect(errors).toEqual([]);
     expect(images.size, 'Only the selected image WASM downloads').toBe(1);
     expect([...images][0]).toContain(compatibility ? 'image.wasm32-wasip1-' : 'image.wasm32-wasi-');
-    console.log(`${test.info().project.name}: ${fileCount} files match native across ${selected.length} cases`);
+    console.log(`${test.info().project.name}: ${fileCount} files match native across ${cases.length} cases`);
   });
 
 test('site favicon metadata and actual ICO payload both declare48px', async ({ page }) => {
@@ -439,79 +421,78 @@ for (const compatibility of [false, true])
     expect(await worker.evaluate(() => globalThis.favseedMemoryGrew())).toBe(true);
   });
 
-test('form downloads match native and survive failed and cancelled builds', async ({
-  page,
-  isMobile,
-  browserName,
-  context,
-}) => {
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  if (isMobile) await page.setViewportSize({ width: 320, height: 640 });
-  await page.goto('/');
-  if (isMobile)
-    await page.evaluate(() => {
-      window.favseedTouches = 0;
-      document.addEventListener('touchstart', () => window.favseedTouches++);
-    });
-  await expect(page.locator('#cancel')).toBeHidden();
-  await page.locator('input[type=file]').setInputFiles(fixture('tiles'));
-  await page.locator('select[name=effort]').selectOption('fast');
-  const generate = page.getByRole('button', { name: 'Generate', exact: true });
-  if (isMobile) await generate.tap();
-  else await generate.click();
-  await expect(page.locator('output')).toHaveClass('good', { timeout: 90_000 });
-  await expect(page.locator('#result')).toBeVisible();
-  const expected = summary(await buildFiles({ input: fixture('tiles'), effort: 'fast', manifest: true }));
-  const actual = await downloads(page);
-  expect(actual).toEqual(expected.files);
-  if (browserName === 'chromium') {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    const copy = page.getByRole('button', { name: 'Copy markup', exact: true });
-    if (isMobile) await copy.tap();
-    else await copy.click();
-    await expect(page.locator('#copy-status')).toHaveText('Copied head markup.');
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(expected.links.trim());
-  }
-  const downloadEvent = page.waitForEvent('download');
-  if (isMobile) await page.locator('#zip').tap();
-  else await page.locator('#zip').click();
-  const download = await downloadEvent;
-  expect(download.suggestedFilename()).toBe('favseed.zip');
-  const zip = await readFile(await download.path());
-  expect(zip.readUInt32LE(0)).toBe(0x04034b50);
-  const url = await page.locator('#zip').getAttribute('href');
-  await page.locator('input[name=bg]').fill('#ffffff80');
-  await generate.click();
-  await expect(page.locator('output')).toHaveClass('bad');
-  await expect(generate).toBeEnabled();
-  await expect(page.locator('#zip')).toHaveAttribute('href', url);
-  await page.locator('input[name=bg]').fill('#000000');
-  await page.locator('input[name=padding]').fill('20');
-  await page.locator('select[name=effort]').selectOption('max');
-  await generate.click();
-  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
-  await expect(page.locator('output')).toHaveText('Cancelled.');
-  const zipBytes = () =>
-    page.evaluate(async () => (await (await fetch(document.getElementById('zip').href)).arrayBuffer()).byteLength);
-  // The previous set stays, unless the cancelled search had already shown its quick set.
-  if ((await page.locator('#result').getAttribute('data-set')) === 'final') {
-    await expect(page.locator('#zip')).toHaveAttribute('href', url);
-    expect(await zipBytes()).toBe(zip.length);
-  } else expect(await zipBytes()).toBeGreaterThan(100);
-  if (isMobile) {
-    const layout = await page.evaluate(() => ({
-      width: document.documentElement.scrollWidth,
-      viewport: document.documentElement.clientWidth,
-    }));
-    expect(layout.width).toBeLessThanOrEqual(layout.viewport);
-    expect(await page.evaluate(() => window.favseedTouches)).toBeGreaterThan(0);
-    for (const control of ['button[type=submit]', '#zip']) {
-      expect((await page.locator(control).boundingBox()).height).toBeGreaterThanOrEqual(44);
+test(
+  'form downloads match native and survive failed and cancelled builds',
+  { tag: '@mobile' },
+  async ({ page, isMobile, browserName, context }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    if (isMobile) await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/');
+    if (isMobile)
+      await page.evaluate(() => {
+        window.favseedTouches = 0;
+        document.addEventListener('touchstart', () => window.favseedTouches++);
+      });
+    await expect(page.locator('#cancel')).toBeHidden();
+    await page.locator('input[type=file]').setInputFiles(fixture('tiles'));
+    await page.locator('select[name=effort]').selectOption('fast');
+    const generate = page.getByRole('button', { name: 'Generate', exact: true });
+    if (isMobile) await generate.tap();
+    else await generate.click();
+    await expect(page.locator('output')).toHaveClass('good', { timeout: 90_000 });
+    await expect(page.locator('#result')).toBeVisible();
+    const expected = summary(await buildFiles({ input: fixture('tiles'), effort: 'fast', manifest: true }));
+    const actual = await downloads(page);
+    expect(actual).toEqual(expected.files);
+    if (browserName === 'chromium') {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+      const copy = page.getByRole('button', { name: 'Copy markup', exact: true });
+      if (isMobile) await copy.tap();
+      else await copy.click();
+      await expect(page.locator('#copy-status')).toHaveText('Copied head markup.');
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(expected.links.trim());
     }
-  }
-  expect(errors).toEqual([]);
-});
+    const downloadEvent = page.waitForEvent('download');
+    if (isMobile) await page.locator('#zip').tap();
+    else await page.locator('#zip').click();
+    const download = await downloadEvent;
+    expect(download.suggestedFilename()).toBe('favseed.zip');
+    const zip = await readFile(await download.path());
+    expect(zip.readUInt32LE(0)).toBe(0x04034b50);
+    const url = await page.locator('#zip').getAttribute('href');
+    await page.locator('input[name=bg]').fill('#ffffff80');
+    await generate.click();
+    await expect(page.locator('output')).toHaveClass('bad');
+    await expect(generate).toBeEnabled();
+    await expect(page.locator('#zip')).toHaveAttribute('href', url);
+    await page.locator('input[name=bg]').fill('#000000');
+    await page.locator('input[name=padding]').fill('20');
+    await page.locator('select[name=effort]').selectOption('max');
+    await generate.click();
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await expect(page.locator('output')).toHaveText('Cancelled.');
+    const zipBytes = () =>
+      page.evaluate(async () => (await (await fetch(document.getElementById('zip').href)).arrayBuffer()).byteLength);
+    // The previous set stays, unless the cancelled search had already shown its quick set.
+    if ((await page.locator('#result').getAttribute('data-set')) === 'final') {
+      await expect(page.locator('#zip')).toHaveAttribute('href', url);
+      expect(await zipBytes()).toBe(zip.length);
+    } else expect(await zipBytes()).toBeGreaterThan(100);
+    if (isMobile) {
+      const layout = await page.evaluate(() => ({
+        width: document.documentElement.scrollWidth,
+        viewport: document.documentElement.clientWidth,
+      }));
+      expect(layout.width).toBeLessThanOrEqual(layout.viewport);
+      expect(await page.evaluate(() => window.favseedTouches)).toBeGreaterThan(0);
+      for (const control of ['button[type=submit]', '#zip']) {
+        expect((await page.locator(control).boundingBox()).height).toBeGreaterThanOrEqual(44);
+      }
+    }
+    expect(errors).toEqual([]);
+  },
+);
 
 test('pinned settings default to Auto, gate the palette and match native', async ({ page }) => {
   await page.goto('/');

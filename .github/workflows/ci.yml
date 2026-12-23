@@ -12,8 +12,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Runner images are pinned, so an image flip never arrives inside an unrelated change.
 jobs:
-  lint:
+  checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -24,114 +25,77 @@ jobs:
       - run: bun --bun run format:check
       - run: bun --bun run lint
       - run: bun run check:package
+      # The workflows themselves: template injection, over-broad permissions, unpinned actions.
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.30.1
+          advanced-security: false
 
   linux:
-    # Pinned, not ubuntu-latest, so an image flip never arrives inside an unrelated change.
+    # Every suite, under Bun and under Node, with the reference tools the other systems skip.
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          # Nothing here pushes, so skip the credential helper.
           persist-credentials: false
-
       - uses: $/.github/actions/setup
-
-      # icoutils is here for one reason: so the ICO-equivalence test runs instead of skipping.
-      # It is not a dependency of the tool; favseed writes the 22-byte container itself.
-      - name: System packages
-        run: sudo apt-get update && sudo apt-get install -y icoutils
-
-      # A pinned release tarball, not `cargo install`, which takes minutes. The engine's
-      # render test compares against this binary, the same resvg the engine bundles.
-      - name: resvg (the reference the engine's render test compares against)
+      # icotool checks the ICO container and resvg the engine's rendering; without them those
+      # tests skip. A pinned resvg release, because `cargo install` takes minutes.
+      - name: icotool and resvg
         run: |
           set -euo pipefail
+          sudo apt-get update && sudo apt-get install -y icoutils
           curl -fsSL -o /tmp/resvg.tar.gz \
             "https://github.com/linebender/resvg/releases/download/v0.49.0/resvg-linux-x86_64.tar.gz"
           sudo tar -xzf /tmp/resvg.tar.gz -C /usr/local/bin resvg
           sudo chmod +x /usr/local/bin/resvg
-
-      # Bun runs the tests; the suites that spawn `node` need the real Node, so not `bun --bun`
-      # (it points `node` at Bun). The node-compat job runs the whole root suite under Node.
+      # Not `bun --bun`, which points `node` at Bun: some suites spawn the real Node.
       - run: bun run test
-      - run: node test/hashes.mjs --check > hashes-linux.txt
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: hashes-linux
-          path: hashes-linux.txt
-
-  macos:
-    # Apple Silicon: the engine's darwin-arm64 binary, the whole suite.
-    runs-on: macos-15
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: $/.github/actions/setup
-      - run: bun run test
-      - run: node test/hashes.mjs --check > hashes-macos.txt
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: hashes-macos
-          path: hashes-macos.txt
-
-  windows:
-    # Pinned like the Linux and macOS jobs, so an image flip never arrives inside an unrelated change.
-    runs-on: windows-2025
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: $/.github/actions/setup
-      - run: bun run test
-      # bash, not PowerShell: the file must hold the bytes the script printed, LF endings
-      # included, or the comparison below fails on line endings alone.
-      - run: node test/hashes.mjs --check > hashes-windows.txt
-        shell: bash
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: hashes-windows
-          path: hashes-windows.txt
-
-  same-bytes:
-    # The engine's claim: one SVG gives the same bytes on every platform.
-    needs: [linux, macos, windows]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: hashes-*
-          merge-multiple: true
-      - run: diff hashes-linux.txt hashes-macos.txt && diff hashes-linux.txt hashes-windows.txt
-
-  astro:
-    # Install the tarball as an external consumer: static/dev/Node SSR, not hook stubs.
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: $/.github/actions/setup
+      - run: bun run test:node
+      # Installs the packed tarball as an external consumer: static, dev and Node SSR.
       - run: bun run test:astro
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
+      - run: node test/hashes.mjs --check
+
+  windows:
+    # The published package runs on Node, so the other systems run the suite there. The hash
+    # check holds every system to the same committed bytes.
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+      - run: bun run test:node
+      - run: node test/hashes.mjs --check
+
+  macos:
+    # Only on main: nothing in the code is specific to macOS, and its runners are often busy.
+    # It proves the Apple Silicon engine before a release.
+    if: github.event_name == 'push'
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+      - run: bun run test:node
+      - run: node test/hashes.mjs --check
 
   site:
-    # The website imports lib/core.mjs by path, so a change to the shared half can break it
-    # without touching site/. Build it and run the real pipeline in a headless browser.
+    # The website imports lib/core.mjs by path, so a change there can break it. CDP covers what
+    # Playwright cannot: nested-worker cleanup and the back/forward cache.
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-          # Full history: the sitemap's lastmod is each page's last commit, and a shallow clone
-          # would leave every date out.
+          # Full history: the sitemap's lastmod is each page's last commit.
           fetch-depth: 0
       - uses: $/.github/actions/setup
       - run: bun --filter favseed-site test
@@ -143,66 +107,28 @@ jobs:
           CHROME: google-chrome
 
   browsers:
-    # Playwright covers the other engines and mobile emulation. Keep CDP above for
-    # Chromium-specific nested-worker cleanup and back/forward-cache checks.
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - project: chromium
-            engine: chromium
-          - project: firefox
-            engine: firefox
-          - project: webkit
-            engine: webkit
-          - project: mobile-chrome
-            engine: chromium
-          - project: mobile-webkit
-            engine: webkit
+        engine: [chromium, firefox, webkit]
     env:
-      BROWSER_PROJECT: ${{ matrix.project }}
-      BROWSER_ENGINE: ${{ matrix.engine }}
+      ENGINE: ${{ matrix.engine }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup
-      - run: bunx playwright install --with-deps "$BROWSER_ENGINE"
+      - run: bunx playwright install --with-deps "$ENGINE"
         working-directory: site
       - run: bun --filter favseed-site build
-      - run: bun --filter favseed-site test:browser --project="$BROWSER_PROJECT"
+      # The desktop project and, where there is one, the engine's phone project.
+      - run: bunx playwright test --project="$ENGINE*"
+        working-directory: site
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: browser-failure-${{ matrix.project }}
+          name: browser-failure-${{ matrix.engine }}
           path: site/test-results/
           retention-days: 3
-
-  workflows:
-    # Static analysis of the workflows themselves: template injection, over-broad
-    # permissions, unpinned actions. zizmor's own version is pinned like every other tool.
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
-        with:
-          version: 1.30.1
-          advanced-security: false
-
-  node-compat:
-    # The published package runs on Node; development runs on Bun. Run the whole root suite
-    # under Node's own test runner so a Bun-only assumption cannot slip in.
-    needs: linux
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: $/.github/actions/setup
-      - run: bun run test:node
