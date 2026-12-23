@@ -191,8 +191,11 @@ test.describe('offline', () => {
     try {
       writeFileSync(swFile, next);
       writeFileSync(versionFile, JSON.stringify({ engine: 'next', version: 'next' }));
+      let reloads = 0;
+      page.on('load', () => reloads++);
       await page.locator('select[name=effort]').selectOption('fast');
       await generate(page);
+      expect(reloads, 'the page reloaded under the new worker').toBe(1);
       // The sibling never asked for the new worker, but has it now.
       await expect
         .poll(() => sibling.evaluate(() => navigator.serviceWorker.controller?.scriptURL), { timeout: 30_000 })

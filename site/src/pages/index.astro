@@ -465,7 +465,7 @@ const outputs = [
         warnings.replaceChildren();
         warnings.hidden = true;
         try {
-          const { buildInBrowser } = await load();
+          const { buildInBrowser, dispose } = await load();
           controller.signal.throwIfAborted();
           const source = await pending;
           const t0 = performance.now();
@@ -532,10 +532,20 @@ const outputs = [
               const timer = setTimeout(() => {
                 leave();
                 run(source, name, 'stale');
-              }, 10_000);
+                // Chromium can stall a takeover until this build's first request, then never answer that
+                // request: when the new worker does arrive, start the build again under it.
+                const fallback = active;
+                const restart = () => {
+                  if (active === fallback && resume()) location.reload();
+                };
+                sw.addEventListener('controllerchange', restart, { once: true });
+              }, 3000); // a takeover that does not stall needs about 0.1 s
               controller.signal.addEventListener('abort', cancelled, { once: true });
               updating = true;
               sw.addEventListener('controllerchange', reload, { once: true });
+              // A request the old worker loses as it stops would hold the new one back for good, so the
+              // engine this page is still loading goes first. The build after the reload loads its own.
+              dispose();
               check.apply();
               held = true;
               return;
