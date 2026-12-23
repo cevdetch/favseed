@@ -28,7 +28,7 @@ libwebp (WebP encoding) and the JPEG XL decoder. `bench/wasm-engine/slim.patch`,
 
 | File | Change |
 |---|---|
-| Cargo.toml | drops libavif, mozjpeg-sys, both libwebp-sys, jxl, moxcms and bytemuck |
+| Cargo.toml | drops libavif, mozjpeg-sys, both libwebp-sys, jxl, moxcms and bytemuck, and num_cpus, which WASM builds never call |
 | src/avif.rs | keeps `AvifConfig`/`ChromaSubsampling`; `encode_avif_inner` errors |
 | src/jpeg.rs | lossy path (the `image` crate's own encoder) kept; mozjpeg lossless errors |
 | src/lib.rs | `mod jxl`/`mod jxl_hdr` removed; the files stay on disk, uncompiled |
@@ -50,9 +50,11 @@ Raw bytes, then Node's zlib at gzip 9 and Brotli 11:
 |---|---:|---:|---:|
 | threaded, published 1.15.0 | 10,322,976 | 3,488,533 | 2,481,262 |
 | threaded, published 1.16.0 | 12,210,498 | 4,173,498 | 2,953,703 |
-| threaded, slim 1.16.0 (vendored) | 5,722,390 | 2,044,471 | 1,460,499 |
+| threaded, slim 1.16.0 | 5,722,390 | 2,044,471 | 1,460,499 |
+| threaded, slim 1.16.1 (vendored) | 5,665,417 | 2,064,007 | 1,474,702 |
 | compatibility, vendored 1.15.0 | 10,285,192 | 3,463,405 | 2,470,599 |
-| compatibility, slim 1.16.0 (vendored) | 5,653,958 | 2,009,857 | 1,436,532 |
+| compatibility, slim 1.16.0 | 5,653,958 | 2,009,857 | 1,436,532 |
+| compatibility, slim 1.16.1 (vendored) | 5,589,358 | 2,031,288 | 1,451,031 |
 
 See `docs/DECISIONS.md` (decision 31) for the full writeup, parity totals and browser timing.
 
@@ -63,7 +65,7 @@ Rebuild on Linux x64 with Rust 1.99.0 (`b940084d7`, 2026-09-28), the `wasm32-was
 under `share/wasi-sysroot/lib/wasm32-wasip1-threads`; the threaded build fails early if that
 directory is missing). Download these reviewed archives:
 
-- [Image source a57319b7506405d991696459830f1a0e60cc88bf](https://codeload.github.com/Brooooooklyn/Image/tar.gz/a57319b7506405d991696459830f1a0e60cc88bf)
+- [Image source 773a49fd2ede28d08081a30c1b126f775ac0fd05](https://codeload.github.com/Brooooooklyn/Image/tar.gz/773a49fd2ede28d08081a30c1b126f775ac0fd05)
 - [WASI SDK 33.0 Linux x64](https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-33/wasi-sdk-33.0-x86_64-linux.tar.gz)
 
 ```sh
@@ -80,9 +82,9 @@ Actions tab) makes the same check, without `--write`, on a clean runner.
 
 **If the source archive's hash stops matching.** codeload.github.com generates tarballs on
 request, and GitHub has changed their bytes before without changing the tree inside. The commit
-is the real pin. Clone `Brooooooklyn/Image`, check out `a57319b7506405d991696459830f1a0e60cc88bf`,
+is the real pin. Clone `Brooooooklyn/Image`, check out `773a49fd2ede28d08081a30c1b126f775ac0fd05`,
 make the archive with `git archive --format=tar.gz
---prefix=Image-a57319b7506405d991696459830f1a0e60cc88bf/ a57319b7506405d991696459830f1a0e60cc88bf`,
+--prefix=Image-773a49fd2ede28d08081a30c1b126f775ac0fd05/ 773a49fd2ede28d08081a30c1b126f775ac0fd05`,
 put its hash in `build.mjs` in place of the old one, and run the build with `--write`. The
 diff under `site/vendor/image/` must then be the one `sourceArchiveSha256` line in `build.json`:
 every artifact identical is what shows the new archive holds the same source.

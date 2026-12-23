@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { benchmarkPath } from '../path.mjs';
 import { compareEngines, loadImage } from './parity.mjs';
 
-const revision = 'a57319b7506405d991696459830f1a0e60cc88bf';
+const revision = '773a49fd2ede28d08081a30c1b126f775ac0fd05';
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const defaultCargoHome = join(homedir(), '.cargo');
 // Cargo's standard home is trusted; custom homes obey the same physical path
@@ -29,7 +29,7 @@ const cargoHome =
     ? defaultCargoHome
     : benchmarkPath(process.env.CARGO_HOME);
 const archives = [
-  { path: benchmarkPath(process.argv[2]), sha: '40489c6d73249797aa8efb0ff029b94c8ec269b33c8f72ff759714f611e608e1' },
+  { path: benchmarkPath(process.argv[2]), sha: '6c0f01ecf6ab4e8278431a24214d6f59f2acae9b9f6d70804938ccfd00b962c3' },
   { path: benchmarkPath(process.argv[3]), sha: '0ba8b5bfaeb2adf3f29bab5841d76cf5318ab8e1642ea195f88baba1abd47bce' },
 ];
 if (process.argv.length > 5 || (process.argv[4] && process.argv[4] !== '--write'))
@@ -45,7 +45,7 @@ const destination = fileURLToPath(new URL('../../site/vendor/image/', import.met
 
 // Both loaders start at 1024 pages (64 MiB) of growable memory. A module whose link-time floor
 // (static data plus the 16 MiB stack) exceeds that would fail to instantiate, so the build reads
-// each module's memory import rather than trusting the setting. The image 1.16.0 engines import
+// each module's memory import rather than trusting the setting. The image 1.16.1 engines import
 // 993 (threaded) and 992 (compatibility) pages; the published threaded 1.16.0 module imports 1012.
 const initialPages = 1024;
 // One engine per mode. The threaded one is built as upstream's CI builds it (default features, so

@@ -91,7 +91,7 @@ test('worker requests retain the document decision to disable threads', async ()
 test('WASI tuning accepts only the pinned loader and refuses unexpected defaults', () => {
   const id = fileURLToPath(new URL('../vendor/image/image.wasi-browser.js', import.meta.url));
   const source = readFileSync(id, 'utf8');
-  // The build already sets initial: 1024 (image 1.16.0 needs at least 993 pages threaded,
+  // The build already sets initial: 1024 (image 1.16.1 needs at least 993 pages threaded,
   // 992 compatibility; see build.json), so the plugin no longer rewrites memory at all.
   assert.ok(source.includes('initial: 1024'));
   const plugin = wasiRuntime();

@@ -899,6 +899,13 @@ This supersedes decision 30's "not shipped here" status for the slim-engine find
 recorded: the comparison that ran against the published 1.15.0 build and reported it as a
 follow-up now ships, rebuilt against the 1.16.0 source.
 
+**Image 1.16.1 (2026-12-23).** The upgrade moves the renderer from resvg 0.49 to 0.50 and changes
+none of the 78 files in `test/bytes.json`. Both engines were rebuilt from its source: 7,200 of
+7,200 cases identical to native 1.16.1 on each, still 993 (threaded) and 992 (compatibility)
+minimum pages. The threaded engine is 5,665,417 bytes raw and 1,474,702 over Brotli 11, the
+compatibility engine 5,589,358 and 1,451,031: 1 % smaller raw and 1 % larger to download. The
+patch now also drops `num_cpus`, which only native builds call.
+
 ### 32. Android shortcuts show less than the safe zone; this site's icons pad for them
 
 **Two Android paths, measured on one phone.** A Pixel 9 Pro (GrapheneOS, Android 17), the
