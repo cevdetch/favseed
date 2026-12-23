@@ -9,6 +9,22 @@ pipeline change) are minor at minimum, never patch.** Downstream users diff thes
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-23
+
+### Changed
+
+- The image engine, `@napi-rs/image`, is pinned at 1.16.1, which renders with resvg 0.50. None of
+  the files favseed's own tests compare changed. An SVG that uses one of the features resvg fixed
+  can give different icons: filters (`feDropShadow`, `feFlood` and `feDisplacementMap`, and
+  regions relative to the element), `currentColor`, patterns with fractional tile sizes, and
+  `<style>` blocks that contain an XML comment. The build cache misses once after the upgrade.
+- The website's two image engines are rebuilt from the 1.16.1 source.
+
+### Fixed
+
+- The website finishes the build when a deploy replaces the image engine under an open tab. In
+  Chromium it could stay on "Building…" until the page was reloaded.
+
 ## [1.0.1] - 2026-11-22
 
 The first release on npm, and the package 1.0.0 was: 1.0.0 was withdrawn from npm the day it

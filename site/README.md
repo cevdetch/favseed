@@ -69,8 +69,8 @@ regenerated card before committing it. The site build copies the committed PNG.
 ## One engine and identical output
 
 The browser imports the same `lib/core.mjs`, `lib/config.mjs`, `lib/engine.mjs`, and
-`lib/pipeline.mjs` as the CLI. The host adapters inject native `@napi-rs/image` 1.16.0, or a
-browser build of the same 1.16.0 source with the codecs favseed never calls removed
+`lib/pipeline.mjs` as the CLI. The host adapters inject native `@napi-rs/image` 1.16.1, or a
+browser build of the same 1.16.1 source with the codecs favseed never calls removed
 ([bench/wasm-engine](../bench/wasm-engine/README.md)), the shared rebuilt Google Zopfli WASM,
 SVGO, and a deflate decoder.
 Matching self-contained source and normalized options produce identical files, links, and placement.
@@ -179,7 +179,7 @@ Vite keeps JavaScript chunks external even when they fall below its inlining thr
 Other hosts must apply the security headers too; the local browser harnesses test the production
 policy. After deployment, verify the actual document and worker response headers on Cloudflare.
 
-`build/wasi-runtime.mjs` verifies both vendored image 1.16.0 engines' artifact hashes and the
+`build/wasi-runtime.mjs` verifies both vendored image 1.16.1 engines' artifact hashes and the
 image/runtime package versions at build start, and caps the threaded loader's spare worker
 preload. Initial memory is set when the engines are built (`bench/wasm-engine`), not rewritten
 here; the pool cap is still a build-time transform. It rejects a changed package version, loader

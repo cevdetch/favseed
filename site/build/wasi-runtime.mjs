@@ -1,4 +1,4 @@
-// image 1.16.0 needs at least 993 WASM pages threaded, 992 compatibility (bench/wasm-engine's
+// image 1.16.1 needs at least 993 WASM pages threaded, 992 compatibility (bench/wasm-engine's
 // native-parity harness). Both loaders are already built with initial: 1024 and a growable
 // maximum (napi.wasm.threadlessInitialMemory and its threaded counterpart; see build.json), so
 // this plugin no longer touches memory. Cap spare preloaded workers, leaving emnapi's four

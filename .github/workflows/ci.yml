@@ -47,7 +47,8 @@ jobs:
           set -euo pipefail
           sudo apt-get update && sudo apt-get install -y icoutils
           curl -fsSL -o /tmp/resvg.tar.gz \
-            "https://github.com/linebender/resvg/releases/download/v0.49.0/resvg-linux-x86_64.tar.gz"
+            "https://github.com/linebender/resvg/releases/download/v0.50.0/resvg-linux-x86_64.tar.gz"
+          echo "5d1c9ffd43c82fb802d92cef8100055c612cd3e248d5a787c20079293a456e21  /tmp/resvg.tar.gz" | sha256sum -c
           sudo tar -xzf /tmp/resvg.tar.gz -C /usr/local/bin resvg
           sudo chmod +x /usr/local/bin/resvg
       # Not `bun --bun`, which points `node` at Bun: some suites spawn the real Node.
