@@ -1,9 +1,7 @@
 {
   // Astro is an optional peerDependency (package.json's peerDependenciesMeta) so a CLI-only
-  // install is not nagged about it; knip's own reference to it in astro/index.mjs is then
-  // correctly "referenced", not unused, and must not fail the build the way an unused
-  // dependency does.
-  "rules": { "optionalPeerDependencies": "warn" },
+  // install is not nagged about it. astro/index.mjs does import it, which is what this rule reports.
+  "rules": { "optionalPeerDependencies": "off" },
   // The structured-data builders every cevdet.ch site installs as one shared copy. The site
   // uses a few of them; the copy is replaced whole on each install, never trimmed here.
   "ignoreIssues": { "site/src/lib/structured-data.ts": ["exports", "types"] },
@@ -20,13 +18,7 @@
       "ignoreDependencies": ["@playwright/test", "@astrojs/node"]
     },
     "site": {
-      "entry": [
-        "src/pages/**/*.astro",
-        "src/content.config.mjs",
-        "src/lib/engine-worker.mjs",
-        "test/*.mjs",
-        "headers.mjs"
-      ],
+      "entry": ["src/pages/**/*.astro", "src/lib/engine-worker.mjs", "test/*.mjs", "headers.mjs"],
       "project": ["src/**/*.{mjs,ts,astro}", "test/**/*.mjs"],
       // buffer is the polyfill engine-worker.mjs installs as globalThis.Buffer for the
       // compatibility build; nothing imports it by name, so knip cannot see it is used.
