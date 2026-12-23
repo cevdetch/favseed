@@ -1,6 +1,6 @@
 // Run the browser self-check in headless Chromium and report what it printed.
 //
-//   node test/cdp-check.mjs            # serves dist/ itself
+//   bun test/cdp-check.mjs             # serves dist/ itself
 //
 // Two things this does that `chromium --dump-dom` cannot. It waits for the page to finish
 // (dump-dom snapshots at the load event, before the WASM codecs are even fetched, so it always

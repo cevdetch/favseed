@@ -22,7 +22,7 @@ export default defineConfig({
     serviceWorkers: 'block',
   },
   webServer: {
-    command: 'node test/serve.mjs',
+    command: 'bun test/serve.mjs',
     url: 'http://127.0.0.1:4175/check',
     timeout: 10_000,
     reuseExistingServer: false,

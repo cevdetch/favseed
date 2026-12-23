@@ -57,7 +57,7 @@ jobs:
       - run: bun run test:astro
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
-      - run: node test/hashes.mjs --check
+      - run: bun test/hashes.mjs --check
 
   windows:
     # The published package runs on Node, so the other systems run the suite there. The hash
@@ -70,7 +70,7 @@ jobs:
           persist-credentials: false
       - uses: $/.github/actions/setup
       - run: bun run test:node
-      - run: node test/hashes.mjs --check
+      - run: bun test/hashes.mjs --check
 
   macos:
     # Only on main: nothing in the code is specific to macOS, and its runners are often busy.
@@ -84,7 +84,7 @@ jobs:
           persist-credentials: false
       - uses: $/.github/actions/setup
       - run: bun run test:node
-      - run: node test/hashes.mjs --check
+      - run: bun test/hashes.mjs --check
 
   site:
     # The website imports lib/core.mjs by path, so a change there can break it. CDP covers what
@@ -102,7 +102,7 @@ jobs:
       - run: bun --filter favseed-site build
       - run: bun --filter favseed-site test:dist
       # The runner image ships Google Chrome, not a `chromium` binary.
-      - run: node site/test/cdp-check.mjs
+      - run: bun site/test/cdp-check.mjs
         env:
           CHROME: google-chrome
 

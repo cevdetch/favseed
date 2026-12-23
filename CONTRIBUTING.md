@@ -24,8 +24,8 @@ node bench/bench.mjs --write   # regenerate docs/BENCHMARKS.md
 ```
 
 Run the root suite with plain `bun run test`, not `bun --bun run test`: under `--bun` the `node`
-on PATH is Bun and 26 tests that spawn real Node fail. It needs Node 24 on PATH. `test:astro` runs
-under `node --test` because Bun times out on it and caches the config its in-process builds change.
+on PATH is Bun and 12 tests that spawn real Node fail. It needs Node 24 on PATH, and so does
+`test:astro`, whose Astro builds run under Node.
 `bun run test:node` runs the same suite under Node, as the published package does; CI runs both on
 Linux, and Node alone on Windows and macOS. Follow-up: revisit once these suites pass under `--bun`.
 
