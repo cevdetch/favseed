@@ -78,7 +78,8 @@
     "access": "public"
   },
   "scripts": {
-    "test": "bun test test/run.test.mjs test/engine.test.mjs test/pipeline.test.mjs test/config.test.mjs test/vite.test.mjs test/security.test.mjs test/zopfli.test.mjs test/svg-precision.test.mjs test/astro-middleware.test.mjs test/lazy-loading.test.mjs test/astro-dev.test.mjs test/bytes.test.mjs test/write-failures.test.mjs test/bench-corpus.test.mjs test/bench-metrics.test.mjs test/bench-wasm-parity.test.mjs test/bench-compare.test.mjs test/quality.test.mjs test/resolve.test.mjs test/docs.test.mjs",
+    "test": "bun test ./test --path-ignore-patterns '**/astro.test.mjs'",
+    "test:node": "node --test 'test/!(astro).test.mjs'",
     "test:astro": "node --test test/astro.test.mjs",
     "bench": "bun bench/bench.mjs",
     "lint": "oxlint . && knip",
@@ -95,7 +96,7 @@
     "@gfx/zopfli": "1.0.15",
     "@types/node": "^26.6.6",
     "knip": "6.56.2",
-    "oxfmt": "0.78.0",
+    "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "publint": "0.3.25",
     "typescript": "7.0.2",

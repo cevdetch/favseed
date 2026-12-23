@@ -17,7 +17,9 @@ updates:
       - dependency-name: '@napi-rs/wasm-runtime'
 
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/setup
     schedule:
       interval: weekly
     cooldown:
