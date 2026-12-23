@@ -26,8 +26,8 @@ node bench/bench.mjs --write   # regenerate docs/BENCHMARKS.md
 Run the root suite with plain `bun run test`, not `bun --bun run test`: under `--bun` the `node`
 on PATH is Bun and 26 tests that spawn real Node fail. It needs Node 24 on PATH. `test:astro` runs
 under `node --test` because Bun times out on it and caches the config its in-process builds change.
-The `node-compat` CI job runs the whole root suite under Node. Follow-up: revisit once these suites
-pass under `--bun`.
+`bun run test:node` runs the same suite under Node, as the published package does; CI runs both on
+Linux, and Node alone on Windows and macOS. Follow-up: revisit once these suites pass under `--bun`.
 
 TypeScript is a pinned root development dependency. `bun run test` always runs the config and
 Vite option type checks; a missing compiler fails instead of skipping them.
@@ -56,8 +56,8 @@ The default effort keeps each raster's smallest encode that passes the accuracy 
 it with Zopfli at 15 iterations; `--effort fast` skips both, `--effort max` tries every candidate
 and runs 120 iterations.
 
-CI compares generated files with `test/bytes.json` and compares the same manifest across
-Linux, macOS and Windows. It records filenames, sizes, SHA-256 hashes and installed
+CI compares generated files with `test/bytes.json` on Linux and Windows for every pull request, and
+on macOS too after a merge to `main`. The manifest records filenames, sizes, SHA-256 hashes and installed
 image/SVGO versions plus the bundled Zopfli build identity. The default profile covers the
 eleven positive SVG fixtures with a manifest at the default effort; two fixtures also cover
 `effort: 'max'`. This is sampled coverage, not a guarantee for every input or option.

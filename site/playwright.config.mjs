@@ -31,7 +31,8 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
     { name: 'webkit', use: { ...devices['Desktop Safari'] } },
-    { name: 'mobile-chrome', use: { ...devices['Pixel 7'] } },
-    { name: 'mobile-webkit', use: { ...devices['iPhone 13'] } },
+    // The same engines on a phone: only the tests that tap or measure a narrow layout.
+    { name: 'chromium-mobile', grep: /@mobile/, use: { ...devices['Pixel 7'] } },
+    { name: 'webkit-mobile', grep: /@mobile/, use: { ...devices['iPhone 13'] } },
   ],
 });

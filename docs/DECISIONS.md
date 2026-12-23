@@ -571,7 +571,7 @@ SHA-256, so a rebuilt binary invalidates cached sets.
 
 The floor is `@napi-rs/image >= 1.13.0`, and the pin is exact: below 1.13.0 the package links
 GPL code, and any release can change output bytes. CI builds every fixture on Linux, macOS and
-Windows and fails if any file differs by a byte between them.
+Windows and fails if any file differs by a byte from `test/bytes.json`.
 
 ### 27. The engine finishes the raster jobs one at a time
 
