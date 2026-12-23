@@ -57,6 +57,12 @@ export default defineConfig({
               vite: { server: { headers: developmentHeaders } },
             });
         },
+        // The only preload list is the pipeline chunk, imported in the same step, and its one static
+        // import, already on the page: leaving it out saves bytes and costs no round trip. Set here
+        // because Astro overrides `vite.build.modulePreload`.
+        'astro:build:setup': ({ vite }) => {
+          vite.build.modulePreload = { polyfill: false, resolveDependencies: () => [] };
+        },
         // Hashed build assets never change under the same name; everything else is revalidated.
         'astro:build:done': async ({ dir }) => {
           await writeFile(new URL('_headers', dir), productionHeaders);
