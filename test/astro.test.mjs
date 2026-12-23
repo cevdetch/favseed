@@ -55,14 +55,14 @@ const get = (origin, path, options) => fetch(origin + path, { signal: AbortSigna
 const snapshot = async (dir) => {
   try {
     return await Promise.all(
-      (await readdir(dir)).sort().map(async (name) => [name, hash(await readFile(join(dir, name)))]),
+      (await readdir(dir)).toSorted().map(async (name) => [name, hash(await readFile(join(dir, name)))]),
     );
   } catch (error) {
     if (error.code === 'ENOENT') return null;
     throw error;
   }
 };
-const slots = async (p) => (await readdir(p.cache)).filter((name) => /^[a-f0-9]{64}$/.test(name)).sort();
+const slots = async (p) => (await readdir(p.cache)).filter((name) => /^[a-f0-9]{64}$/.test(name)).toSorted();
 const generated = ['apple-touch-icon.png', 'favicon.ico', 'icon-48.png', 'icon.svg', 'site.webmanifest'];
 const checkHead = (html, present = true) => {
   for (const name of ['favicon.ico', 'icon.svg', 'apple-touch-icon.png', 'site.webmanifest']) {
@@ -611,7 +611,7 @@ describe('installed Astro integration', { concurrency: false, timeout: 240000 },
       assert.equal(response.status, 207);
       assert.equal(response.headers.get('x-fixture'), 'stream');
       assert.equal(response.headers.get('content-length'), null);
-      assert.deepEqual(response.headers.getSetCookie().sort(), ['first=one; Path=/', 'second=two; Path=/']);
+      assert.deepEqual(response.headers.getSetCookie().toSorted(), ['first=one; Path=/', 'second=two; Path=/']);
       const reader = response.body.getReader(),
         decoder = new TextDecoder();
       let prefix = '';

@@ -38,7 +38,7 @@ after(() => rmSync(scratch, { recursive: true, force: true }));
 const tree = (root) =>
   Object.fromEntries(
     readdirSync(root)
-      .sort()
+      .toSorted()
       .map((name) => {
         const path = join(root, name),
           stat = lstatSync(path);

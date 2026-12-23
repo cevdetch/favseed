@@ -31,10 +31,10 @@ let loading;
 const load = (parentThreaded) => {
   if (loading) return loading;
   const threaded = checkCapabilities() && parentThreaded !== false;
-  const image = threaded
+  const module = threaded
     ? import('../../vendor/image/image.wasi-browser.js')
     : import('../../vendor/image/image.wasip1-browser.js');
-  return (loading = image
+  return (loading = module
     .then((image) =>
       createEngine({
         image,

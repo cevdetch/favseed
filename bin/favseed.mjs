@@ -271,7 +271,7 @@ const publishSet = (set, out) => {
       }
     } catch (error) {
       const restorationErrors = [];
-      for (const entry of touched.reverse()) {
+      for (const entry of touched.toReversed()) {
         try {
           if (entry.existed) renameSync(entry.backup, entry.target);
           else rmSync(entry.target, { force: true });

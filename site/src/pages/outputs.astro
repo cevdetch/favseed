@@ -14,7 +14,7 @@ const lede =
 
 const marks = manifest.profiles.default.marks;
 const range = (file) => {
-  const sizes = marks.map((mark) => manifest.files[`default/${mark}/${file}`].bytes).sort((a, b) => a - b);
+  const sizes = marks.map((mark) => manifest.files[`default/${mark}/${file}`].bytes).toSorted((a, b) => a - b);
   const n = (value) => value.toLocaleString('en-GB');
   if (sizes[0] === sizes.at(-1)) return `${n(sizes[0])} B`;
   return `${n(sizes[0])}–${n(sizes.at(-1))} B, median ${n(sizes[(sizes.length - 1) >> 1])}`;

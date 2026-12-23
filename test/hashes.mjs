@@ -39,7 +39,7 @@ try {
       const out = join(dir, profile, mark);
       const input = fileURLToPath(new URL(`./fixtures/${mark}.svg`, import.meta.url));
       const result = await build({ ...options, input, out });
-      for (const file of [...result.files].sort()) {
+      for (const file of [...result.files].toSorted()) {
         const bytes = readFileSync(join(out, file));
         current.files[`${profile}/${mark}/${file}`] = {
           bytes: bytes.length,

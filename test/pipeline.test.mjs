@@ -358,7 +358,7 @@ describe('buildSet', () => {
       /raster failed/,
     );
     assert.deepEqual(
-      finished.sort((a, b) => a - b),
+      finished.toSorted((a, b) => a - b),
       [48, 192, 512],
     );
   });

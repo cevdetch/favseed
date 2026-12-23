@@ -34,7 +34,7 @@ try {
   const output = fileURLToPath(new URL('../../lib/zopfli.wasm', import.meta.url));
   const sources = readdirSync(source)
     .filter((name) => name.endsWith('.c') && !name.endsWith('_bin.c'))
-    .sort();
+    .toSorted();
   execFileSync(
     'clang',
     [

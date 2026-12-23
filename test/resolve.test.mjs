@@ -26,8 +26,7 @@ test('does not throw on an unresolved var() inside a comment', () => {
 });
 
 test('still throws on an unresolved var() outside a comment', () => {
-  const svg =
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1">' + '<!-- prose --><rect fill="var(--y)"/></svg>';
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><!-- prose --><rect fill="var(--y)"/></svg>';
   assert.throws(() => resolveVars(svg), /unresolved var\(--y\)/);
 });
 

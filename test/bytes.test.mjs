@@ -34,8 +34,8 @@ describe('byte manifest comparison', () => {
     const before = manifest(),
       after = manifest();
     validateManifest(before);
-    after.engines = Object.fromEntries(Object.entries(after.engines).reverse());
-    after.files = Object.fromEntries(Object.entries(after.files).reverse());
+    after.engines = Object.fromEntries(Object.entries(after.engines).toReversed());
+    after.files = Object.fromEntries(Object.entries(after.files).toReversed());
     assert.equal(formatDifferences(compareManifests(before, after)), '');
   });
 
