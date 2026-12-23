@@ -14,6 +14,7 @@ const { entry, entries } = Astro.props;
 const { Content } = await render(entry);
 const { title, description, heading, label, lede } = entry.data;
 ---
+
 <Doc
   {title}
   {description}

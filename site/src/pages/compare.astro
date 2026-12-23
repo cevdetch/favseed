@@ -16,15 +16,17 @@ import {
 } from '../../../bench/compare/lib.mjs';
 
 const title = 'favseed vs favicons, Vite PWA and RealFaviconGenerator - favseed';
-const description =
-  `favseed next to favicons, astro-favicons, Vite PWA and RealFaviconGenerator on ${results.inputs.length} SVGs: features, files, bytes, build time and accuracy, with every source.`;
+const description = `favseed next to favicons, astro-favicons, Vite PWA and RealFaviconGenerator on ${results.inputs.length} SVGs: features, files, bytes, build time and accuracy, with every source.`;
 
 // The versions whose source files the feature table links; a run of any other version fails the build.
 const checked = {
   favicons: { favicons: '7.3.1' },
   'astro-favicons': { 'astro-favicons': '3.1.8', favilib: '1.0.5' },
   'vite-pwa': { '@vite-pwa/assets-generator': '2.0.0' },
-  realfavicon: { '@realfavicongenerator/generate-favicon': '0.9.0', '@realfavicongenerator/image-adapter-node': '0.9.0' },
+  realfavicon: {
+    '@realfavicongenerator/generate-favicon': '0.9.0',
+    '@realfavicongenerator/image-adapter-node': '0.9.0',
+  },
 };
 for (const [id, versions] of Object.entries(checked)) {
   const ran = results.tools.find((tool) => tool.id === id)?.versions;
@@ -68,12 +70,13 @@ const pairBytes = (id: string) => S(id).like.bytes[192] + S(id).like.bytes[512];
 const toolOf = (id: string) => tools.find((entry) => entry.id === id);
 const favseed = toolOf('favseed');
 const startup = (id: string) => startupImages(toolOf(id).fileNames).count;
-const tiles = (id: string) =>
-  toolOf(id).fileNames.filter((name) => name.startsWith('mstile-')).length;
+const tiles = (id: string) => toolOf(id).fileNames.filter((name) => name.startsWith('mstile-')).length;
 const mostFiles = tools.toSorted((a, b) => S(b.id).files.max - S(a.id).files.max)[0];
 const fastest = others.toSorted((a, b) => time(a.id) - time(b.id))[0];
 const smallestPair = others.toSorted((a, b) => pairBytes(a.id) - pairBytes(b.id))[0];
-const lowestSharp = tools.toSorted((a, b) => S(a.id).like.sharp.pass / S(a.id).like.sharp.scored - S(b.id).like.sharp.pass / S(b.id).like.sharp.scored)[0];
+const lowestSharp = tools.toSorted(
+  (a, b) => S(a.id).like.sharp.pass / S(a.id).like.sharp.scored - S(b.id).like.sharp.pass / S(b.id).like.sharp.scored,
+)[0];
 const coldLongest = others.every((tool) => S(tool.id).coldMs < S('favseed').coldMs);
 const misses = favseedMisses(rows, ACCURACY_PCT);
 const varRows = rows.filter((row) => row.usesVar);
@@ -388,7 +391,9 @@ const strengths = [
     'fast as favseed.',
   `${the(smallestPair.id).replace(/^t/, 'T')} writes the smallest pair of the other four, ` +
     `${n(pairBytes(smallestPair.id))} bytes` +
-    (smallestPair.id === 'vite-pwa' ? `, with a ${a(`${vite}src/api/defaults.ts#L14-L17`, 'sharp encode at quality 60')}` : '') +
+    (smallestPair.id === 'vite-pwa'
+      ? `, with a ${a(`${vite}src/api/defaults.ts#L14-L17`, 'sharp encode at quality 60')}`
+      : '') +
     `; favseed’s pair is ${((pairBytes('favseed') / pairBytes(smallestPair.id)) * 100).toFixed(1)}% of its size.`,
   list(
     others
@@ -407,36 +412,69 @@ const lede =
   'favseed next to four other favicon generators: what each one does, from its own source files, and what each one ' +
   `wrote for the same ${rows.length} SVG files in one benchmark run. Results depend on the input.`;
 ---
+
 <Doc {title} {description} heading="Compare" label="Compare" {lede} articleType="Article">
   <section>
     <h2 id="what-this-compares">What this compares</h2>
-    <p>On {date}, favseed’s comparison benchmark built the same {rows.length} SVG files with favseed and four other
+    <p>
+      On {date}, favseed’s comparison benchmark built the same {rows.length} SVG files with favseed and four other
       favicon generators, each with its own defaults: {fixtures} of favseed’s test fixtures and {open} openly licensed
-      icons from published icon sets. It counted the files each tool writes and their bytes, timed each build, and scored
-      a transparent 192 and 512 px PNG from each tool against the source.</p>
+      icons from published icon sets. It counted the files each tool writes and their bytes, timed each build, and
+      scored a transparent 192 and 512 px PNG from each tool against the source.
+    </p>
     <div>
       <table>
-        <thead><tr><th>Tool</th><th>Version</th><th>Run as</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Version</th>
+            <th>Run as</th>
+          </tr>
+        </thead>
         <tbody>
-          {tools.map((tool) => (<tr><td>{NAME[tool.id]}</td><td>{versionOf(tool)}</td><td set:html={runAs[tool.id]} /></tr>))}
+          {tools.map((tool) => (
+            <tr>
+              <td>{NAME[tool.id]}</td>
+              <td>{versionOf(tool)}</td>
+              <td set:html={runAs[tool.id]} />
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
-    <p>Results depend on the input. A mark with more gradients or finer detail, another machine or another power
-      setting gives other numbers, and these marks are one corpus among many. The benchmark’s
-      report, <a href={report}>bench/compare/README.md</a>, has the method, every default as run, the timing rules
-      and the results for each input.</p>
+    <p>
+      Results depend on the input. A mark with more gradients or finer detail, another machine or another power setting
+      gives other numbers, and these marks are one corpus among many. The benchmark’s report,{' '}
+      <a href={report}>bench/compare/README.md</a>, has the method, every default as run, the timing rules and the
+      results for each input.
+    </p>
   </section>
 
   <section>
     <h2 id="features">Features</h2>
-    <p>Each cell links its source: the tool’s own files at the version the benchmark ran, the npm download figures,
-      or the benchmark’s report. “Not checked” means no source was read for that cell.</p>
+    <p>
+      Each cell links its source: the tool’s own files at the version the benchmark ran, the npm download figures, or
+      the benchmark’s report. “Not checked” means no source was read for that cell.
+    </p>
     <div>
       <table>
-        <thead><tr><th>Feature</th>{tools.map((tool) => (<th>{NAME[tool.id]}</th>))}</tr></thead>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            {tools.map((tool) => (
+              <th>{NAME[tool.id]}</th>
+            ))}
+          </tr>
+        </thead>
         <tbody>
-          {features.map(([feature, cells]) => (<tr><td>{feature}</td>{cells.map((cell) => (<td set:html={cell} />))}</tr>))}
+          {features.map(([feature, cells]) => (
+            <tr>
+              <td>{feature}</td>
+              {cells.map((cell) => (
+                <td set:html={cell} />
+              ))}
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
@@ -447,11 +485,31 @@ const lede =
     <p set:html={wholeIntro} />
     <div>
       <table>
-        <thead><tr><th>Tool</th><th>Files</th><th>PNG+ICO bytes</th><th>SVG bytes</th><th>Other bytes</th><th>ms per input</th><th>Cold ms</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Files</th>
+            <th>PNG+ICO bytes</th>
+            <th>SVG bytes</th>
+            <th>Other bytes</th>
+            <th>ms per input</th>
+            <th>Cold ms</th>
+          </tr>
+        </thead>
         <tbody>
           {tools.map((tool) => {
             const t = S(tool.id);
-            return (<tr><td>{NAME[tool.id]}</td><td>{t.files.max}</td><td>{n(t.rasterBytes)}</td><td>{n(t.svgBytes)}</td><td>{n(t.otherBytes)}</td><td>{n(time(tool.id))}</td><td>{n(t.coldMs)}</td></tr>);
+            return (
+              <tr>
+                <td>{NAME[tool.id]}</td>
+                <td>{t.files.max}</td>
+                <td>{n(t.rasterBytes)}</td>
+                <td>{n(t.svgBytes)}</td>
+                <td>{n(t.otherBytes)}</td>
+                <td>{n(time(tool.id))}</td>
+                <td>{n(t.coldMs)}</td>
+              </tr>
+            );
           })}
         </tbody>
       </table>
@@ -464,11 +522,29 @@ const lede =
     <p set:html={likeIntro} />
     <div>
       <table>
-        <thead><tr><th>Tool</th><th>192 px bytes</th><th>512 px bytes</th><th>Both</th><th>Pass, resvg</th><th>Pass, sharp</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>192 px bytes</th>
+            <th>512 px bytes</th>
+            <th>Both</th>
+            <th>Pass, resvg</th>
+            <th>Pass, sharp</th>
+          </tr>
+        </thead>
         <tbody>
           {tools.map((tool) => {
             const l = S(tool.id).like;
-            return (<tr><td>{NAME[tool.id]}</td><td>{n(l.bytes[192])}</td><td>{n(l.bytes[512])}</td><td>{n(pairBytes(tool.id))}</td><td>{resvgCell(tool.id)}</td><td>{ratio(l.sharp)}</td></tr>);
+            return (
+              <tr>
+                <td>{NAME[tool.id]}</td>
+                <td>{n(l.bytes[192])}</td>
+                <td>{n(l.bytes[512])}</td>
+                <td>{n(pairBytes(tool.id))}</td>
+                <td>{resvgCell(tool.id)}</td>
+                <td>{ratio(l.sharp)}</td>
+              </tr>
+            );
           })}
         </tbody>
       </table>
@@ -482,7 +558,9 @@ const lede =
     <h2 id="where-favseed-is-slower-or-does-less">Where favseed is slower or does less</h2>
     <p set:html={speedIntro} />
     <ul>
-      {speed.map((line) => (<li set:html={line} />))}
+      {speed.map((line) => (
+        <li set:html={line} />
+      ))}
     </ul>
     <p set:html={cold} />
     <p>favseed needs Node 24 or newer, where favicons asks for 20.0.0 and the Vite PWA assets generator for 20.19.0.</p>
@@ -493,7 +571,9 @@ const lede =
   <section>
     <h2 id="what-the-others-do-well">What the others do well</h2>
     <ul>
-      {strengths.map((line) => (<li set:html={line} />))}
+      {strengths.map((line) => (
+        <li set:html={line} />
+      ))}
     </ul>
   </section>
 
@@ -503,7 +583,9 @@ const lede =
     <pre>{`bun install
 node bench/corpus/fetch.mjs
 node bench/compare/run.mjs --install --reps ${results.reps} --write`}</pre>
-    <p>The <a href={`${report}#reproduce`}>report’s Reproduce section</a> names the exact favseed code and the
-      pinned versions the run used.</p>
+    <p>
+      The <a href={`${report}#reproduce`}>report’s Reproduce section</a> names the exact favseed code and the pinned
+      versions the run used.
+    </p>
   </section>
 </Doc>
