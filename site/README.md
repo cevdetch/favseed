@@ -15,7 +15,7 @@ with the home page and a 200.
 To apply by hand in the Cloudflare Pages dashboard (not applied by this repository):
 
 - Cloudflare Pages build command: `bun --filter favseed-site build`
-- Cloudflare Pages environment variable: `BUN_VERSION=1.4.5`
+- Cloudflare Pages environment variable: `BUN_VERSION=1.5.0`
 
 The build ends by linting the built HTML with [deadhead](https://deadhead.cevdet.ch/). A
 harmful finding fails the build, and with it the Pages deployment; deprecated and unnecessary
@@ -206,7 +206,7 @@ From the repository root:
 bun --filter favseed-site test
 bun --filter favseed-site build
 bun --filter favseed-site test:dist
-node site/test/cdp-check.mjs
+bun site/test/cdp-check.mjs
 ```
 
 `test:dist` reads the built `dist/`: every indexable page has its own title, 120 to 160

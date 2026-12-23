@@ -54,7 +54,7 @@ never executed.
    | Build command | `bun --filter favseed-site build` |
    | Build output directory | `site/dist` |
    | Environment variable | `NODE_VERSION` = `24` |
-   | Environment variable | `BUN_VERSION` = `1.4.5` |
+   | Environment variable | `BUN_VERSION` = `1.5.0` |
 
    Pages installs with Bun when it finds `bun.lock`, and `BUN_VERSION` pins the version. Then **Custom domains → Set up a
    domain**: `favseed.cevdet.ch`. The site writes its own `_headers`.

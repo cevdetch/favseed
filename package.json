@@ -78,9 +78,9 @@
     "access": "public"
   },
   "scripts": {
-    "test": "bun test ./test --path-ignore-patterns '**/astro.test.mjs'",
+    "test": "bun test --timeout 60000 ./test --path-ignore-patterns '**/astro.test.mjs'",
     "test:node": "node --test 'test/!(astro).test.mjs'",
-    "test:astro": "node --test test/astro.test.mjs",
+    "test:astro": "bun test --timeout 240000 ./test/astro.test.mjs",
     "bench": "bun bench/bench.mjs",
     "lint": "oxlint . && knip",
     "format": "oxfmt .",
@@ -117,5 +117,5 @@
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.5.0"
 }
