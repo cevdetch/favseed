@@ -60,33 +60,50 @@ const graph = serializeJsonLd(
   ),
 );
 ---
+
 <Page {title} {description}>
-<Fragment slot="head">
-  <script type="application/ld+json" set:html={graph} />
-  {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
-</Fragment>
-<header>
-  <nav aria-label="Breadcrumb" class="crumbs">
-    <ol>
-      {trail.map(([href, name], index) =>
-        index < trail.length - 1 ? <li><a href={href}>{name}</a></li> : <li aria-current="page">{name}</li>,
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={graph} />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+  </Fragment>
+  <header>
+    <nav aria-label="Breadcrumb" class="crumbs">
+      <ol>
+        {trail.map(([href, name], index) =>
+          index < trail.length - 1 ? (
+            <li>
+              <a href={href}>{name}</a>
+            </li>
+          ) : (
+            <li aria-current="page">{name}</li>
+          ),
+        )}
+      </ol>
+    </nav>
+    <h1>{heading}</h1>
+    <p>{lede}</p>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  {pager && (pager.prev || pager.next) && (
+    <nav aria-label="Pages in this section" class="pager">
+      {pager.prev ? (
+        <a href={pager.prev[0]} rel="prev">
+          ← {pager.prev[1]}
+        </a>
+      ) : (
+        <span />
       )}
-    </ol>
-  </nav>
-  <h1>{heading}</h1>
-  <p>{lede}</p>
-</header>
-
-<main>
-  <slot />
-</main>
-
-{pager && (pager.prev || pager.next) && (
-  <nav aria-label="Pages in this section" class="pager">
-    {pager.prev ? <a href={pager.prev[0]} rel="prev">← {pager.prev[1]}</a> : <span />}
-    {pager.next && <a href={pager.next[0]} rel="next">{pager.next[1]} →</a>}
-  </nav>
-)}
+      {pager.next && (
+        <a href={pager.next[0]} rel="next">
+          {pager.next[1]} →
+        </a>
+      )}
+    </nav>
+  )}
 </Page>
 
 <style is:global>

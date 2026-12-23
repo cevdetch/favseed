@@ -8,4 +8,12 @@ export function getStaticPaths() {
 // A fresh render changes the marker; restoring cached HTML preserves it.
 const marker = randomUUID();
 ---
-<html><head><title>Incremental head</title></head><body data-render={marker} data-user={__CONSUMER_VALUE__}>Cached page</body></html>
+
+<html>
+  <head>
+    <title>Incremental head</title>
+  </head>
+  <body data-render={marker} data-user={__CONSUMER_VALUE__}>
+    Cached page
+  </body>
+</html>
