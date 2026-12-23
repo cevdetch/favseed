@@ -347,7 +347,7 @@ const outputs = [
       const source = await pending;
       const t0 = performance.now();
       // An empty field is Auto: it is left out, so it pins nothing and the search chooses.
-      const pin = (name) => (data.get(name)?.trim() ? { [name]: data.get(name).trim() } : {});
+      const pin = (field) => (data.get(field)?.trim() ? { [field]: data.get(field).trim() } : {});
       const byColors = 'colors' in pin('colors');
       const options = {
         ...pin('quality'),
@@ -424,11 +424,11 @@ const outputs = [
           early = true;
           say('Quick set ready — searching for smaller files…');
         },
-        onProgress: ({ phase, completed, total, file: name, done }) => {
+        onProgress: ({ phase, completed, total, file: target, done }) => {
           if (!current()) return;
           if (phase === 'placement') say('Placing the mark…', '', true);
           else if (phase === 'raster' && !early) say(`Building images… ${completed}/${total}`, '', true);
-          else if (phase === 'search') say(`Searching ${name}: ${done} of up to ${total} encodes`, '', true);
+          else if (phase === 'search') say(`Searching ${target}: ${done} of up to ${total} encodes`, '', true);
           else if (phase === 'complete') say('Preparing downloads…', '', true);
         },
       });

@@ -26,7 +26,7 @@ const fixture = (name) => new URL(`./fixtures/${name}.svg`, import.meta.url);
 const snapshot = (dir) =>
   existsSync(dir)
     ? readdirSync(dir)
-        .sort()
+        .toSorted()
         .map((name) => [name, readFileSync(join(dir, name))])
     : null;
 const key = (n) => String(n).padStart(64, '0');
@@ -303,7 +303,7 @@ describe('Astro bounded cache', () => {
     assert.deepEqual(
       readdirSync(cache)
         .filter((name) => /^[a-f0-9]{64}$/.test(name) && ![key(97), key(98), key(99)].includes(name))
-        .sort(),
+        .toSorted(),
       [0, 5, 6, 7, 8, 9, 10, 11].map(key),
     );
     assert.equal(readFileSync(join(cache, key(97), 'icon.svg'), 'utf8'), 'legacy bytes');

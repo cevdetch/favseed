@@ -218,7 +218,7 @@ sweeps.parallel = async () => {
     );
     parallel.push((performance.now() - t) / 1000);
   }
-  const med = (a) => [...a].sort((x, y) => x - y)[1];
+  const med = (a) => [...a].toSorted((x, y) => x - y)[1];
   return {
     title: 'Finishing the jobs in turn against in parallel workers (decision 27)',
     note: `general.svg, ${encs.length} files, zopfli at 120 iterations, 3 interleaved repetitions, median shown.`,

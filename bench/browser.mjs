@@ -372,7 +372,7 @@ async function measureMatrix(browser, { combos, reps, builds }) {
   for (let rep = 0; rep < reps; rep++) {
     const offset = rep % cells.length;
     let order = [...cells.slice(offset), ...cells.slice(0, offset)];
-    if (rep % 2) order = order.reverse();
+    if (rep % 2) order = order.toReversed();
     for (const cell of order) {
       const pair = turn++ % 2 ? builds.toReversed() : builds;
       for (const build of pair) {

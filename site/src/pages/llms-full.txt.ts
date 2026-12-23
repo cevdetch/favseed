@@ -7,7 +7,7 @@ import { SITE } from '../lib/site.mjs';
 const sectionOrder = ['docs', 'guides'];
 
 export const GET: APIRoute = async () => {
-  const entries = (await getCollection('pages')).sort(
+  const entries = (await getCollection('pages')).toSorted(
     (a, b) => sectionOrder.indexOf(sectionOf(a)) - sectionOrder.indexOf(sectionOf(b)) || a.data.order - b.data.order,
   );
   const body = entries

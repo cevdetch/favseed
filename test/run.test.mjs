@@ -130,7 +130,7 @@ describe('SVG input diagnostics in the CLI', () => {
 describe('the output set', () => {
   it('produces exactly the promised files and nothing else', async () => {
     const { out } = await DEFAULT_BUILD();
-    assert.deepEqual(readdirSync(out).sort(), [
+    assert.deepEqual(readdirSync(out).toSorted(), [
       'apple-touch-icon.png',
       'favicon.ico',
       'icon-192.png',
@@ -644,7 +644,7 @@ describe('the masked icons', () => {
 
   it('are a 180px apple-touch-icon and padded size icons, all opaque', async () => {
     const { out } = await MASKED('general');
-    assert.deepEqual(readdirSync(out).sort(), [
+    assert.deepEqual(readdirSync(out).toSorted(), [
       'apple-touch-icon.png',
       'favicon.ico',
       'icon-192.png',
@@ -737,7 +737,7 @@ describe('the masked icons', () => {
   it('writes one padded set and no separate maskable icon', async () => {
     const out = freshDir();
     await build({ input: fixture('general.svg'), out, sizes: [192, 512], effort: 'fast' });
-    assert.deepEqual(readdirSync(out).sort(), [
+    assert.deepEqual(readdirSync(out).toSorted(), [
       'apple-touch-icon.png',
       'favicon.ico',
       'icon-192.png',
@@ -866,7 +866,7 @@ describe('determinism and atomicity', () => {
     const before = Object.fromEntries(readdirSync(out).map((f) => [f, readFileSync(join(out, f))]));
     await assert.rejects(build({ input: fixture('unresolved.svg'), out, sizes: [32] }), FavseedError);
     const after = Object.fromEntries(readdirSync(out).map((f) => [f, readFileSync(join(out, f))]));
-    assert.deepEqual(Object.keys(after).sort(), Object.keys(before).sort());
+    assert.deepEqual(Object.keys(after).toSorted(), Object.keys(before).toSorted());
     for (const f of Object.keys(before)) assert.deepEqual([...after[f]], [...before[f]], `${f} was disturbed`);
   });
 
@@ -1135,7 +1135,7 @@ describe('the published tarball', () => {
     // Explicit allowlist catches new accidental files inside shipped directories too.
     // Intentional package additions must update this list in the same change.
     assert.deepEqual(
-      pkg.files.map((f) => f.path).sort(),
+      pkg.files.map((f) => f.path).toSorted(),
       [
         'CHANGELOG.md',
         'LICENSE',
@@ -1170,7 +1170,7 @@ describe('the published tarball', () => {
         'vite/client.d.ts',
         'vite/index.d.mts',
         'vite/index.mjs',
-      ].sort(),
+      ].toSorted(),
     );
     const manifest = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
     assert.deepEqual(manifest.bin, { favseed: 'bin/favseed.mjs' });
@@ -1873,7 +1873,7 @@ describe('the astro integration', () => {
     });
     assert.deepEqual(readFileSync(join(pub, 'favicon.ico')), ico);
     assert.deepEqual(readFileSync(join(pub, 'favicon.svg')), svg);
-    assert.deepEqual(readdirSync(pub).sort(), ['favicon.ico', 'favicon.svg']);
+    assert.deepEqual(readdirSync(pub).toSorted(), ['favicon.ico', 'favicon.svg']);
   });
 
   it('names the public directory correctly when the project sits behind a symlink', async () => {

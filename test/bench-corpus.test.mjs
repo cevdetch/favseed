@@ -38,7 +38,7 @@ describe('bench corpus sets', () => {
   });
   it('selects evenly spaced names, deterministically and sorted', () => {
     const names = Array.from({ length: 100 }, (_, i) => `n${String(i).padStart(3, '0')}`);
-    const pick = selectIcons([...names].reverse(), 4);
+    const pick = selectIcons([...names].toReversed(), 4);
     assert.deepEqual(pick, ['n000', 'n025', 'n050', 'n075']);
     assert.deepEqual(selectIcons(names, 4), pick);
     assert.deepEqual(selectIcons(names.slice(0, 3), 4), names.slice(0, 3));

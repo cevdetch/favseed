@@ -20,12 +20,12 @@ export const favseedVersion = () =>
  * the engine versions (each changes bytes across releases) and buildIdentity of the normalised
  * options.
  */
-export const cacheKey = ({ version, source, options, engine }) =>
+export const cacheKey = ({ version: release, source, options, engine }) =>
   sha256(
     JSON.stringify({
       // 4: buildIdentity keys the effort and the pinned setting; older slots simply miss.
       schema: 4,
-      version,
+      version: release,
       source: sha256(source),
       engine,
       options: buildIdentity(normaliseOptions(options)),

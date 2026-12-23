@@ -79,7 +79,7 @@ const presetFor = (quality) => ({
 const collect = (directory) =>
   readdirSync(directory)
     .filter((n) => /\.(?:png|ico|svg|webmanifest)$/.test(n))
-    .sort()
+    .toSorted()
     .map((name) => {
       const bytes = readFileSync(join(directory, name));
       let dimensions;

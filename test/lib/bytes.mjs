@@ -7,7 +7,7 @@ const stable = (value) =>
     record(item)
       ? Object.fromEntries(
           Object.keys(item)
-            .sort()
+            .toSorted()
             .map((key) => [key, item[key]]),
         )
       : item,
@@ -57,10 +57,10 @@ export function compareManifests(before, after) {
   validateManifest(before);
   validateManifest(after);
   const engines = [...new Set([...Object.keys(before.engines), ...Object.keys(after.engines)])]
-    .sort()
+    .toSorted()
     .filter((key) => before.engines[key] !== after.engines[key])
     .map((name) => ({ name, before: before.engines[name], after: after.engines[name] }));
-  const files = [...new Set([...Object.keys(before.files), ...Object.keys(after.files)])].sort().flatMap((name) => {
+  const files = [...new Set([...Object.keys(before.files), ...Object.keys(after.files)])].toSorted().flatMap((name) => {
     const old = before.files[name],
       current = after.files[name];
     if (old && current && old.sha256 === current.sha256 && old.bytes === current.bytes) return [];
@@ -153,7 +153,7 @@ export function previousRelease(root, version) {
       if (tag === `v${version}` && git('rev-parse', `${tag}^{commit}`) === head) return [];
       return [{ tag, version: tag.slice(1), parsed }];
     })
-    .sort((a, b) => compareCore(b.parsed, a.parsed) || a.tag.localeCompare(b.tag));
+    .toSorted((a, b) => compareCore(b.parsed, a.parsed) || a.tag.localeCompare(b.tag));
   if (tags.length === 0) return null;
   const { tag, version: previousVersion } = tags[0];
   const path = 'test/bytes.json';

@@ -423,7 +423,7 @@ test('llms.txt links every indexable page once: Markdown pages by their .md alte
     .map((href) => new URL(href).pathname.replace(/\.md$/, ''))
     .map((path) => (path === '' ? '/' : path));
   const pagesListed = listed.filter((path) => pages.has(path));
-  assert.deepEqual([...new Set(pagesListed)].sort(), indexable, 'llms.txt lists exactly the indexable pages');
+  assert.deepEqual([...new Set(pagesListed)].toSorted(), indexable, 'llms.txt lists exactly the indexable pages');
   assert.equal(new Set(pagesListed).size, pagesListed.length, 'a page is listed twice');
   for (const href of links) {
     const path = new URL(href).pathname;

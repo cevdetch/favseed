@@ -29,10 +29,8 @@ test('capability checks select compatibility when shared memory cannot be used',
     {
       WebAssembly: {
         compile: WebAssembly.compile,
-        Memory: class {
-          constructor() {
-            throw new Error('blocked');
-          }
+        Memory: function Memory() {
+          throw new Error('blocked');
         },
       },
     },
