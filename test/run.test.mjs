@@ -1120,7 +1120,8 @@ describe('rendering', () => {
 // ---------------------------------------------------------------------- 18 --
 
 describe('the published tarball', () => {
-  it('contains exactly the public package files and an executable CLI', () => {
+  // npm alone can take over five seconds to start on a Windows runner.
+  it('contains exactly the public package files and an executable CLI', { timeout: 60_000 }, () => {
     // On Windows `npm` is npm.cmd, which Node refuses to spawn without a shell since the
     // CVE-2024-27980 fix, so the Windows job would fail here with ENOENT. The arguments are
     // constants, so the shell has nothing to misquote.

@@ -1,0 +1,17 @@
+name: Set up Bun and Node
+description: Install the pinned Bun and the locked dependencies, then Node 24.
+
+runs:
+  using: composite
+  steps:
+    # The Bun version comes from "packageManager" in package.json. `--frozen-lockfile` fails on a
+    # missing or stale lockfile rather than resolving one from the registry.
+    - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      with:
+        bun-version-file: package.json
+    - run: bun install --frozen-lockfile
+      shell: bash
+    # Node 24 is the engines floor and the current LTS.
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
