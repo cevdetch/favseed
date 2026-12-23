@@ -23,7 +23,7 @@
     "svgo": "^4.1.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.1",
+    "@playwright/test": "1.65.0",
     "@types/node": "^26.6.6",
     "deadhead": "0.4.0",
     "schema-dts": "2.1.0"
