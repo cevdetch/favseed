@@ -17,6 +17,7 @@
     "lib/zopfli-build.mjs",
     "site/src/lib/structured-data.ts",
     "bun.lock",
+    "oxlint-suppressions.json",
     "**/*.md"
   ]
 }
