@@ -1,0 +1,4217 @@
+{
+  "astro/index.d.ts": {
+    "typescript/prefer-readonly-parameter-types": {
+      "count": 1
+    }
+  },
+  "astro/index.mjs": {
+    "typescript/consistent-return": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 1
+    }
+  },
+  "astro/middleware.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "node/callback-return": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 1
+    },
+    "unicorn/prefer-spread": {
+      "count": 1
+    }
+  },
+  "astro/options.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "curly": {
+      "count": 3
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    }
+  },
+  "bench/bench.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 10
+    },
+    "one-var": {
+      "count": 2
+    },
+    "prefer-destructuring": {
+      "count": 2
+    },
+    "prefer-template": {
+      "count": 5
+    },
+    "promise/avoid-new": {
+      "count": 1
+    },
+    "promise/param-names": {
+      "count": 2
+    },
+    "require-await": {
+      "count": 2
+    },
+    "typescript/promise-function-async": {
+      "count": 5
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 2
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 3
+    },
+    "unicorn/no-immediate-mutation": {
+      "count": 1
+    },
+    "unicorn/prefer-import-meta-properties": {
+      "count": 1
+    }
+  },
+  "bench/browser-memory.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "import/no-unassigned-import": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 17
+    },
+    "no-console": {
+      "count": 4
+    },
+    "no-implicit-coercion": {
+      "count": 3
+    },
+    "no-negated-condition": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 2
+    },
+    "prefer-named-capture-group": {
+      "count": 2
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 1
+    },
+    "unicorn/no-negated-condition": {
+      "count": 1
+    },
+    "unicorn/no-process-exit": {
+      "count": 2
+    },
+    "unicorn/prefer-global-this": {
+      "count": 3
+    }
+  },
+  "bench/browser.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 4
+    },
+    "no-console": {
+      "count": 5
+    },
+    "no-div-regex": {
+      "count": 1
+    },
+    "no-inline-comments": {
+      "count": 5
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-promise-executor-return": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "prefer-named-capture-group": {
+      "count": 1
+    },
+    "promise/avoid-new": {
+      "count": 2
+    },
+    "promise/param-names": {
+      "count": 2
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "typescript/no-misused-promises": {
+      "count": 1
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 2
+    },
+    "typescript/require-array-sort-compare": {
+      "count": 1
+    },
+    "typescript/strict-void-return": {
+      "count": 2
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 6
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 2
+    },
+    "unicorn/prefer-global-this": {
+      "count": 9
+    },
+    "unicorn/prefer-query-selector": {
+      "count": 1
+    }
+  },
+  "bench/compare/animation-check.mjs": {
+    "no-await-in-loop": {
+      "count": 3
+    },
+    "no-console": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 3
+    }
+  },
+  "bench/compare/deps.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    }
+  },
+  "bench/compare/lib.mjs": {
+    "max-params": {
+      "count": 3
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 3
+    },
+    "oxc/no-map-spread": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "prefer-named-capture-group": {
+      "count": 3
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "unicorn/explicit-length-check": {
+      "count": 6
+    },
+    "unicorn/max-nested-calls": {
+      "count": 1
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "bench/compare/readme.mjs": {
+    "curly": {
+      "count": 2
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "new-cap": {
+      "count": 20
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "no-use-before-define": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 2
+    },
+    "prefer-destructuring": {
+      "count": 5
+    },
+    "prefer-named-capture-group": {
+      "count": 4
+    },
+    "prefer-template": {
+      "count": 10
+    },
+    "require-unicode-regexp": {
+      "count": 6
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 2
+    },
+    "unicorn/explicit-length-check": {
+      "count": 8
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 1
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 2
+    },
+    "unicorn/prefer-at": {
+      "count": 1
+    }
+  },
+  "bench/compare/run.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "curly": {
+      "count": 3
+    },
+    "max-depth": {
+      "count": 4
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-statements": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 6
+    },
+    "no-console": {
+      "count": 4
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-use-before-define": {
+      "count": 9
+    },
+    "one-var": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 3
+    },
+    "prefer-named-capture-group": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 3
+    },
+    "promise/avoid-new": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 1
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 2
+    },
+    "typescript/strict-void-return": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 4
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 2
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 2
+    },
+    "unicorn/no-process-exit": {
+      "count": 2
+    },
+    "unicorn/no-useless-undefined": {
+      "count": 1
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    }
+  },
+  "bench/compare/tools/astro-favicons.mjs": {
+    "oxc/no-map-spread": {
+      "count": 1
+    }
+  },
+  "bench/compare/tools/favseed.mjs": {
+    "no-empty-function": {
+      "count": 1
+    },
+    "unicorn/prefer-export-from": {
+      "count": 1
+    }
+  },
+  "bench/compare/tools/vite-pwa.mjs": {
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "require-await": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    }
+  },
+  "bench/compare/var-check.mjs": {
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "no-console": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    }
+  },
+  "bench/corpus/fetch.mjs": {
+    "max-depth": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "require-await": {
+      "count": 1
+    },
+    "typescript/require-await": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    },
+    "unicorn/prefer-array-find": {
+      "count": 1
+    },
+    "unicorn/prefer-import-meta-properties": {
+      "count": 1
+    }
+  },
+  "bench/corpus/files.mjs": {
+    "require-await": {
+      "count": 1
+    },
+    "typescript/require-await": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-array-for-each": {
+      "count": 1
+    }
+  },
+  "bench/corpus/sets.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 2
+    }
+  },
+  "bench/default-performance.mjs": {
+    "curly": {
+      "count": 2
+    },
+    "import/newline-after-import": {
+      "count": 1
+    },
+    "import/no-namespace": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "no-console": {
+      "count": 2
+    },
+    "one-var": {
+      "count": 5
+    },
+    "prefer-named-capture-group": {
+      "count": 2
+    },
+    "prefer-template": {
+      "count": 6
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "sort-imports": {
+      "count": 3
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 2
+    }
+  },
+  "bench/framing.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "curly": {
+      "count": 2
+    },
+    "max-depth": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-statements": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 2
+    },
+    "one-var": {
+      "count": 9
+    },
+    "prefer-named-capture-group": {
+      "count": 2
+    },
+    "prefer-template": {
+      "count": 13
+    },
+    "require-unicode-regexp": {
+      "count": 3
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-immediate-mutation": {
+      "count": 1
+    }
+  },
+  "bench/ico-size.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "curly": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 3
+    },
+    "one-var": {
+      "count": 7
+    },
+    "prefer-named-capture-group": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 8
+    },
+    "require-unicode-regexp": {
+      "count": 1
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 1
+    }
+  },
+  "bench/jobs.mjs": {
+    "no-empty-function": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "bench/lib/metrics.mjs": {
+    "curly": {
+      "count": 4
+    },
+    "max-params": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "one-var": {
+      "count": 11
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 2
+    },
+    "unicorn/prefer-modern-math-apis": {
+      "count": 1
+    }
+  },
+  "bench/path.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    }
+  },
+  "bench/performance.mjs": {
+    "import/no-namespace": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 2
+    },
+    "no-console": {
+      "count": 3
+    },
+    "no-implicit-coercion": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 2
+    },
+    "sort-imports": {
+      "count": 1
+    }
+  },
+  "bench/placement.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "curly": {
+      "count": 4
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 2
+    },
+    "one-var": {
+      "count": 6
+    },
+    "prefer-named-capture-group": {
+      "count": 2
+    },
+    "prefer-template": {
+      "count": 11
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    }
+  },
+  "bench/png-filter-finish.mjs": {
+    "curly": {
+      "count": 3
+    },
+    "import/no-namespace": {
+      "count": 1
+    },
+    "max-depth": {
+      "count": 4
+    },
+    "no-await-in-loop": {
+      "count": 2
+    },
+    "no-console": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 2
+    },
+    "require-await": {
+      "count": 1
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/require-await": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    }
+  },
+  "bench/png-lossless-screen.mjs": {
+    "import/no-namespace": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "no-console": {
+      "count": 2
+    },
+    "one-var": {
+      "count": 2
+    },
+    "prefer-template": {
+      "count": 2
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    }
+  },
+  "bench/png-quality.mjs": {
+    "curly": {
+      "count": 2
+    },
+    "import/no-namespace": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 4
+    },
+    "no-console": {
+      "count": 2
+    },
+    "no-inline-comments": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 7
+    },
+    "prefer-const": {
+      "count": 1
+    },
+    "prefer-named-capture-group": {
+      "count": 2
+    },
+    "prefer-template": {
+      "count": 14
+    },
+    "require-await": {
+      "count": 2
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "sort-imports": {
+      "count": 2
+    },
+    "typescript/require-await": {
+      "count": 2
+    },
+    "unicorn/import-style": {
+      "count": 1
+    }
+  },
+  "bench/png-quantize-screen.mjs": {
+    "import/no-namespace": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 4
+    },
+    "no-console": {
+      "count": 2
+    },
+    "one-var": {
+      "count": 8
+    },
+    "prefer-template": {
+      "count": 2
+    },
+    "require-await": {
+      "count": 2
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/require-await": {
+      "count": 2
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    }
+  },
+  "bench/precision.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "curly": {
+      "count": 2
+    },
+    "max-depth": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-statements": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 4
+    },
+    "one-var": {
+      "count": 6
+    },
+    "prefer-named-capture-group": {
+      "count": 2
+    },
+    "prefer-template": {
+      "count": 8
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    }
+  },
+  "bench/search.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "eqeqeq": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "max-statements": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 4
+    },
+    "no-eq-null": {
+      "count": 1
+    },
+    "no-negated-condition": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-use-before-define": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 4
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 4
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 2
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "unicorn/catch-error-name": {
+      "count": 1
+    },
+    "unicorn/consistent-existence-index-check": {
+      "count": 1
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 10
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 2
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 3
+    },
+    "unicorn/no-array-reduce": {
+      "count": 2
+    },
+    "unicorn/no-immediate-mutation": {
+      "count": 1
+    },
+    "unicorn/no-negated-condition": {
+      "count": 1
+    },
+    "unicorn/prefer-single-call": {
+      "count": 20
+    },
+    "unicorn/prefer-top-level-await": {
+      "count": 1
+    }
+  },
+  "bench/sheet.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "max-statements": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 3
+    },
+    "one-var": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 3
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "unicorn/catch-error-name": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 2
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 3
+    },
+    "unicorn/prefer-spread": {
+      "count": 1
+    },
+    "unicorn/prefer-string-replace-all": {
+      "count": 3
+    },
+    "unicorn/prefer-top-level-await": {
+      "count": 1
+    }
+  },
+  "bench/vite-pwa-accuracy.mjs": {
+    "curly": {
+      "count": 2
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "no-console": {
+      "count": 3
+    },
+    "one-var": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 1
+    }
+  },
+  "bench/vite-pwa-encode.mjs": {
+    "curly": {
+      "count": 2
+    },
+    "no-await-in-loop": {
+      "count": 4
+    },
+    "no-console": {
+      "count": 4
+    },
+    "no-inline-comments": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "one-var": {
+      "count": 9
+    },
+    "prefer-template": {
+      "count": 5
+    },
+    "require-await": {
+      "count": 2
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/require-await": {
+      "count": 2
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 3
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "bench/vite-pwa-pipeline.mjs": {
+    "curly": {
+      "count": 4
+    },
+    "max-depth": {
+      "count": 5
+    },
+    "new-cap": {
+      "count": 2
+    },
+    "no-await-in-loop": {
+      "count": 4
+    },
+    "no-console": {
+      "count": 2
+    },
+    "no-implicit-coercion": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 5
+    },
+    "oxc/no-map-spread": {
+      "count": 1
+    },
+    "prefer-named-capture-group": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 4
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "bench/wasm-engine/build.mjs": {
+    "curly": {
+      "count": 16
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "no-console": {
+      "count": 4
+    },
+    "no-multi-assign": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 5
+    },
+    "prefer-named-capture-group": {
+      "count": 3
+    },
+    "prefer-template": {
+      "count": 6
+    },
+    "require-unicode-regexp": {
+      "count": 3
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/require-array-sort-compare": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 2
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 1
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 1
+    },
+    "unicorn/number-literal-case": {
+      "count": 1
+    },
+    "unicorn/prefer-import-meta-properties": {
+      "count": 1
+    }
+  },
+  "bench/wasm-engine/parity.mjs": {
+    "eqeqeq": {
+      "count": 1
+    },
+    "import/no-dynamic-require": {
+      "count": 1
+    },
+    "max-depth": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 7
+    },
+    "no-eq-null": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "prefer-named-capture-group": {
+      "count": 3
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-callbacks": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "promise/prefer-catch": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 5
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 3
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 3
+    },
+    "unicorn/no-process-exit": {
+      "count": 2
+    },
+    "unicorn/prefer-single-call": {
+      "count": 9
+    },
+    "unicorn/prefer-top-level-await": {
+      "count": 1
+    }
+  },
+  "bench/zopfli-effort.mjs": {
+    "curly": {
+      "count": 2
+    },
+    "no-await-in-loop": {
+      "count": 2
+    },
+    "no-console": {
+      "count": 4
+    },
+    "one-var": {
+      "count": 7
+    },
+    "prefer-template": {
+      "count": 3
+    },
+    "require-await": {
+      "count": 1
+    },
+    "typescript/no-unnecessary-type-conversion": {
+      "count": 1
+    },
+    "typescript/require-await": {
+      "count": 1
+    },
+    "unicorn/consistent-existence-index-check": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 2
+    }
+  },
+  "bench/zopfli/build.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "no-console": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/relative-url-style": {
+      "count": 2
+    }
+  },
+  "bin/favseed.d.mts": {
+    "import/newline-after-import": {
+      "count": 1
+    },
+    "typescript/method-signature-style": {
+      "count": 7
+    },
+    "typescript/prefer-readonly-parameter-types": {
+      "count": 13
+    }
+  },
+  "bin/favseed.mjs": {
+    "complexity": {
+      "count": 2
+    },
+    "eqeqeq": {
+      "count": 2
+    },
+    "max-depth": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "max-statements": {
+      "count": 1
+    },
+    "no-empty-function": {
+      "count": 1
+    },
+    "no-eq-null": {
+      "count": 2
+    },
+    "no-implicit-coercion": {
+      "count": 1
+    },
+    "no-inline-comments": {
+      "count": 1
+    },
+    "no-negated-condition": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "no-use-before-define": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 2
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 5
+    },
+    "promise/always-return": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "promise/prefer-catch": {
+      "count": 1
+    },
+    "require-await": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 1
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "unicorn/catch-error-name": {
+      "count": 11
+    },
+    "unicorn/explicit-length-check": {
+      "count": 2
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 2
+    },
+    "unicorn/no-negated-condition": {
+      "count": 1
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 2
+    },
+    "unicorn/prefer-export-from": {
+      "count": 2
+    },
+    "unicorn/prefer-top-level-await": {
+      "count": 1
+    },
+    "unicorn/switch-case-braces": {
+      "count": 13
+    }
+  },
+  "bin/index.d.mts": {
+    "import/first": {
+      "count": 1
+    },
+    "typescript/prefer-readonly-parameter-types": {
+      "count": 1
+    }
+  },
+  "bin/zopfli-pool.mjs": {
+    "no-use-before-define": {
+      "count": 2
+    },
+    "one-var": {
+      "count": 1
+    },
+    "promise/avoid-new": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "unicorn/consistent-existence-index-check": {
+      "count": 1
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "bin/zopfli-worker.mjs": {
+    "typescript/no-misused-promises": {
+      "count": 1
+    },
+    "typescript/strict-void-return": {
+      "count": 1
+    }
+  },
+  "lib/config.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-inline-comments": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-regex-spaces": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 1
+    },
+    "prefer-named-capture-group": {
+      "count": 4
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 15
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    },
+    "unicorn/prefer-string-replace-all": {
+      "count": 2
+    }
+  },
+  "lib/core.d.mts": {
+    "import/newline-after-import": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 2
+    },
+    "typescript/method-signature-style": {
+      "count": 2
+    },
+    "typescript/prefer-readonly-parameter-types": {
+      "count": 7
+    },
+    "unicorn/custom-error-definition": {
+      "count": 1
+    }
+  },
+  "lib/core.mjs": {
+    "complexity": {
+      "count": 3
+    },
+    "curly": {
+      "count": 4
+    },
+    "eqeqeq": {
+      "count": 4
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 3
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "no-empty-function": {
+      "count": 1
+    },
+    "no-eq-null": {
+      "count": 4
+    },
+    "no-inline-comments": {
+      "count": 16
+    },
+    "no-labels": {
+      "count": 2
+    },
+    "no-loop-func": {
+      "count": 2
+    },
+    "no-negated-condition": {
+      "count": 2
+    },
+    "no-param-reassign": {
+      "count": 2
+    },
+    "no-use-before-define": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 12
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "prefer-named-capture-group": {
+      "count": 16
+    },
+    "prefer-template": {
+      "count": 9
+    },
+    "promise/always-return": {
+      "count": 1
+    },
+    "promise/avoid-new": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 28
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "typescript/no-unnecessary-boolean-literal-compare": {
+      "count": 1
+    },
+    "typescript/prefer-promise-reject-errors": {
+      "count": 1
+    },
+    "typescript/prefer-string-starts-ends-with": {
+      "count": 1
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "unicorn/catch-error-name": {
+      "count": 1
+    },
+    "unicorn/consistent-existence-index-check": {
+      "count": 2
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 6
+    },
+    "unicorn/explicit-length-check": {
+      "count": 4
+    },
+    "unicorn/new-for-builtins": {
+      "count": 1
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 2
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 1
+    },
+    "unicorn/no-negated-condition": {
+      "count": 2
+    },
+    "unicorn/no-unreadable-array-destructuring": {
+      "count": 1
+    },
+    "unicorn/no-zero-fractions": {
+      "count": 1
+    },
+    "unicorn/number-literal-case": {
+      "count": 3
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    },
+    "unicorn/prefer-number-properties": {
+      "count": 1
+    },
+    "unicorn/prefer-string-raw": {
+      "count": 2
+    },
+    "unicorn/prefer-string-replace-all": {
+      "count": 1
+    }
+  },
+  "lib/engine.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 2
+    },
+    "no-inline-comments": {
+      "count": 1
+    },
+    "no-multi-assign": {
+      "count": 2
+    },
+    "no-negated-condition": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 3
+    },
+    "prefer-named-capture-group": {
+      "count": 4
+    },
+    "promise/prefer-await-to-callbacks": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 4
+    },
+    "require-unicode-regexp": {
+      "count": 3
+    },
+    "typescript/prefer-for-of": {
+      "count": 1
+    },
+    "typescript/prefer-optional-chain": {
+      "count": 1
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 1
+    },
+    "unicorn/no-array-reduce": {
+      "count": 1
+    },
+    "unicorn/no-negated-condition": {
+      "count": 1
+    },
+    "unicorn/number-literal-case": {
+      "count": 4
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 3
+    },
+    "unicorn/prefer-code-point": {
+      "count": 2
+    }
+  },
+  "lib/pipeline.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "max-statements": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "no-empty-function": {
+      "count": 4
+    },
+    "no-inline-comments": {
+      "count": 1
+    },
+    "no-multi-assign": {
+      "count": 1
+    },
+    "no-use-before-define": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 4
+    },
+    "prefer-destructuring": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 2
+    },
+    "unicorn/max-nested-calls": {
+      "count": 1
+    }
+  },
+  "lib/quality.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "no-inline-comments": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "no-use-before-define": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 8
+    },
+    "typescript/prefer-for-of": {
+      "count": 1
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 2
+    },
+    "unicorn/prefer-modern-math-apis": {
+      "count": 1
+    }
+  },
+  "lib/svg-precision.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "curly": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "no-empty-function": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 6
+    },
+    "prefer-named-capture-group": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 1
+    }
+  },
+  "lib/zopfli.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "import/newline-after-import": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "promise/prefer-await-to-callbacks": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 4
+    },
+    "typescript/no-unnecessary-boolean-literal-compare": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "unicorn/number-literal-case": {
+      "count": 1
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    },
+    "unicorn/prefer-export-from": {
+      "count": 1
+    }
+  },
+  "site/astro.config.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 1
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "site/build/lastmod.mjs": {
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/prefer-import-meta-properties": {
+      "count": 1
+    }
+  },
+  "site/build/offline-lists.mjs": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 4
+    },
+    "typescript/require-array-sort-compare": {
+      "count": 2
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 4
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "site/build/unshallow.mjs": {
+    "no-console": {
+      "count": 3
+    },
+    "no-negated-condition": {
+      "count": 1
+    },
+    "unicorn/no-negated-condition": {
+      "count": 1
+    }
+  },
+  "site/build/wasi-runtime.mjs": {
+    "import/newline-after-import": {
+      "count": 1
+    },
+    "import/no-dynamic-require": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "typescript/consistent-return": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 2
+    },
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "site/build/write-offline.mjs": {
+    "no-await-in-loop": {
+      "count": 3
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 1
+    }
+  },
+  "site/favseed.config.mjs": {
+    "no-inline-comments": {
+      "count": 1
+    }
+  },
+  "site/headers.mjs": {
+    "prefer-template": {
+      "count": 1
+    }
+  },
+  "site/playwright.config.mjs": {
+    "require-unicode-regexp": {
+      "count": 2
+    }
+  },
+  "site/src/layouts/Doc.astro": {
+    "unicorn/max-nested-calls": {
+      "count": 1
+    }
+  },
+  "site/src/layouts/Page.astro": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "typescript/explicit-function-return-type": {
+      "count": 1
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "site/src/lib/build-cache.mjs": {
+    "import/newline-after-import": {
+      "count": 1
+    }
+  },
+  "site/src/lib/capabilities.mjs": {
+    "unicorn/prefer-type-error": {
+      "count": 2
+    }
+  },
+  "site/src/lib/content.mjs": {
+    "prefer-named-capture-group": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 1
+    }
+  },
+  "site/src/lib/engine-worker.mjs": {
+    "no-empty-function": {
+      "count": 1
+    },
+    "no-negated-condition": {
+      "count": 1
+    },
+    "promise/prefer-await-to-callbacks": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 5
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "typescript/unbound-method": {
+      "count": 1
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 2
+    },
+    "unicorn/max-nested-calls": {
+      "count": 1
+    },
+    "unicorn/no-negated-condition": {
+      "count": 1
+    },
+    "unicorn/prefer-global-this": {
+      "count": 1
+    },
+    "unicorn/prefer-node-protocol": {
+      "count": 1
+    }
+  },
+  "site/src/lib/offline.mjs": {
+    "no-empty-function": {
+      "count": 1
+    },
+    "no-promise-executor-return": {
+      "count": 2
+    },
+    "no-use-before-define": {
+      "count": 1
+    },
+    "promise/always-return": {
+      "count": 1
+    },
+    "promise/avoid-new": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 6
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 7
+    },
+    "typescript/promise-function-async": {
+      "count": 2
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    }
+  },
+  "site/src/lib/pipeline.mjs": {
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "site/src/lib/sections.mjs": {
+    "import/no-anonymous-default-export": {
+      "count": 1
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 1
+    }
+  },
+  "site/src/lib/site.mjs": {
+    "prefer-named-capture-group": {
+      "count": 2
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 1
+    }
+  },
+  "site/src/lib/structured-data.ts": {
+    "typescript/prefer-readonly-parameter-types": {
+      "count": 13
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 24
+    },
+    "unicorn/prefer-string-raw": {
+      "count": 1
+    }
+  },
+  "site/src/lib/worker-client.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 1
+    },
+    "promise/avoid-new": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 2
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 1
+    },
+    "typescript/prefer-promise-reject-errors": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 3
+    },
+    "unicorn/catch-error-name": {
+      "count": 2
+    }
+  },
+  "site/src/lib/zip.mjs": {
+    "max-statements": {
+      "count": 1
+    },
+    "no-inline-comments": {
+      "count": 15
+    },
+    "one-var": {
+      "count": 1
+    },
+    "unicorn/number-literal-case": {
+      "count": 4
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 6
+    }
+  },
+  "site/src/lib/zopfli-pool.mjs": {
+    "no-use-before-define": {
+      "count": 2
+    },
+    "one-var": {
+      "count": 1
+    },
+    "promise/avoid-new": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-callbacks": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    },
+    "promise/prefer-catch": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 2
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "unicorn/consistent-existence-index-check": {
+      "count": 1
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "site/src/lib/zopfli-worker.mjs": {
+    "no-empty-function": {
+      "count": 1
+    },
+    "promise/avoid-new": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 2
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "unicorn/prefer-global-this": {
+      "count": 1
+    },
+    "unicorn/prefer-top-level-await": {
+      "count": 1
+    }
+  },
+  "site/src/pages/[...slug].astro": {
+    "typescript/explicit-function-return-type": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    }
+  },
+  "site/src/pages/[...slug].md.ts": {
+    "typescript/explicit-function-return-type": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    },
+    "typescript/no-unsafe-assignment": {
+      "count": 2
+    },
+    "typescript/no-unsafe-call": {
+      "count": 2
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 1
+    },
+    "typescript/no-unsafe-return": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 1
+    }
+  },
+  "site/src/pages/check.astro": {
+    "curly": {
+      "count": 3
+    },
+    "import/newline-after-import": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 5
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 1
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/explicit-function-return-type": {
+      "count": 8
+    },
+    "unicorn/catch-error-name": {
+      "count": 2
+    },
+    "unicorn/number-literal-case": {
+      "count": 2
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 3
+    },
+    "unicorn/prefer-global-this": {
+      "count": 1
+    },
+    "unicorn/prefer-query-selector": {
+      "count": 1
+    }
+  },
+  "site/src/pages/compare.astro": {
+    "curly": {
+      "count": 1
+    },
+    "new-cap": {
+      "count": 28
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "prefer-destructuring": {
+      "count": 5
+    },
+    "prefer-named-capture-group": {
+      "count": 2
+    },
+    "prefer-template": {
+      "count": 6
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "typescript/explicit-function-return-type": {
+      "count": 23
+    },
+    "unicorn/explicit-length-check": {
+      "count": 2
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 2
+    },
+    "unicorn/prefer-at": {
+      "count": 1
+    },
+    "unicorn/prefer-set-has": {
+      "count": 1
+    }
+  },
+  "site/src/pages/index.astro": {
+    "complexity": {
+      "count": 1
+    },
+    "curly": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "max-statements": {
+      "count": 1
+    },
+    "no-empty": {
+      "count": 3
+    },
+    "no-empty-function": {
+      "count": 2
+    },
+    "no-implicit-coercion": {
+      "count": 1
+    },
+    "no-inline-comments": {
+      "count": 5
+    },
+    "no-multi-assign": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-use-before-define": {
+      "count": 8
+    },
+    "one-var": {
+      "count": 9
+    },
+    "prefer-destructuring": {
+      "count": 3
+    },
+    "promise/prefer-await-to-then": {
+      "count": 5
+    },
+    "require-await": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "typescript/explicit-function-return-type": {
+      "count": 21
+    },
+    "unicorn/catch-error-name": {
+      "count": 3
+    },
+    "unicorn/escape-case": {
+      "count": 1
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    },
+    "unicorn/prefer-global-this": {
+      "count": 4
+    },
+    "unicorn/prefer-query-selector": {
+      "count": 1
+    }
+  },
+  "site/src/pages/llms-full.txt.ts": {
+    "typescript/no-unsafe-argument": {
+      "count": 2
+    },
+    "typescript/no-unsafe-assignment": {
+      "count": 2
+    },
+    "typescript/no-unsafe-call": {
+      "count": 4
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 5
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 1
+    }
+  },
+  "site/src/pages/llms.txt.ts": {
+    "oxc/no-map-spread": {
+      "count": 1
+    },
+    "typescript/explicit-function-return-type": {
+      "count": 1
+    },
+    "typescript/no-unsafe-argument": {
+      "count": 2
+    },
+    "typescript/no-unsafe-assignment": {
+      "count": 4
+    },
+    "typescript/no-unsafe-call": {
+      "count": 4
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 8
+    },
+    "typescript/no-unsafe-return": {
+      "count": 1
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 1
+    }
+  },
+  "site/src/pages/outputs.astro": {
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "typescript/explicit-function-return-type": {
+      "count": 2
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    }
+  },
+  "site/src/pages/robots.txt.ts": {
+    "typescript/no-unsafe-argument": {
+      "count": 1
+    },
+    "typescript/no-unsafe-assignment": {
+      "count": 1
+    },
+    "typescript/no-unsafe-call": {
+      "count": 1
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 2
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "site/src/sw/sw.js": {
+    "curly": {
+      "count": 4
+    },
+    "no-await-in-loop": {
+      "count": 6
+    },
+    "no-console": {
+      "count": 3
+    },
+    "prefer-named-capture-group": {
+      "count": 2
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "typescript/unbound-method": {
+      "count": 1
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 3
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 4
+    },
+    "unicorn/prefer-global-this": {
+      "count": 1
+    },
+    "unicorn/prefer-module": {
+      "count": 1
+    },
+    "unicorn/prefer-response-static-json": {
+      "count": 1
+    }
+  },
+  "site/test/browser.spec.mjs": {
+    "curly": {
+      "count": 6
+    },
+    "no-await-in-loop": {
+      "count": 11
+    },
+    "no-console": {
+      "count": 1
+    },
+    "no-implicit-coercion": {
+      "count": 1
+    },
+    "no-inline-comments": {
+      "count": 3
+    },
+    "no-loop-func": {
+      "count": 1
+    },
+    "no-multi-assign": {
+      "count": 1
+    },
+    "no-negated-condition": {
+      "count": 1
+    },
+    "no-promise-executor-return": {
+      "count": 3
+    },
+    "one-var": {
+      "count": 11
+    },
+    "prefer-named-capture-group": {
+      "count": 5
+    },
+    "promise/avoid-new": {
+      "count": 4
+    },
+    "require-await": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 26
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 12
+    },
+    "typescript/strict-void-return": {
+      "count": 5
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 7
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 8
+    },
+    "unicorn/no-negated-condition": {
+      "count": 1
+    },
+    "unicorn/number-literal-case": {
+      "count": 1
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    },
+    "unicorn/prefer-global-this": {
+      "count": 50
+    },
+    "unicorn/prefer-query-selector": {
+      "count": 1
+    },
+    "unicorn/prefer-ternary": {
+      "count": 4
+    }
+  },
+  "site/test/cdp-check.mjs": {
+    "curly": {
+      "count": 2
+    },
+    "import/no-duplicates": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 11
+    },
+    "no-console": {
+      "count": 6
+    },
+    "no-duplicate-imports": {
+      "count": 1
+    },
+    "no-empty": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-promise-executor-return": {
+      "count": 3
+    },
+    "no-use-before-define": {
+      "count": 4
+    },
+    "one-var": {
+      "count": 1
+    },
+    "prefer-named-capture-group": {
+      "count": 2
+    },
+    "prefer-template": {
+      "count": 3
+    },
+    "promise/avoid-new": {
+      "count": 5
+    },
+    "promise/param-names": {
+      "count": 5
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 3
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 2
+    },
+    "typescript/no-floating-promises": {
+      "count": 1
+    },
+    "typescript/prefer-promise-reject-errors": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 3
+    },
+    "typescript/strict-void-return": {
+      "count": 3
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 2
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    },
+    "unicorn/no-process-exit": {
+      "count": 2
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    }
+  },
+  "site/test/offline-lists.test.mjs": {
+    "require-unicode-regexp": {
+      "count": 2
+    }
+  },
+  "site/test/offline.spec.mjs": {
+    "curly": {
+      "count": 2
+    },
+    "func-names": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 2
+    },
+    "no-implicit-coercion": {
+      "count": 1
+    },
+    "require-await": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 3
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "typescript/unbound-method": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 8
+    },
+    "unicorn/prefer-global-this": {
+      "count": 5
+    }
+  },
+  "site/test/offline.test.mjs": {
+    "no-empty-function": {
+      "count": 5
+    },
+    "no-promise-executor-return": {
+      "count": 2
+    },
+    "promise/avoid-new": {
+      "count": 2
+    },
+    "promise/param-names": {
+      "count": 2
+    },
+    "require-await": {
+      "count": 7
+    },
+    "typescript/require-await": {
+      "count": 6
+    },
+    "typescript/strict-void-return": {
+      "count": 2
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 2
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 6
+    },
+    "unicorn/no-useless-promise-resolve-reject": {
+      "count": 1
+    },
+    "unicorn/prefer-response-static-json": {
+      "count": 1
+    }
+  },
+  "site/test/page.spec.mjs": {
+    "no-await-in-loop": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "one-var": {
+      "count": 2
+    },
+    "require-unicode-regexp": {
+      "count": 9
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 2
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    },
+    "unicorn/prefer-global-this": {
+      "count": 2
+    },
+    "unicorn/prefer-string-raw": {
+      "count": 1
+    },
+    "unicorn/text-encoding-identifier-case": {
+      "count": 1
+    }
+  },
+  "site/test/sections.test.mjs": {
+    "prefer-named-capture-group": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 5
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 1
+    }
+  },
+  "site/test/seo.test.mjs": {
+    "curly": {
+      "count": 3
+    },
+    "no-inline-comments": {
+      "count": 2
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 4
+    },
+    "prefer-named-capture-group": {
+      "count": 33
+    },
+    "prefer-template": {
+      "count": 2
+    },
+    "require-unicode-regexp": {
+      "count": 69
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "typescript/prefer-includes": {
+      "count": 1
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 1
+    },
+    "typescript/require-array-sort-compare": {
+      "count": 3
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 2
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 7
+    },
+    "unicorn/no-array-for-each": {
+      "count": 5
+    },
+    "unicorn/prefer-string-raw": {
+      "count": 2
+    },
+    "unicorn/prefer-string-replace-all": {
+      "count": 5
+    }
+  },
+  "site/test/serve.mjs": {
+    "no-await-in-loop": {
+      "count": 2
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/no-misused-promises": {
+      "count": 1
+    },
+    "typescript/strict-void-return": {
+      "count": 2
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 1
+    }
+  },
+  "site/test/sw.test.mjs": {
+    "no-empty-function": {
+      "count": 2
+    },
+    "no-void": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "promise/avoid-new": {
+      "count": 1
+    },
+    "require-await": {
+      "count": 13
+    },
+    "typescript/await-thenable": {
+      "count": 6
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 2
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "typescript/require-array-sort-compare": {
+      "count": 3
+    },
+    "typescript/require-await": {
+      "count": 11
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 12
+    },
+    "unicorn/no-useless-promise-resolve-reject": {
+      "count": 1
+    }
+  },
+  "site/test/worker.test.mjs": {
+    "curly": {
+      "count": 2
+    },
+    "no-empty-function": {
+      "count": 3
+    },
+    "one-var": {
+      "count": 13
+    },
+    "prefer-destructuring": {
+      "count": 8
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 9
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 3
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 1
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    }
+  },
+  "site/test/zopfli-pool.test.mjs": {
+    "no-empty-function": {
+      "count": 2
+    },
+    "no-promise-executor-return": {
+      "count": 1
+    },
+    "promise/avoid-new": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "require-await": {
+      "count": 5
+    },
+    "require-unicode-regexp": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 2
+    },
+    "typescript/require-await": {
+      "count": 4
+    },
+    "typescript/strict-void-return": {
+      "count": 1
+    },
+    "unicorn/no-useless-promise-resolve-reject": {
+      "count": 1
+    }
+  },
+  "test/astro-dev.test.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 11
+    },
+    "no-empty-function": {
+      "count": 4
+    },
+    "no-promise-executor-return": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 5
+    },
+    "prefer-template": {
+      "count": 5
+    },
+    "promise/avoid-new": {
+      "count": 2
+    },
+    "promise/prefer-await-to-callbacks": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 6
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 6
+    },
+    "typescript/promise-function-async": {
+      "count": 2
+    },
+    "typescript/strict-void-return": {
+      "count": 1
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 14
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 14
+    },
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "test/astro-middleware.test.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 13
+    },
+    "no-negated-condition": {
+      "count": 2
+    },
+    "prefer-template": {
+      "count": 5
+    },
+    "promise/avoid-new": {
+      "count": 1
+    },
+    "require-await": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "typescript/require-await": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 17
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 9
+    },
+    "unicorn/no-negated-condition": {
+      "count": 2
+    },
+    "unicorn/number-literal-case": {
+      "count": 6
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 4
+    }
+  },
+  "test/astro.test.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "max-params": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 23
+    },
+    "no-empty-function": {
+      "count": 2
+    },
+    "no-inline-comments": {
+      "count": 2
+    },
+    "no-loop-func": {
+      "count": 1
+    },
+    "no-promise-executor-return": {
+      "count": 3
+    },
+    "one-var": {
+      "count": 11
+    },
+    "prefer-const": {
+      "count": 1
+    },
+    "prefer-named-capture-group": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 4
+    },
+    "promise/avoid-new": {
+      "count": 6
+    },
+    "promise/param-names": {
+      "count": 1
+    },
+    "promise/prefer-await-to-callbacks": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 14
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 3
+    },
+    "typescript/prefer-regexp-exec": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 6
+    },
+    "typescript/strict-void-return": {
+      "count": 4
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 3
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 20
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 6
+    },
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "test/astro/astro.config.mjs": {
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "test/astro/incremental/[slug].astro": {
+    "typescript/explicit-function-return-type": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    }
+  },
+  "test/astro/ssr/gate.mjs": {
+    "import/no-mutable-exports": {
+      "count": 1
+    },
+    "promise/avoid-new": {
+      "count": 1
+    }
+  },
+  "test/astro/ssr/pages/release.js": {
+    "import/newline-after-import": {
+      "count": 1
+    }
+  },
+  "test/astro/ssr/pages/stream.js": {
+    "promise/always-return": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "typescript/no-floating-promises": {
+      "count": 1
+    }
+  },
+  "test/astro/types/api.mts": {
+    "import/consistent-type-specifier-style": {
+      "count": 3
+    },
+    "import/no-namespace": {
+      "count": 2
+    },
+    "no-empty-function": {
+      "count": 1
+    },
+    "no-void": {
+      "count": 8
+    },
+    "promise/always-return": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "require-await": {
+      "count": 1
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/consistent-type-imports": {
+      "count": 1
+    },
+    "typescript/no-unsafe-assignment": {
+      "count": 48
+    },
+    "typescript/no-unsafe-call": {
+      "count": 35
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 60
+    },
+    "typescript/no-unsafe-return": {
+      "count": 3
+    },
+    "typescript/require-await": {
+      "count": 1
+    },
+    "unicorn/prefer-top-level-await": {
+      "count": 1
+    }
+  },
+  "test/astro/types/bad.mts": {
+    "typescript/no-unsafe-call": {
+      "count": 16
+    }
+  },
+  "test/astro/types/good.mts": {
+    "import/consistent-type-specifier-style": {
+      "count": 5
+    },
+    "no-console": {
+      "count": 1
+    },
+    "no-void": {
+      "count": 1
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/no-unsafe-assignment": {
+      "count": 19
+    },
+    "typescript/no-unsafe-call": {
+      "count": 14
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 10
+    }
+  },
+  "test/bench-compare.test.mjs": {
+    "no-sequences": {
+      "count": 1
+    },
+    "no-use-before-define": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 2
+    },
+    "oxc/no-map-spread": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 3
+    },
+    "unicorn/no-object-as-default-parameter": {
+      "count": 1
+    }
+  },
+  "test/bench-corpus.test.mjs": {
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 1
+    },
+    "unicorn/prefer-set-has": {
+      "count": 1
+    }
+  },
+  "test/bench-metrics.test.mjs": {
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "test/bench-wasm-parity.test.mjs": {
+    "require-unicode-regexp": {
+      "count": 1
+    },
+    "unicorn/relative-url-style": {
+      "count": 2
+    }
+  },
+  "test/bytes.test.mjs": {
+    "one-var": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 2
+    },
+    "require-unicode-regexp": {
+      "count": 23
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    }
+  },
+  "test/config.test.mjs": {
+    "no-await-in-loop": {
+      "count": 6
+    },
+    "no-inline-comments": {
+      "count": 2
+    },
+    "no-new-wrappers": {
+      "count": 1
+    },
+    "prefer-named-capture-group": {
+      "count": 2
+    },
+    "require-unicode-regexp": {
+      "count": 61
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 3
+    },
+    "typescript/strict-void-return": {
+      "count": 1
+    },
+    "unicorn/catch-error-name": {
+      "count": 1
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/new-for-builtins": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 3
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    },
+    "unicorn/prefer-import-meta-properties": {
+      "count": 1
+    },
+    "unicorn/prefer-string-replace-all": {
+      "count": 1
+    }
+  },
+  "test/docs.test.mjs": {
+    "prefer-named-capture-group": {
+      "count": 8
+    },
+    "require-unicode-regexp": {
+      "count": 13
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/prefer-regexp-exec": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/prefer-string-raw": {
+      "count": 1
+    }
+  },
+  "test/engine.test.mjs": {
+    "curly": {
+      "count": 2
+    },
+    "import/no-namespace": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 10
+    },
+    "no-negated-condition": {
+      "count": 1
+    },
+    "no-promise-executor-return": {
+      "count": 4
+    },
+    "one-var": {
+      "count": 7
+    },
+    "prefer-template": {
+      "count": 2
+    },
+    "promise/always-return": {
+      "count": 1
+    },
+    "promise/avoid-new": {
+      "count": 5
+    },
+    "promise/prefer-await-to-callbacks": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "require-await": {
+      "count": 10
+    },
+    "require-unicode-regexp": {
+      "count": 5
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 5
+    },
+    "typescript/require-await": {
+      "count": 8
+    },
+    "typescript/strict-void-return": {
+      "count": 8
+    },
+    "typescript/unbound-method": {
+      "count": 2
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 2
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 19
+    },
+    "unicorn/no-array-reduce": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 2
+    },
+    "unicorn/no-negated-condition": {
+      "count": 1
+    },
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "test/fixtures/heavy.gen.mjs": {
+    "no-inline-comments": {
+      "count": 2
+    },
+    "one-var": {
+      "count": 7
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 1
+    },
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "test/fixtures/small-grid.gen.mjs": {
+    "one-var": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "test/hashes.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 2
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 1
+    },
+    "unicorn/relative-url-style": {
+      "count": 2
+    }
+  },
+  "test/lazy-loading.test.mjs": {
+    "prefer-template": {
+      "count": 7
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "typescript/strict-void-return": {
+      "count": 1
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    }
+  },
+  "test/lib/accuracy.mjs": {
+    "no-inline-comments": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 4
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "prefer-named-capture-group": {
+      "count": 3
+    },
+    "require-unicode-regexp": {
+      "count": 4
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 1
+    },
+    "unicorn/no-unreadable-array-destructuring": {
+      "count": 1
+    },
+    "unicorn/no-zero-fractions": {
+      "count": 1
+    },
+    "unicorn/prefer-string-replace-all": {
+      "count": 1
+    }
+  },
+  "test/lib/bytes.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "curly": {
+      "count": 5
+    },
+    "no-negated-condition": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 5
+    },
+    "unicorn/no-negated-condition": {
+      "count": 2
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    },
+    "unicorn/prefer-string-raw": {
+      "count": 2
+    }
+  },
+  "test/lib/crashing-zopfli-worker.mjs": {
+    "unicorn/number-literal-case": {
+      "count": 1
+    }
+  },
+  "test/lib/png.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "no-inline-comments": {
+      "count": 4
+    },
+    "no-multi-assign": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 2
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 2
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    },
+    "unicorn/number-literal-case": {
+      "count": 9
+    }
+  },
+  "test/lib/resolve.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "no-negated-condition": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 4
+    },
+    "prefer-named-capture-group": {
+      "count": 3
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 2
+    },
+    "unicorn/no-negated-condition": {
+      "count": 1
+    }
+  },
+  "test/lib/write-failure.mjs": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 2
+    },
+    "unicorn/import-style": {
+      "count": 1
+    }
+  },
+  "test/pipeline.test.mjs": {
+    "no-await-in-loop": {
+      "count": 7
+    },
+    "no-inline-comments": {
+      "count": 1
+    },
+    "no-promise-executor-return": {
+      "count": 4
+    },
+    "one-var": {
+      "count": 13
+    },
+    "oxc/no-map-spread": {
+      "count": 2
+    },
+    "prefer-named-capture-group": {
+      "count": 2
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "promise/avoid-new": {
+      "count": 4
+    },
+    "require-await": {
+      "count": 5
+    },
+    "require-unicode-regexp": {
+      "count": 19
+    },
+    "sort-imports": {
+      "count": 2
+    },
+    "typescript/promise-function-async": {
+      "count": 8
+    },
+    "typescript/require-array-sort-compare": {
+      "count": 1
+    },
+    "typescript/require-await": {
+      "count": 1
+    },
+    "typescript/strict-void-return": {
+      "count": 11
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 4
+    },
+    "unicorn/max-nested-calls": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 2
+    },
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "test/quality.test.mjs": {
+    "no-await-in-loop": {
+      "count": 2
+    },
+    "one-var": {
+      "count": 2
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    }
+  },
+  "test/resolve.test.mjs": {
+    "require-unicode-regexp": {
+      "count": 3
+    }
+  },
+  "test/run.test.mjs": {
+    "curly": {
+      "count": 3
+    },
+    "new-cap": {
+      "count": 30
+    },
+    "no-await-in-loop": {
+      "count": 11
+    },
+    "no-empty-function": {
+      "count": 1
+    },
+    "no-inline-comments": {
+      "count": 3
+    },
+    "one-var": {
+      "count": 19
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "prefer-named-capture-group": {
+      "count": 7
+    },
+    "prefer-template": {
+      "count": 4
+    },
+    "promise/prefer-await-to-callbacks": {
+      "count": 3
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "require-await": {
+      "count": 2
+    },
+    "require-unicode-regexp": {
+      "count": 173
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "typescript/no-dynamic-delete": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "typescript/require-await": {
+      "count": 2
+    },
+    "typescript/strict-void-return": {
+      "count": 1
+    },
+    "unicorn/catch-error-name": {
+      "count": 1
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 11
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 11
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 5
+    },
+    "unicorn/number-literal-case": {
+      "count": 3
+    },
+    "unicorn/prefer-import-meta-properties": {
+      "count": 1
+    },
+    "unicorn/prefer-spread": {
+      "count": 1
+    },
+    "unicorn/prefer-string-replace-all": {
+      "count": 1
+    }
+  },
+  "test/security.test.mjs": {
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "prefer-template": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 11
+    },
+    "typescript/strict-void-return": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 2
+    },
+    "unicorn/prefer-import-meta-properties": {
+      "count": 1
+    }
+  },
+  "test/svg-precision.test.mjs": {
+    "no-await-in-loop": {
+      "count": 8
+    },
+    "one-var": {
+      "count": 11
+    },
+    "require-await": {
+      "count": 2
+    },
+    "require-unicode-regexp": {
+      "count": 24
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "typescript/require-await": {
+      "count": 1
+    },
+    "typescript/strict-void-return": {
+      "count": 1
+    },
+    "typescript/unbound-method": {
+      "count": 2
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/escape-case": {
+      "count": 3
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 1
+    }
+  },
+  "test/vite.test.mjs": {
+    "import/first": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 7
+    },
+    "no-empty-function": {
+      "count": 5
+    },
+    "no-promise-executor-return": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 3
+    },
+    "promise/avoid-new": {
+      "count": 1
+    },
+    "promise/param-names": {
+      "count": 1
+    },
+    "require-await": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 28
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 1
+    },
+    "typescript/prefer-includes": {
+      "count": 2
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "typescript/require-await": {
+      "count": 1
+    },
+    "typescript/strict-void-return": {
+      "count": 6
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 6
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 6
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 10
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    },
+    "unicorn/prefer-import-meta-properties": {
+      "count": 1
+    },
+    "unicorn/prefer-string-raw": {
+      "count": 2
+    },
+    "unicorn/prefer-string-replace-all": {
+      "count": 2
+    }
+  },
+  "test/write-failures.test.mjs": {
+    "no-loop-func": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 11
+    },
+    "prefer-named-capture-group": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 12
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 2
+    },
+    "typescript/no-dynamic-delete": {
+      "count": 1
+    },
+    "typescript/strict-void-return": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 1
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 1
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 3
+    },
+    "unicorn/no-nested-ternary": {
+      "count": 1
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    },
+    "unicorn/relative-url-style": {
+      "count": 2
+    }
+  },
+  "test/zopfli.test.mjs": {
+    "curly": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 5
+    },
+    "require-await": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 5
+    },
+    "typescript/promise-function-async": {
+      "count": 4
+    },
+    "unicorn/max-nested-calls": {
+      "count": 5
+    },
+    "unicorn/no-await-expression-member": {
+      "count": 1
+    },
+    "unicorn/number-literal-case": {
+      "count": 1
+    },
+    "unicorn/numeric-separators-style": {
+      "count": 1
+    },
+    "unicorn/prefer-number-properties": {
+      "count": 1
+    },
+    "unicorn/relative-url-style": {
+      "count": 1
+    }
+  },
+  "vite/cache.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "curly": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 5
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "one-var": {
+      "count": 1
+    },
+    "require-unicode-regexp": {
+      "count": 3
+    },
+    "sort-imports": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "unicorn/explicit-length-check": {
+      "count": 1
+    },
+    "unicorn/import-style": {
+      "count": 1
+    },
+    "unicorn/max-nested-calls": {
+      "count": 1
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 1
+    }
+  },
+  "vite/index.d.mts": {
+    "import/newline-after-import": {
+      "count": 1
+    },
+    "typescript/prefer-readonly-parameter-types": {
+      "count": 2
+    }
+  },
+  "vite/index.mjs": {
+    "curly": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-empty-function": {
+      "count": 1
+    },
+    "no-inline-comments": {
+      "count": 4
+    },
+    "one-var": {
+      "count": 2
+    },
+    "prefer-destructuring": {
+      "count": 3
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    },
+    "require-unicode-regexp": {
+      "count": 1
+    },
+    "typescript/consistent-return": {
+      "count": 1
+    },
+    "typescript/no-confusing-void-expression": {
+      "count": 2
+    },
+    "typescript/no-floating-promises": {
+      "count": 1
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 1
+    },
+    "typescript/promise-function-async": {
+      "count": 1
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "unicorn/catch-error-name": {
+      "count": 3
+    },
+    "unicorn/import-style": {
+      "count": 1
+    }
+  }
+}

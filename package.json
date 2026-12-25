@@ -82,7 +82,7 @@
     "test:node": "node --test 'test/!(astro).test.mjs'",
     "test:astro": "bun test --timeout 240000 ./test/astro.test.mjs",
     "bench": "bun bench/bench.mjs",
-    "lint": "bun lint -c oxlint.repo.json . && knip",
+    "lint": "bun lint --type-aware --pass-on-unpruned-suppressions . && knip",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "check:package": "publint --strict && attw --pack --profile esm-only --exclude-entrypoints ./astro/Head.astro ./astro/middleware ."
