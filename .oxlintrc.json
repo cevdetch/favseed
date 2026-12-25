@@ -1,19 +1,155 @@
 {
-  "categories": { "correctness": "error", "suspicious": "error" },
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "import", "oxc", "promise", "node", "jsx-a11y"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "error",
+    "perf": "error",
+    "style": "error",
+    "restriction": "error",
+    "nursery": "off"
+  },
   "env": { "node": true, "browser": true, "es2024": true },
   "rules": {
+    // Off: no code passes both this rule and its opposite, which is on.
+    "import/no-named-export": "off", // import/no-default-export
+    "import/prefer-default-export": "off", // import/no-default-export
+    "oxc/no-async-await": "off", // promise/prefer-await-to-then
+    "oxc/no-optional-chaining": "off", // typescript/prefer-optional-chain
+    "oxc/no-rest-spread-properties": "off", // prefer-object-spread
+    "no-ternary": "off", // unicorn/prefer-ternary; nested ones stay banned
+    "init-declarations": "off", // no-useless-assignment
+    // Off: the two ban each other's answer for "no value". JSON, SQL and the DOM return null.
+    "no-undefined": "off",
+    "unicorn/no-null": "off",
+    // Off: bans something this code needs, with nothing better to use instead.
+    "import/no-nodejs-modules": "off",
+    "import/no-relative-parent-imports": "off", // every ../ import
+    "node/no-sync": "off", // scripts and hooks are synchronous on purpose
+    "node/no-process-env": "off", // scripts and hooks read their settings there
+    "no-continue": "off", // the alternative is deeper nesting
+    "no-plusplus": "off",
+    // Off: the change it asks for makes the code worse.
+    "capitalized-comments": "off", // capitalizes commands and names
+    "id-length": "off",
+    "import/exports-last": "off", // moves an export away from its code
+    "import/group-exports": "off",
+    "no-magic-numbers": "off", // names for numbers a test or a table explains
+    "sort-keys": "off", // the order of keys often means something
+    "sort-vars": "off", // one-var leaves nothing to sort
+    // On with options.
+    "curly": ["error", "multi-line"], // a one-line guard is clear and shorter
+    "func-style": ["error", "declaration", { "allowArrowFunctions": true }],
+    "one-var": ["error", "never"],
+    "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
+    "no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }],
+    "sort-imports": ["error", { "ignoreCase": true, "ignoreDeclarationSort": true }],
+    "max-statements": ["error", 50],
+    "typescript/prefer-readonly-parameter-types": [
+      "error",
+      { "ignoreInferredTypes": true, "treatMethodsAsReadonly": true }
+    ],
+    // Nursery rules that work today. typescript/no-unnecessary-condition is not one of them: it calls
+    // a flag that a callback sets "always falsy", and removing such a check breaks the code.
+    "no-useless-assignment": "error",
+    "typescript/prefer-optional-chain": "error",
+    "typescript/no-floating-promises": [
+      "error",
+      {
+        "allowForKnownSafeCalls": [
+          {
+            "from": "package",
+            "name": ["test", "it", "describe", "suite", "before", "after", "beforeEach", "afterEach"],
+            "package": "node:test"
+          }
+        ]
+      }
+    ],
+    "complexity": ["error", 15],
+    "max-depth": ["error", 4],
+    "max-lines": [
+      "error",
+      {
+        "max": 500,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "max-lines-per-function": [
+      "error",
+      {
+        "max": 80,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "import/max-dependencies": [
+      "error",
+      {
+        "max": 20
+      }
+    ],
+    // This repo.
     // Every postMessage here goes to a worker or a port, which take no target origin.
     "unicorn/require-post-message-target-origin": "off",
     // Workers and ports have one handler each, and setting onmessage also starts a port.
     "unicorn/prefer-add-event-listener": "off",
-    // Small helpers stay beside the code that uses them.
-    "unicorn/consistent-function-scoping": "off"
+    // PNG, ICO and checksum code works on bits.
+    "no-bitwise": "off"
   },
   "overrides": [
     {
-      // Code passed to a browser page or a child process repeats the names around it.
-      "files": ["test/**", "site/test/**", "bench/**"],
-      "rules": { "no-shadow": "off", "no-underscore-dangle": "off" }
+      // Tools load these files by their default export.
+      "files": ["**/*.config.*", "**/opencode/*.ts"],
+      "rules": { "import/no-default-export": "off" }
+    },
+    {
+      "files": ["**/*.test.*", "**/test/**", "**/tests/**"],
+      "rules": {
+        "max-lines": "off",
+        "max-lines-per-function": "off",
+        "max-statements": "off"
+      }
+    },
+    {
+      // Components are named in PascalCase, import styles for their effect and await their data.
+      "files": ["**/*.astro"],
+      "rules": {
+        "unicorn/filename-case": "off",
+        "import/unambiguous": "off",
+        "import/no-unassigned-import": "off",
+        "node/no-top-level-await": "off"
+      }
+    },
+    {
+      // Plain JavaScript has no types to write, so every parameter counts as any, also when imported.
+      "files": ["**/*.js", "**/*.mjs", "**/*.astro"],
+      "rules": {
+        "typescript/no-unsafe-argument": "off",
+        "typescript/no-unsafe-assignment": "off",
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-member-access": "off",
+        "typescript/no-unsafe-return": "off",
+        "typescript/strict-boolean-expressions": "off",
+        "typescript/no-base-to-string": "off",
+        "typescript/restrict-template-expressions": "off"
+      }
+    },
+    {
+      // An ambient declaration and a classic service worker are not modules.
+      "files": ["vite/client.d.ts", "site/src/sw/sw.js"],
+      "rules": { "import/unambiguous": "off" }
+    },
+    {
+      // Vite and Astro load the plugins by their default export.
+      "files": ["bin/index.*", "astro/index.*", "vite/index.*", "site/src/lib/sections.mjs"],
+      "rules": { "import/no-default-export": "off" }
+    },
+    {
+      // Run directly. Code passed to a browser page or a child process repeats the names around it.
+      "files": ["test/**", "site/test/**", "site/build/**", "bench/**"],
+      "rules": { "node/no-top-level-await": "off", "no-shadow": "off", "no-underscore-dangle": "off" }
     }
   ],
   "ignorePatterns": ["site/dist/**", "site/.astro/**", "site/vendor/**", "bench/out/**", "lib/zopfli-build.mjs"]
