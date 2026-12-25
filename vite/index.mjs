@@ -209,7 +209,7 @@ export default function favseed(options = {}) {
     configureServer(server) {
       // Registered here, not returned: as a post hook, public/ and a framework's router
       // answer first.
-      // oxlint-disable-next-line no-async-endpoint-handlers -- every await is inside the try
+      // eslint-disable-next-line no-async-endpoint-handlers -- every await is inside the try
       server.middlewares.use(async (req, res, next) => {
         if (req.method !== 'GET' && req.method !== 'HEAD') return next();
         // Astro strips its base from req.url before later middleware; Connect keeps the original.
