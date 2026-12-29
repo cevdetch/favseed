@@ -1,5 +1,5 @@
-export * from './favseed.mjs';
-import type { FavseedOptions } from '../astro/types.mjs';
+export * from "./favseed.mjs";
+import type { FavseedOptions } from "../astro/types.mjs";
 
 /** Astro's installer factory. The structural return keeps ordinary library
  * imports independent of the optional Astro peer. For typed hooks, use favseed/astro. */

@@ -10,18 +10,18 @@ import {
   type BuildOptions,
   type Effort,
   type Placement,
-} from 'favseed';
-import * as root from 'favseed';
-import * as core from 'favseed/core';
-import { icoWrap, linkTags, maskableFit, nestForMask, placeInSafeZone } from 'favseed/core';
+} from "favseed";
+import * as root from "favseed";
+import * as core from "favseed/core";
+import { icoWrap, linkTags, maskableFit, nestForMask, placeInSafeZone } from "favseed/core";
 
 const source = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="12"/></svg>';
 const vars = new Map<string, string | number>([
-  ['brand', '#123456'],
-  ['width', 2],
+  ["brand", "#123456"],
+  ["width", 2],
 ]);
 const normalized: Map<string, string> = core.normaliseVars(vars);
-const options: BuildOptions = { ...defineConfig({ vars }), input: 'logo.svg' };
+const options: BuildOptions = { ...defineConfig({ vars }), input: "logo.svg" };
 const result = await buildFiles(options);
 const placement: Placement = result.fit.apple;
 const canvas: number = placement.canvas;
@@ -37,7 +37,7 @@ optimized.then(() => {});
 // @ts-expect-error SVG source must be text.
 optimiseSvg(new Uint8Array());
 // @ts-expect-error The static pass is a boolean.
-optimiseSvg(source, { animation: 'no' });
+optimiseSvg(source, { animation: "no" });
 // @ts-expect-error Precision is the pipeline's own, not an option.
 optimiseSvg(source, { precision: 2 });
 
@@ -45,17 +45,17 @@ const engine = await loadEngine();
 const raw: Uint8Array = await engine.render(source, 48, null);
 const rgba = await engine.renderRgba(source, 48);
 const pixels: Uint8Array = rgba.rgba;
-const ground: number[] = await engine.probe('#fff');
+const ground: number[] = await engine.probe("#fff");
 const encoded = await engine.encode(raw, { colors: 256, quality: 80 });
 const _qualityOnly: Uint8Array = await engine.encode(raw, { quality: 80 });
 const finished: Uint8Array = await engine.finish(encoded, { iterations: 0 });
 const ico: Uint8Array = icoWrap(finished, 48);
 // @ts-expect-error ICO input must be bytes.
-icoWrap('png', 48);
+icoWrap("png", 48);
 // @ts-expect-error Engine rendering is asynchronous.
 const _immediate: Uint8Array = engine.render(source, 48);
 // @ts-expect-error Engine options require a numeric iteration count.
-engine.finish(raw, { iterations: '15' });
+engine.finish(raw, { iterations: "15" });
 const fit = maskableFit(rgba);
 const radius: number = fit.radius;
 const safe = await placeInSafeZone(source, engine.renderRgba, 48);
@@ -72,7 +72,7 @@ await core.placeInSafeZone(
 // @ts-expect-error Renderer callbacks must return decoded pixels, not PNG bytes.
 placeInSafeZone(source, engine.render, 48);
 const nested: string = nestForMask(source, 32, 48);
-const tags: string = linkTags('/blog/', true);
+const tags: string = linkTags("/blog/", true);
 // @ts-expect-error The core helpers live in favseed/core only.
 void root.icoWrap;
 // @ts-expect-error The core helpers live in favseed/core only.
@@ -80,7 +80,7 @@ void root.placeInSafeZone;
 const sameError: typeof FavseedError = core.FavseedError;
 
 const files: string[] = CONFIG_FILES;
-const loaded = await loadConfigFile('.');
+const loaded = await loadConfigFile(".");
 const configFile: string | null = loaded.file;
 const ignored: string[] = loaded.ignored;
 const rawQuality: unknown = loaded.config.quality;
@@ -107,11 +107,11 @@ const bg: string = core.DEFAULT_BG;
 const squared = core.squareIconSvg(source);
 const warning: string | null = squared.warning;
 const hasIcon: boolean = core.declaresIcon(tags);
-const icons = core.manifestIcons({ sizes, base: '/blog/', purpose: 'any maskable' });
+const icons = core.manifestIcons({ sizes, base: "/blog/", purpose: "any maskable" });
 const iconUrl: string = icons[0].src;
-const manifest: string = core.manifestJson({ sizes, extra: { name: 'Example' } });
+const manifest: string = core.manifestJson({ sizes, extra: { name: "Example" } });
 const mapped = await core.mapImages(
-  [{ px: 48, name: 'small' }],
+  [{ px: 48, name: "small" }],
   (item) => item.px,
   async (item) => ({ name: item.name, bytes: raw }),
   { serial: true },
@@ -125,7 +125,7 @@ void mapped[0].missing;
 core.mapImages([48], String, String);
 await core.mapImages([48], (size) => size, String, { serial: true, extraBytes: (size) => size * size * 42 });
 // @ts-expect-error Manifest sizes are numeric.
-core.manifestIcons({ sizes: ['48'] });
+core.manifestIcons({ sizes: ["48"] });
 
 export {
   canvas,

@@ -2,11 +2,11 @@
 // bytes and returns lists and hashes, so it is tested without a build. The engine graph is
 // followed by file name: Vite writes every chunk, worker and asset URL into the importing file as
 // a string holding the hashed name, so a name found in a file's text is a file it loads.
-import { createHash } from 'node:crypto';
+import { createHash } from "node:crypto";
 
-const ASTRO = '/_astro/';
+const ASTRO = "/_astro/";
 const url = (name) => ASTRO + name;
-const text = (bytes) => new TextDecoder('latin1').decode(bytes);
+const text = (bytes) => new TextDecoder("latin1").decode(bytes);
 
 const closure = (roots, astro) => {
   const names = [...astro.keys()];
@@ -31,9 +31,9 @@ const only = (astro, pattern) => {
 };
 
 const hash = (entries) => {
-  const sha = createHash('sha256');
-  for (const [path, bytes] of entries) sha.update(`${path}\0`).update(bytes).update('\0');
-  return sha.digest('hex');
+  const sha = createHash("sha256");
+  for (const [path, bytes] of entries) sha.update(`${path}\0`).update(bytes).update("\0");
+  return sha.digest("hex");
 };
 
 export function offlineLists({ html, precache, astro, other }) {
@@ -69,6 +69,6 @@ export function offlineLists({ html, precache, astro, other }) {
   const engineHash = hash(
     [...new Set([...engines.threaded, ...engines.compatibility])].toSorted().map((u) => [u, bytesOf(u)]),
   );
-  const version = hash([['engine', new TextEncoder().encode(engineHash)], ...pages.map((u) => [u, bytesOf(u)])]);
+  const version = hash([["engine", new TextEncoder().encode(engineHash)], ...pages.map((u) => [u, bytesOf(u)])]);
   return { pages, engines, engineHash, version, unlisted };
 }

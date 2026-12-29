@@ -1,17 +1,17 @@
 // Fresh processes make eager imports observable without timing thresholds or
 // replacing the optimizer: reject only loads these entry paths must not need.
-import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { promisify } from 'node:util';
-import { describe, it } from 'node:test';
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+import { describe, it } from "node:test";
 
 const exec = promisify(execFile);
-const ROOT = fileURLToPath(new URL('../', import.meta.url));
-const CLI = new URL('../bin/favseed.mjs', import.meta.url).href;
-const ASTRO = new URL('../astro/index.mjs', import.meta.url).href;
-const probe = (source) => exec('node', ['--input-type=module', '--eval', source], { cwd: ROOT, timeout: 15000 });
+const ROOT = fileURLToPath(new URL("../", import.meta.url));
+const CLI = new URL("../bin/favseed.mjs", import.meta.url).href;
+const ASTRO = new URL("../astro/index.mjs", import.meta.url).href;
+const probe = (source) => exec("node", ["--input-type=module", "--eval", source], { cwd: ROOT, timeout: 15000 });
 const guard = (blockBuild = false) => `
   import assert from 'node:assert/strict';
   import { registerHooks } from 'node:module';
@@ -19,7 +19,7 @@ const guard = (blockBuild = false) => `
   registerHooks({ resolve(specifier, context, next) {
     const resolved = next(specifier, context);
     if (specifier === 'svgo' || specifier === 'svgo/browser' || specifier === '@napi-rs/image') engines.add(resolved.url);
-    ${blockBuild ? `assert.notEqual(resolved.url, ${JSON.stringify(CLI)}, 'Astro configuration loaded the Node build module');` : ''}
+    ${blockBuild ? `assert.notEqual(resolved.url, ${JSON.stringify(CLI)}, 'Astro configuration loaded the Node build module');` : ""}
     return resolved;
   }, load(url, context, next) {
     assert.ok(!engines.has(url), 'Build engine loaded on a non-building path');
@@ -27,8 +27,8 @@ const guard = (blockBuild = false) => `
   }});
 `;
 
-describe('lazy build dependencies', () => {
-  it('includes the installed SVG optimizer in cache identity without loading it', async () => {
+describe("lazy build dependencies", () => {
+  it("includes the installed SVG optimizer in cache identity without loading it", async () => {
     await probe(
       guard() +
         `
@@ -43,7 +43,7 @@ describe('lazy build dependencies', () => {
     );
   });
 
-  it('exposes the Astro factory and existing library API at the package root without loading engines', async () => {
+  it("exposes the Astro factory and existing library API at the package root without loading engines", async () => {
     await probe(
       guard() +
         `
@@ -59,7 +59,7 @@ describe('lazy build dependencies', () => {
     );
   });
 
-  it('runs help and version without loading SVG or native engines', async () => {
+  it("runs help and version without loading SVG or native engines", async () => {
     const { stdout } = await probe(
       guard() +
         `
@@ -69,8 +69,8 @@ describe('lazy build dependencies', () => {
     `,
     );
     assert.match(stdout, /Usage:\s+favseed/);
-    const imageVersion = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).dependencies[
-      '@napi-rs/image'
+    const imageVersion = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).dependencies[
+      "@napi-rs/image"
     ];
     // A substring check rather than a RegExp built from package.json, which code scanning
     // reports as regular-expression injection.
@@ -78,7 +78,7 @@ describe('lazy build dependencies', () => {
     assert.ok(stdout.includes(`(@napi-rs/image ${imageVersion}`), stdout);
   });
 
-  it('rejects invalid build options and non-SVG input without loading build engines', async () => {
+  it("rejects invalid build options and non-SVG input without loading build engines", async () => {
     await probe(
       guard() +
         `
@@ -94,12 +94,12 @@ describe('lazy build dependencies', () => {
     );
   });
 
-  it('loads Astro configuration, sync and preview without the Node build module', async () => {
+  it("loads Astro configuration, sync and preview without the Node build module", async () => {
     await probe(
       guard(true) +
         `
       const { default: favseed } = await import(${JSON.stringify(ASTRO)});
-      const root = new URL(${JSON.stringify(new URL('../unused/', import.meta.url).href)});
+      const root = new URL(${JSON.stringify(new URL("../unused/", import.meta.url).href)});
       for (const command of ['sync', 'preview']) {
         const integration = favseed();
         await integration.hooks['astro:config:setup']({command,
@@ -111,12 +111,12 @@ describe('lazy build dependencies', () => {
     );
   });
 
-  it('registers the Vite plugin for dev and build without loading build engines', async () => {
+  it("registers the Vite plugin for dev and build without loading build engines", async () => {
     await probe(
       guard() +
         `
       const { default: favseed } = await import(${JSON.stringify(ASTRO)});
-      const root = new URL(${JSON.stringify(new URL('../unused/', import.meta.url).href)});
+      const root = new URL(${JSON.stringify(new URL("../unused/", import.meta.url).href)});
       for (const command of ['dev', 'build']) {
         const configs = [];
         await favseed().hooks['astro:config:setup']({command,
@@ -129,7 +129,7 @@ describe('lazy build dependencies', () => {
     );
   });
 
-  it('keeps SVG results and errors synchronous, including repeated calls during an external ESM import', async () => {
+  it("keeps SVG results and errors synchronous, including repeated calls during an external ESM import", async () => {
     await probe(`
       import assert from 'node:assert/strict';
       import { readFileSync } from 'node:fs';
@@ -145,7 +145,7 @@ describe('lazy build dependencies', () => {
     `);
   });
 
-  it('builds concurrently with the bundled optimizer and keeps later SVG calls synchronous', async () => {
+  it("builds concurrently with the bundled optimizer and keeps later SVG calls synchronous", async () => {
     await probe(`
       import assert from 'node:assert/strict';
       import { registerHooks } from 'node:module';
@@ -166,7 +166,7 @@ describe('lazy build dependencies', () => {
     `);
   });
 
-  it('preserves a synchronous SVG stage initialized while a first build is pending', async () => {
+  it("preserves a synchronous SVG stage initialized while a first build is pending", async () => {
     await probe(`
       import assert from 'node:assert/strict';
       import { readFileSync } from 'node:fs';
@@ -181,7 +181,7 @@ describe('lazy build dependencies', () => {
     `);
   });
 
-  it('retries a first build after a transient optimizer resolution failure', async () => {
+  it("retries a first build after a transient optimizer resolution failure", async () => {
     await probe(`
       import assert from 'node:assert/strict';
       import { registerHooks } from 'node:module';
@@ -200,7 +200,7 @@ describe('lazy build dependencies', () => {
     `);
   });
 
-  it('validates Astro configuration before sync or preview without loading build engines', async () => {
+  it("validates Astro configuration before sync or preview without loading build engines", async () => {
     await probe(
       guard(true) +
         `

@@ -1,8 +1,8 @@
 // Exercise the actual middleware with Web Response bodies. Only Astro's virtual
 // configuration module is supplied here; no implementation code is replaced.
-import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
-import { setTimeout as delay } from 'node:timers/promises';
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { setTimeout as delay } from "node:timers/promises";
 
 const LINKS =
   '<link rel="icon" href="/blog/favicon.ico" sizes="48x48">\n' +
@@ -13,16 +13,16 @@ const LINKS =
 let hook;
 if (globalThis.Bun) {
   globalThis.Bun.plugin({
-    name: 'virtual-favseed',
+    name: "virtual-favseed",
     setup(build) {
-      build.module('virtual:favseed', () => ({ exports: { links: LINKS }, loader: 'object' }));
+      build.module("virtual:favseed", () => ({ exports: { links: LINKS }, loader: "object" }));
     },
   });
 } else {
-  const { registerHooks } = await import('node:module');
+  const { registerHooks } = await import("node:module");
   hook = registerHooks({
     resolve(specifier, context, next) {
-      return specifier === 'virtual:favseed'
+      return specifier === "virtual:favseed"
         ? {
             url: `data:text/javascript,${encodeURIComponent(`export const links = ${JSON.stringify(LINKS)};`)}`,
             shortCircuit: true,
@@ -33,14 +33,14 @@ if (globalThis.Bun) {
 }
 let onRequest;
 try {
-  ({ onRequest } = await import('../astro/middleware.mjs'));
+  ({ onRequest } = await import("../astro/middleware.mjs"));
 } finally {
   hook?.deregister();
 }
 
 const encode = (text) => new TextEncoder().encode(text);
 const htmlResponse = (body, init = {}) =>
-  new Response(body, { headers: { 'content-type': 'text/html; charset=utf-8' }, ...init });
+  new Response(body, { headers: { "content-type": "text/html; charset=utf-8" }, ...init });
 const run = (response) => onRequest({}, async () => response);
 const chunks = (values) =>
   new ReadableStream({
@@ -55,21 +55,21 @@ const promptly = async (operation) => {
   try {
     return await Promise.race([
       operation,
-      delay(2000, undefined, { signal: abort.signal }).then(() => assert.fail('head waited for the unfinished body')),
+      delay(2000, undefined, { signal: abort.signal }).then(() => assert.fail("head waited for the unfinished body")),
     ]);
   } finally {
     abort.abort();
   }
 };
 
-describe('Astro streaming head injection', () => {
-  it('delivers the injected head while the body is still pending', async () => {
+describe("Astro streaming head injection", () => {
+  it("delivers the injected head while the body is still pending", async () => {
     let source;
     const input = htmlResponse(
       new ReadableStream({
         start(c) {
           source = c;
-          c.enqueue(encode('<html><head><title>Hi</title></head>'));
+          c.enqueue(encode("<html><head><title>Hi</title></head>"));
         },
       }),
     );
@@ -80,11 +80,11 @@ describe('Astro streaming head injection', () => {
       const received = [];
       await promptly(
         (async () => {
-          while (!Buffer.concat(received).includes('</head>')) received.push(Buffer.from((await reader.read()).value));
+          while (!Buffer.concat(received).includes("</head>")) received.push(Buffer.from((await reader.read()).value));
         })(),
       );
       assert.equal(Buffer.concat(received).toString(), `<html><head><title>Hi</title>${LINKS}</head>`);
-      source.enqueue(encode('<body>later</body></html>'));
+      source.enqueue(encode("<body>later</body></html>"));
       source.close();
       const tail = [];
       for (;;) {
@@ -92,15 +92,15 @@ describe('Astro streaming head injection', () => {
         if (part.done) break;
         tail.push(Buffer.from(part.value));
       }
-      assert.equal(Buffer.concat(tail).toString(), '<body>later</body></html>');
+      assert.equal(Buffer.concat(tail).toString(), "<body>later</body></html>");
     } finally {
       if (!reader) source.close();
       else await reader.cancel();
     }
   });
 
-  it('inserts exactly once across every byte split, preserving BOM and multibyte text', async () => {
-    const input = Buffer.from('\uFEFF<html><head><title>café 🐱</title></head><body>世界</body></html>');
+  it("inserts exactly once across every byte split, preserving BOM and multibyte text", async () => {
+    const input = Buffer.from("\uFEFF<html><head><title>café 🐱</title></head><body>世界</body></html>");
     const expected = Buffer.from(`\uFEFF<html><head><title>café 🐱</title>${LINKS}</head><body>世界</body></html>`);
     for (let split = 0; split <= input.length; split++) {
       assert.deepEqual(
@@ -115,27 +115,27 @@ describe('Astro streaming head injection', () => {
     );
   });
 
-  it('preserves undecodable bytes around the insertion', async () => {
+  it("preserves undecodable bytes around the insertion", async () => {
     const input = Buffer.concat([
-      Buffer.from('<head>'),
+      Buffer.from("<head>"),
       Buffer.from([0xff, 0xc0]),
-      Buffer.from('</head>'),
+      Buffer.from("</head>"),
       Buffer.from([0xfe]),
     ]);
     const expected = Buffer.concat([
-      Buffer.from('<head>'),
+      Buffer.from("<head>"),
       Buffer.from([0xff, 0xc0]),
-      Buffer.from(LINKS + '</head>'),
+      Buffer.from(LINKS + "</head>"),
       Buffer.from([0xfe]),
     ]);
     assert.deepEqual(await bytes(await run(htmlResponse(chunks([input])))), expected);
   });
 
-  it('honors existing icon tokens in the head across chunk boundaries', async () => {
+  it("honors existing icon tokens in the head across chunk boundaries", async () => {
     for (const declaration of [
       '<link rel="shortcut icon" href="custom.ico">',
       "<LINK REL='alternate ICON' href='custom.svg'>",
-      '<link rel=icon href=custom.ico>',
+      "<link rel=icon href=custom.ico>",
     ]) {
       const input = encode(`<head>${declaration}</head><body>unchanged</body>`);
       assert.deepEqual(
@@ -145,7 +145,7 @@ describe('Astro streaming head injection', () => {
     }
   });
 
-  it('ignores body icon links when deciding whether to inject', async () => {
+  it("ignores body icon links when deciding whether to inject", async () => {
     const input = '<head></head><body><link rel="icon" href="body.svg"></body>';
     assert.equal(
       await (await run(htmlResponse(input))).text(),
@@ -153,15 +153,15 @@ describe('Astro streaming head injection', () => {
     );
   });
 
-  it('recognizes ASCII case variations in the closing head', async () => {
+  it("recognizes ASCII case variations in the closing head", async () => {
     assert.equal(
-      await (await run(htmlResponse('<HEAD></HeAd><body>ok</body>'))).text(),
+      await (await run(htmlResponse("<HEAD></HeAd><body>ok</body>"))).text(),
       `<HEAD>${LINKS}</HeAd><body>ok</body>`,
     );
   });
 
-  it('releases 64KiB without a head marker and passes later bytes through unchanged', async () => {
-    const prefix = encode('<head>' + 'x'.repeat(65536 - 6));
+  it("releases 64KiB without a head marker and passes later bytes through unchanged", async () => {
+    const prefix = encode("<head>" + "x".repeat(65536 - 6));
     let source;
     let reader;
     try {
@@ -179,9 +179,9 @@ describe('Astro streaming head injection', () => {
       );
       reader = output.body.getReader();
       assert.deepEqual(Buffer.from((await promptly(reader.read())).value), Buffer.from(prefix));
-      source.enqueue(encode('</head><body>late</body>'));
+      source.enqueue(encode("</head><body>late</body>"));
       source.close();
-      assert.equal(Buffer.from((await reader.read()).value).toString(), '</head><body>late</body>');
+      assert.equal(Buffer.from((await reader.read()).value).toString(), "</head><body>late</body>");
       assert.equal((await reader.read()).done, true);
     } finally {
       if (!reader) source.close();
@@ -189,48 +189,48 @@ describe('Astro streaming head injection', () => {
     }
   });
 
-  it('applies the cap within a single large chunk and flushes incomplete heads unchanged', async () => {
-    for (const input of ['', '<html><head>unfinished', '<head>' + 'x'.repeat(65536) + '</head><body>end</body>']) {
+  it("applies the cap within a single large chunk and flushes incomplete heads unchanged", async () => {
+    for (const input of ["", "<html><head>unfinished", "<head>" + "x".repeat(65536) + "</head><body>end</body>"]) {
       assert.equal(Buffer.compare(await bytes(await run(htmlResponse(input))), Buffer.from(input)), 0);
     }
-    const exact = '<head>' + 'x'.repeat(65536 - 13) + '</head>';
-    assert.equal(await (await run(htmlResponse(exact))).text(), '<head>' + 'x'.repeat(65536 - 13) + LINKS + '</head>');
+    const exact = "<head>" + "x".repeat(65536 - 13) + "</head>";
+    assert.equal(await (await run(htmlResponse(exact))).text(), "<head>" + "x".repeat(65536 - 13) + LINKS + "</head>");
   });
 
-  it('keeps status and other headers while dropping the stale HTML length', async () => {
+  it("keeps status and other headers while dropping the stale HTML length", async () => {
     const output = await run(
-      new Response('<head></head>', {
+      new Response("<head></head>", {
         status: 404,
-        statusText: 'Missing',
+        statusText: "Missing",
         headers: {
-          'content-type': 'text/html',
-          'content-length': '13',
-          'cache-control': 'private',
-          'x-test': 'kept',
-          'set-cookie': 'a=b; HttpOnly',
+          "content-type": "text/html",
+          "content-length": "13",
+          "cache-control": "private",
+          "x-test": "kept",
+          "set-cookie": "a=b; HttpOnly",
         },
       }),
     );
     assert.equal(output.status, 404);
-    assert.equal(output.statusText, 'Missing');
-    assert.equal(output.headers.get('content-length'), null);
-    assert.equal(output.headers.get('cache-control'), 'private');
-    assert.equal(output.headers.get('x-test'), 'kept');
-    assert.deepEqual(output.headers.getSetCookie(), ['a=b; HttpOnly']);
+    assert.equal(output.statusText, "Missing");
+    assert.equal(output.headers.get("content-length"), null);
+    assert.equal(output.headers.get("cache-control"), "private");
+    assert.equal(output.headers.get("x-test"), "kept");
+    assert.deepEqual(output.headers.getSetCookie(), ["a=b; HttpOnly"]);
     assert.equal(await output.text(), `<head>${LINKS}</head>`);
   });
 
-  it('returns non-HTML and null-body responses without consuming or replacing them', async () => {
+  it("returns non-HTML and null-body responses without consuming or replacing them", async () => {
     for (const response of [
-      new Response('{"ok":true}', { headers: { 'content-type': 'application/json', 'content-length': '11' } }),
-      new Response(null, { status: 204, headers: { 'content-type': 'text/html' } }),
+      new Response('{"ok":true}', { headers: { "content-type": "application/json", "content-length": "11" } }),
+      new Response(null, { status: 204, headers: { "content-type": "text/html" } }),
     ]) {
       assert.equal(await run(response), response);
       assert.equal(response.bodyUsed, false);
     }
   });
 
-  it('forwards cancellation to the source without draining the body', async () => {
+  it("forwards cancellation to the source without draining the body", async () => {
     let pulls = 0;
     let cancelled;
     const cancellation = new Promise((resolve) => {
@@ -239,7 +239,7 @@ describe('Astro streaming head injection', () => {
     const input = htmlResponse(
       new ReadableStream({
         start(c) {
-          c.enqueue(encode('<head></head>'));
+          c.enqueue(encode("<head></head>"));
         },
         pull(c) {
           pulls++;
@@ -253,13 +253,13 @@ describe('Astro streaming head injection', () => {
     const output = await promptly(run(input));
     const reader = output.body.getReader();
     await reader.read();
-    await reader.cancel('client left');
-    assert.equal(await promptly(cancellation), 'client left');
+    await reader.cancel("client left");
+    assert.equal(await promptly(cancellation), "client left");
     assert.ok(pulls <= 2, `eagerly pulled ${pulls} body chunks`);
   });
 
-  it('propagates upstream failures before and after the head', async () => {
-    for (const prefix of ['<head>unfinished', '<head></head><body>partial']) {
+  it("propagates upstream failures before and after the head", async () => {
+    for (const prefix of ["<head>unfinished", "<head></head><body>partial"]) {
       let source;
       const input = htmlResponse(
         new ReadableStream({
@@ -271,25 +271,25 @@ describe('Astro streaming head injection', () => {
       );
       const output = await promptly(run(input));
       const reader = output.body.getReader();
-      if (prefix.includes('</head>')) {
+      if (prefix.includes("</head>")) {
         const received = [];
-        while (!Buffer.concat(received).includes('</head>'))
+        while (!Buffer.concat(received).includes("</head>"))
           received.push(Buffer.from((await promptly(reader.read())).value));
         assert.match(Buffer.concat(received).toString(), /favicon\.ico/);
       }
-      source.error(new Error('render failed'));
+      source.error(new Error("render failed"));
       await assert.rejects(reader.read(), /render failed/);
     }
   });
 
-  it('does not let a consumed link chunk change another response', async () => {
-    const first = await run(htmlResponse('<head></head>'));
+  it("does not let a consumed link chunk change another response", async () => {
+    const first = await run(htmlResponse("<head></head>"));
     const reader = first.body.getReader();
     for (;;) {
       const { value, done } = await reader.read();
       if (done) break;
-      if (Buffer.from(value).includes('/blog/favicon.ico')) value.fill(0);
+      if (Buffer.from(value).includes("/blog/favicon.ico")) value.fill(0);
     }
-    assert.equal(await (await run(htmlResponse('<head></head>'))).text(), `<head>${LINKS}</head>`);
+    assert.equal(await (await run(htmlResponse("<head></head>"))).text(), `<head>${LINKS}</head>`);
   });
 });

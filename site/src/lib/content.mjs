@@ -1,9 +1,9 @@
 // URLs, breadcrumbs and neighbours for the Markdown pages, from their collection entries.
-import { SITE } from './site.mjs';
+import { SITE } from "./site.mjs";
 
-export const slugOf = (entry) => entry.id.replace(/(^|\/)index$/, '');
+export const slugOf = (entry) => entry.id.replace(/(^|\/)index$/, "");
 export const pathOf = (entry) => `/${slugOf(entry)}`;
-export const sectionOf = (entry) => slugOf(entry).split('/')[0];
+export const sectionOf = (entry) => slugOf(entry).split("/")[0];
 
 const siblings = (entry, entries) =>
   entries.filter((other) => sectionOf(other) === sectionOf(entry)).toSorted((a, b) => a.data.order - b.data.order);
@@ -26,4 +26,4 @@ export const pagerOf = (entry, entries) => {
 // then the Markdown as written. Read away from the site, a root-relative link has no host, so
 // links to the site's own pages become absolute here; the HTML pages keep them relative.
 export const markdownOf = (entry) =>
-  `# ${entry.data.heading}\n\n${entry.data.lede}\n\n${entry.body.trim()}\n`.replaceAll('](/', `](${SITE}/`);
+  `# ${entry.data.heading}\n\n${entry.data.lede}\n\n${entry.body.trim()}\n`.replaceAll("](/", `](${SITE}/`);

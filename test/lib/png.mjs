@@ -8,31 +8,31 @@
 // Adam7 is unsupported by design: neither of the engine's encodes interlaces, so supporting
 // it would be untested code standing in for a clear error.
 
-import { crc32, deflateSync, inflateSync } from 'node:zlib';
+import { crc32, deflateSync, inflateSync } from "node:zlib";
 
 const SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 /** Split a PNG into its chunks. Returns { type -> Buffer[] } plus the IHDR fields. */
 export function chunks(buf) {
-  if (buf.length < 8 || !buf.subarray(0, 8).equals(SIGNATURE)) throw new Error('not a PNG');
+  if (buf.length < 8 || !buf.subarray(0, 8).equals(SIGNATURE)) throw new Error("not a PNG");
   const out = new Map();
   let i = 8;
   while (i + 8 <= buf.length) {
     const len = buf.readUInt32BE(i);
-    const type = buf.toString('latin1', i + 4, i + 8);
+    const type = buf.toString("latin1", i + 4, i + 8);
     const data = buf.subarray(i + 8, i + 8 + len);
     if (!out.has(type)) out.set(type, []);
     out.get(type).push(data);
     i += 12 + len; // length + type + data + CRC
-    if (type === 'IEND') break;
+    if (type === "IEND") break;
   }
   return out;
 }
 
 /** IHDR only: cheap, and enough for a dimensions assertion. */
 export function header(buf) {
-  const ihdr = chunks(buf).get('IHDR')?.[0];
-  if (!ihdr) throw new Error('no IHDR');
+  const ihdr = chunks(buf).get("IHDR")?.[0];
+  if (!ihdr) throw new Error("no IHDR");
   return {
     width: ihdr.readUInt32BE(0),
     height: ihdr.readUInt32BE(4),
@@ -61,14 +61,14 @@ const paeth = (a, b, c) => {
  */
 export function decode(buf) {
   const h = header(buf);
-  if (h.interlace !== 0) throw new Error('interlaced PNG is not supported');
+  if (h.interlace !== 0) throw new Error("interlaced PNG is not supported");
   const chs = CHANNELS[h.colorType];
   if (!chs) throw new Error(`unsupported colour type ${h.colorType}`);
 
   const cs = chunks(buf);
-  const raw = inflateSync(Buffer.concat(cs.get('IDAT') ?? []));
-  const plte = cs.get('PLTE')?.[0];
-  const trns = cs.get('tRNS')?.[0];
+  const raw = inflateSync(Buffer.concat(cs.get("IDAT") ?? []));
+  const plte = cs.get("PLTE")?.[0];
+  const trns = cs.get("tRNS")?.[0];
 
   const bpp = Math.max(1, (chs * h.depth) >> 3); // filters work on whole bytes
   const rowBytes = Math.ceil((chs * h.depth * h.width) / 8);
@@ -148,7 +148,7 @@ export function encode({ width, height, data, palette }) {
   const chunk = (type, data) => {
     const len = Buffer.alloc(4);
     len.writeUInt32BE(data.length);
-    const body = Buffer.concat([Buffer.from(type, 'latin1'), data]);
+    const body = Buffer.concat([Buffer.from(type, "latin1"), data]);
     const c = Buffer.alloc(4);
     c.writeUInt32BE(crc32(body));
     return Buffer.concat([len, body, c]);
@@ -163,14 +163,14 @@ export function encode({ width, height, data, palette }) {
   ihdr[12] = 0;
   return Buffer.concat([
     SIGNATURE,
-    chunk('IHDR', ihdr),
+    chunk("IHDR", ihdr),
     ...(palette
       ? [
-          chunk('PLTE', Buffer.from(palette.flatMap((rgba) => rgba.slice(0, 3)))),
-          chunk('tRNS', Buffer.from(palette.map((rgba) => rgba[3]))),
+          chunk("PLTE", Buffer.from(palette.flatMap((rgba) => rgba.slice(0, 3)))),
+          chunk("tRNS", Buffer.from(palette.map((rgba) => rgba[3]))),
         ]
       : []),
-    chunk('IDAT', deflateSync(raw)),
-    chunk('IEND', Buffer.alloc(0)),
+    chunk("IDAT", deflateSync(raw)),
+    chunk("IEND", Buffer.alloc(0)),
   ]);
 }

@@ -1,5 +1,5 @@
-import type { Effort, PlacementMetrics, RgbaImage, SvgVariables } from './types.mjs';
-export type { Effort, PlacementMetrics, RgbaImage, SvgVariables } from './types.mjs';
+import type { Effort, PlacementMetrics, RgbaImage, SvgVariables } from "./types.mjs";
+export type { Effort, PlacementMetrics, RgbaImage, SvgVariables } from "./types.mjs";
 
 export class FavseedError extends Error {}
 
@@ -70,7 +70,7 @@ export function placeInSafeZone(
   iconData: string,
   render: (svgText: string, px: number) => RgbaImage | PromiseLike<RgbaImage>,
   canvas: number,
-  padding?: number | 'auto',
+  padding?: number | "auto",
 ): Promise<SafeZonePlacement>;
 
 /** base is concatenated as supplied; use a trailing slash, e.g. /blog/. */

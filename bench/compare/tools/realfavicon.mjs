@@ -4,32 +4,32 @@
 // official `realfavicon generate` CLI runs for a settings file holding only those defaults.
 // The default embeds attribution metadata in every PNG and SVG (src/metadata/index.ts); it stays,
 // because it is the default.
-import { readFile } from 'node:fs/promises';
-import { importDep, pinned } from '../deps.mjs';
+import { readFile } from "node:fs/promises";
+import { importDep, pinned } from "../deps.mjs";
 
-const pkg = pinned('@realfavicongenerator/generate-favicon', '0.9.0');
-const adapterPkg = pinned('@realfavicongenerator/image-adapter-node', '0.9.0');
+const pkg = pinned("@realfavicongenerator/generate-favicon", "0.9.0");
+const adapterPkg = pinned("@realfavicongenerator/image-adapter-node", "0.9.0");
 const { generateFaviconFiles, initFaviconIconSettings, stringToSvg } = await importDep(
-  '@realfavicongenerator/generate-favicon',
+  "@realfavicongenerator/generate-favicon",
 );
-const { getNodeImageAdapter } = await importDep('@realfavicongenerator/image-adapter-node');
+const { getNodeImageAdapter } = await importDep("@realfavicongenerator/image-adapter-node");
 const adapter = await getNodeImageAdapter();
 
-export const id = 'realfavicon';
+export const id = "realfavicon";
 export const label = `RealFaviconGenerator (generate-favicon ${pkg.version})`;
 export const versions = {
-  '@realfavicongenerator/generate-favicon': pkg.version,
-  '@realfavicongenerator/image-adapter-node': adapterPkg.version,
+  "@realfavicongenerator/generate-favicon": pkg.version,
+  "@realfavicongenerator/image-adapter-node": adapterPkg.version,
 };
 // The node adapter renders, with its own sharp copy (0.34.5): the reference uses the same one.
 export const sharpFrom = adapterPkg.path;
 
 const generate = async (svgPath) => {
-  const masterIcon = { icon: stringToSvg(await readFile(svgPath, 'utf8'), adapter) };
-  const files = await generateFaviconFiles(masterIcon, { icon: initFaviconIconSettings(), path: '/' }, adapter);
+  const masterIcon = { icon: stringToSvg(await readFile(svgPath, "utf8"), adapter) };
+  const files = await generateFaviconFiles(masterIcon, { icon: initFaviconIconSettings(), path: "/" }, adapter);
   return Object.entries(files).map(([name, contents]) => ({
     name,
-    bytes: new Uint8Array(typeof contents === 'string' ? Buffer.from(contents) : contents),
+    bytes: new Uint8Array(typeof contents === "string" ? Buffer.from(contents) : contents),
   }));
 };
 
@@ -43,5 +43,5 @@ export async function wholeSet(svgPath) {
 export async function likeForLike(svgPath) {
   const files = await generate(svgPath);
   const pick = (name) => files.find((file) => file.name === name).bytes;
-  return { 192: pick('web-app-manifest-192x192.png'), 512: pick('web-app-manifest-512x512.png') };
+  return { 192: pick("web-app-manifest-192x192.png"), 512: pick("web-app-manifest-512x512.png") };
 }

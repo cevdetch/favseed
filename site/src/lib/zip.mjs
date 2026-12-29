@@ -8,7 +8,7 @@
 // Zip64 is not implemented. An icon set is kilobytes; if one ever exceeds 4 GB the throw below
 // is the correct outcome.
 
-import { crc32 } from '../../../lib/engine.mjs';
+import { crc32 } from "../../../lib/engine.mjs";
 
 /**
  * `files` is [{ name, bytes }]. Returns a Uint8Array.

@@ -23,29 +23,29 @@
 //
 // Build the site first: bun --filter favseed-site build. For --before, build the earlier
 // commit in a worktree: see USAGE below and "Reproducing" in bench/browser/README.md.
-import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { createServer } from 'node:http';
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
-import { cpus } from 'node:os';
-import { extname, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { brotliCompressSync, constants } from 'node:zlib';
-import { chromium } from '../site/node_modules/@playwright/test/index.mjs';
-import { isolationHeaders, securityHeaders } from '../site/headers.mjs';
-import { benchmarkPath } from './path.mjs';
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { createServer } from "node:http";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { cpus } from "node:os";
+import { extname, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { brotliCompressSync, constants } from "node:zlib";
+import { chromium } from "../site/node_modules/@playwright/test/index.mjs";
+import { isolationHeaders, securityHeaders } from "../site/headers.mjs";
+import { benchmarkPath } from "./path.mjs";
 
-const ROOT = fileURLToPath(new URL('../', import.meta.url));
-const SITE_DIST = resolve(ROOT, 'site/dist');
-const FIXTURES = resolve(ROOT, 'test/fixtures');
-const README = resolve(ROOT, 'bench/browser/README.md');
-const CHECKPOINT_DIR = resolve(ROOT, 'bench/out/browser');
+const ROOT = fileURLToPath(new URL("../", import.meta.url));
+const SITE_DIST = resolve(ROOT, "site/dist");
+const FIXTURES = resolve(ROOT, "test/fixtures");
+const README = resolve(ROOT, "bench/browser/README.md");
+const CHECKPOINT_DIR = resolve(ROOT, "bench/out/browser");
 
-const FIXTURE_NAMES = ['general', 'gradient'];
-const EFFORTS = ['fast', 'default', 'max'];
-const NETWORKS = ['unthrottled', 'throttled'];
-const MODES = ['threaded', 'compat'];
+const FIXTURE_NAMES = ["general", "gradient"];
+const EFFORTS = ["fast", "default", "max"];
+const NETWORKS = ["unthrottled", "throttled"];
+const MODES = ["threaded", "compat"];
 const DOWNLINK_BYTES_PER_SECOND = 9e6 / 8; // 9 Mbps downlink
 const ADDED_LATENCY_MS = 60;
 const RUN_TIMEOUT_MS = 180_000;
@@ -79,12 +79,12 @@ function parseArgs(argv) {
   const values = {};
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    const [name, inline] = arg.startsWith('--') && arg.includes('=') ? arg.split(/=(.*)/s) : [arg];
-    if (name === '-h' || name === '--help') {
+    const [name, inline] = arg.startsWith("--") && arg.includes("=") ? arg.split(/=(.*)/s) : [arg];
+    if (name === "-h" || name === "--help") {
       return { help: true };
-    } else if (inline === undefined && (arg === '--throttle' || arg === '--compat' || arg === '--write')) {
+    } else if (inline === undefined && (arg === "--throttle" || arg === "--compat" || arg === "--write")) {
       flags.add(arg.slice(2));
-    } else if (name === '--reps' || name === '--dist' || name === '--before') {
+    } else if (name === "--reps" || name === "--dist" || name === "--before") {
       const value = inline ?? argv[++i];
       assert.ok(value !== undefined, `${name} needs a value`);
       values[name.slice(2)] = value;
@@ -93,50 +93,50 @@ function parseArgs(argv) {
     }
   }
   const reps = values.reps === undefined ? 3 : Number(values.reps);
-  assert.ok(Number.isInteger(reps) && reps >= 1 && reps <= 10, '--reps must be an integer from 1 to 10');
+  assert.ok(Number.isInteger(reps) && reps >= 1 && reps <= 10, "--reps must be an integer from 1 to 10");
   assert.ok(
-    !flags.has('write') || (!flags.has('throttle') && !flags.has('compat')),
-    '--write measures the full matrix (both networks, both modes) on its own; pass it without --throttle or --compat',
+    !flags.has("write") || (!flags.has("throttle") && !flags.has("compat")),
+    "--write measures the full matrix (both networks, both modes) on its own; pass it without --throttle or --compat",
   );
-  assert.ok(!flags.has('write') || values.before, '--write compares two builds; pass --before DIR');
+  assert.ok(!flags.has("write") || values.before, "--write compares two builds; pass --before DIR");
   const dist = values.dist === undefined ? SITE_DIST : benchmarkPath(values.dist);
   const builds = [
-    ...(values.before === undefined ? [] : [{ label: 'before', dist: benchmarkPath(values.before) }]),
-    { label: values.before === undefined ? 'this build' : 'after', dist },
+    ...(values.before === undefined ? [] : [{ label: "before", dist: benchmarkPath(values.before) }]),
+    { label: values.before === undefined ? "this build" : "after", dist },
   ];
   for (const { dist: dir } of builds) {
     assert.ok(
-      existsSync(resolve(dir, 'index.html')),
+      existsSync(resolve(dir, "index.html")),
       `${dir} is not a site build; run: bun --filter favseed-site build`,
     );
   }
-  assert.ok(builds.length === 1 || builds[0].dist !== builds[1].dist, '--before and --dist name the same build');
-  const combos = flags.has('write')
+  assert.ok(builds.length === 1 || builds[0].dist !== builds[1].dist, "--before and --dist name the same build");
+  const combos = flags.has("write")
     ? NETWORKS.flatMap((network) => MODES.map((mode) => ({ network, mode })))
     : [
         {
-          network: flags.has('throttle') ? 'throttled' : 'unthrottled',
-          mode: flags.has('compat') ? 'compat' : 'threaded',
+          network: flags.has("throttle") ? "throttled" : "unthrottled",
+          mode: flags.has("compat") ? "compat" : "threaded",
         },
       ];
-  return { combos, reps, builds, write: flags.has('write') };
+  return { combos, reps, builds, write: flags.has("write") };
 }
 
 // ------------------------------------------------------------------------------- the server --
 const TYPES = {
-  '.html': 'text/html',
-  '.js': 'text/javascript',
-  '.mjs': 'text/javascript',
-  '.css': 'text/css',
-  '.wasm': 'application/wasm',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.ico': 'image/x-icon',
-  '.webmanifest': 'application/manifest+json',
-  '.txt': 'text/plain',
-  '.xml': 'application/xml',
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".mjs": "text/javascript",
+  ".css": "text/css",
+  ".wasm": "application/wasm",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".ico": "image/x-icon",
+  ".webmanifest": "application/manifest+json",
+  ".txt": "text/plain",
+  ".xml": "application/xml",
 };
-const COMPRESSIBLE = new Set(['.html', '.js', '.mjs', '.css', '.wasm', '.svg', '.webmanifest', '.txt', '.xml']);
+const COMPRESSIBLE = new Set([".html", ".js", ".mjs", ".css", ".wasm", ".svg", ".webmanifest", ".txt", ".xml"]);
 
 // A production-header server for one site build. Throttled, it serves brotli-encoded assets
 // (cached in memory per content hash, since this process is short-lived) behind a shared
@@ -145,7 +145,7 @@ const COMPRESSIBLE = new Set(['.html', '.js', '.mjs', '.css', '.wasm', '.svg', '
 function startServer(dist, { throttle }) {
   const brotliCache = new Map();
   const brotli = (bytes) => {
-    const key = createHash('sha256').update(bytes).digest('hex');
+    const key = createHash("sha256").update(bytes).digest("hex");
     let cached = brotliCache.get(key);
     if (!cached) {
       cached = brotliCompressSync(bytes, {
@@ -185,42 +185,42 @@ function startServer(dist, { throttle }) {
   };
   const server = createServer(async (req, res) => {
     try {
-      const url = new URL(req.url, 'http://127.0.0.1');
+      const url = new URL(req.url, "http://127.0.0.1");
       const path = resolve(dist, `.${decodeURIComponent(url.pathname)}`);
       if (path !== dist && !path.startsWith(dist + sep)) {
         res.writeHead(403).end();
         return;
       }
-      for (const file of [path, `${path}.html`, resolve(path, 'index.html')]) {
+      for (const file of [path, `${path}.html`, resolve(path, "index.html")]) {
         if (!statSync(file, { throwIfNoEntry: false })?.isFile()) continue;
         let bytes = readFileSync(file);
         const ext = extname(file);
         const headers = {
           ...securityHeaders,
-          ...(url.searchParams.has('no-isolation') ? {} : isolationHeaders),
-          'content-type': TYPES[ext] ?? 'application/octet-stream',
+          ...(url.searchParams.has("no-isolation") ? {} : isolationHeaders),
+          "content-type": TYPES[ext] ?? "application/octet-stream",
         };
         if (throttle) {
-          headers['cache-control'] = url.pathname.startsWith('/_astro/')
-            ? 'public, max-age=31536000, immutable'
-            : 'public, max-age=0, must-revalidate';
-          if (COMPRESSIBLE.has(ext) && /\bbr\b/.test(req.headers['accept-encoding'] ?? '')) {
+          headers["cache-control"] = url.pathname.startsWith("/_astro/")
+            ? "public, max-age=31536000, immutable"
+            : "public, max-age=0, must-revalidate";
+          if (COMPRESSIBLE.has(ext) && /\bbr\b/.test(req.headers["accept-encoding"] ?? "")) {
             bytes = brotli(bytes);
-            headers['content-encoding'] = 'br';
-            headers.vary = 'accept-encoding';
+            headers["content-encoding"] = "br";
+            headers.vary = "accept-encoding";
           }
         }
-        headers['content-length'] = bytes.length;
+        headers["content-length"] = bytes.length;
         await send(res, headers, bytes);
         return;
       }
-      res.writeHead(404).end('not found');
+      res.writeHead(404).end("not found");
     } catch {
-      res.writeHead(400).end('bad request');
+      res.writeHead(400).end("bad request");
     }
   });
   return new Promise((resolve_) => {
-    server.listen(0, '127.0.0.1', () => {
+    server.listen(0, "127.0.0.1", () => {
       const { port } = server.address();
       resolve_({ url: `http://127.0.0.1:${port}`, stop: () => server.close() });
     });
@@ -241,9 +241,9 @@ function markPage() {
     if (!(name in window.__bench)) window.__bench[name] = performance.now();
   };
   document.addEventListener(
-    'change',
+    "change",
     (event) => {
-      if (event.target?.name === 'file') mark('choose');
+      if (event.target?.name === "file") mark("choose");
     },
     true,
   );
@@ -251,18 +251,18 @@ function markPage() {
   window.Worker = class extends NativeWorker {
     constructor(...args) {
       super(...args);
-      this.addEventListener('message', ({ data }) => {
-        if (data?.type === 'ready') mark('engineReady');
+      this.addEventListener("message", ({ data }) => {
+        if (data?.type === "ready") mark("engineReady");
       });
     }
   };
   new MutationObserver(() => {
-    const result = document.getElementById('result');
-    if (result && !result.hidden) mark('firstSetShown');
-    const status = document.querySelector('form output');
-    if (status?.className === 'good') mark('finalSetShown');
-    if (status?.className === 'bad') {
-      mark('failed');
+    const result = document.getElementById("result");
+    if (result && !result.hidden) mark("firstSetShown");
+    const status = document.querySelector("form output");
+    if (status?.className === "good") mark("finalSetShown");
+    if (status?.className === "bad") {
+      mark("failed");
       window.__bench.failureText = status.textContent;
     }
     // document.documentElement does not exist yet when an init script runs (document-start,
@@ -275,19 +275,19 @@ async function measureOne(browser, { baseUrl, mode, fixture, effort }) {
   try {
     const page = await context.newPage();
     await page.addInitScript(markPage);
-    await page.goto(mode === 'compat' ? `${baseUrl}/?no-isolation` : `${baseUrl}/`, { waitUntil: 'load' });
-    await page.selectOption('select[name=effort]', effort);
-    await page.fill('input[name=sizes]', '192 512');
-    await page.setInputFiles('input[name=file]', resolve(FIXTURES, `${fixture}.svg`));
-    await page.click('button[type=submit]');
+    await page.goto(mode === "compat" ? `${baseUrl}/?no-isolation` : `${baseUrl}/`, { waitUntil: "load" });
+    await page.selectOption("select[name=effort]", effort);
+    await page.fill("input[name=sizes]", "192 512");
+    await page.setInputFiles("input[name=file]", resolve(FIXTURES, `${fixture}.svg`));
+    await page.click("button[type=submit]");
     await page.waitForFunction(() => window.__bench.finalSetShown || window.__bench.failed, null, {
       timeout: RUN_TIMEOUT_MS,
       polling: 25,
     });
     const { quick, final, ...observed } = await page.evaluate(() => ({
       ...window.__bench,
-      quick: performance.getEntriesByName('favseed:quick-set', 'mark')[0]?.startTime,
-      final: performance.getEntriesByName('favseed:final-set', 'mark')[0]?.startTime,
+      quick: performance.getEntriesByName("favseed:quick-set", "mark")[0]?.startTime,
+      final: performance.getEntriesByName("favseed:final-set", "mark")[0]?.startTime,
     }));
     const marks = {
       ...observed,
@@ -313,20 +313,20 @@ async function measureOne(browser, { baseUrl, mode, fixture, effort }) {
 // can tell which samples it already has. One file per build, named by a hash of its dist, so a
 // rebuilt site starts clean instead of silently reusing stale numbers for the same key.
 function siteSignature(dist) {
-  const hash = createHash('sha256');
+  const hash = createHash("sha256");
   for (const relative of readdirSync(dist, { recursive: true }).toSorted()) {
     const file = resolve(dist, relative);
     if (!statSync(file).isFile()) continue;
     hash.update(relative);
     hash.update(readFileSync(file));
   }
-  return hash.digest('hex');
+  return hash.digest("hex");
 }
 const cellKey = ({ network, mode, fixture, effort }) => `${network}|${mode}|${fixture}|${effort}`;
 const checkpointFile = (signature) => resolve(CHECKPOINT_DIR, `checkpoint-${signature.slice(0, 16)}.json`);
 function loadCheckpoint(signature) {
   try {
-    const checkpoint = JSON.parse(readFileSync(checkpointFile(signature), 'utf8'));
+    const checkpoint = JSON.parse(readFileSync(checkpointFile(signature), "utf8"));
     if (checkpoint.signature === signature) return checkpoint;
   } catch {
     // Missing or unreadable: start clean below.
@@ -409,9 +409,9 @@ async function measureMatrix(browser, { combos, reps, builds }) {
           const take = (key) => sample[key].slice(0, reps); // ignore samples from a larger past run
           return {
             label,
-            chooseToReady: summarise(take('chooseToReady')),
-            chooseToFirst: summarise(take('chooseToFirst')),
-            chooseToFinal: summarise(take('chooseToFinal')),
+            chooseToReady: summarise(take("chooseToReady")),
+            chooseToFirst: summarise(take("chooseToFirst")),
+            chooseToFinal: summarise(take("chooseToFinal")),
           };
         }),
       })),
@@ -421,7 +421,7 @@ async function measureMatrix(browser, { combos, reps, builds }) {
 
 function printTable(network, mode, rows) {
   console.log(`\n${network}, ${mode}:`);
-  console.log('fixture | effort | build | choose->ready | choose->first | choose->final');
+  console.log("fixture | effort | build | choose->ready | choose->first | choose->final");
   const cell = (c) => `${c.median}ms (${c.range[0]}-${c.range[1]})`;
   for (const row of rows) {
     for (const build of row.builds) {
@@ -435,103 +435,103 @@ function printTable(network, mode, rows) {
 
 const shortCommit = (dir) => {
   try {
-    return execFileSync('git', ['-C', dir, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
+    return execFileSync("git", ["-C", dir, "rev-parse", "--short", "HEAD"], { encoding: "utf8" }).trim();
   } catch {
-    return 'an unknown commit';
+    return "an unknown commit";
   }
 };
 
 function writeReadme({ date, cpu, threads, chromiumVersion, reps, results, commits }) {
-  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const fmt = (n) => Math.round(n).toLocaleString("en-US");
   const cell = (c) => `${fmt(c.median)} (${fmt(c.range[0])}–${fmt(c.range[1])})`;
   const change = (before, after) => {
     const pct = Math.round((100 * (after.median - before.median)) / before.median);
-    return `${pct > 0 ? '+' : pct < 0 ? '−' : '±'}${Math.abs(pct)} %`;
+    return `${pct > 0 ? "+" : pct < 0 ? "−" : "±"}${Math.abs(pct)} %`;
   };
   const table = (rows) =>
     [
-      '| Fixture | Effort | Build | choose→ready | choose→first set | choose→final set | first set | final set |',
-      '|---|---|---|---:|---:|---:|---:|---:|',
+      "| Fixture | Effort | Build | choose→ready | choose→first set | choose→final set | first set | final set |",
+      "|---|---|---|---:|---:|---:|---:|---:|",
       ...rows.flatMap(({ fixture, effort, builds: [before, after] }) => [
         `| ${fixture} | ${effort} | before | ${cell(before.chooseToReady)} | ${cell(before.chooseToFirst)} | ${cell(before.chooseToFinal)} | | |`,
         `| | | after | ${cell(after.chooseToReady)} | ${cell(after.chooseToFirst)} | ${cell(after.chooseToFinal)} | ` +
           `${change(before.chooseToFirst, after.chooseToFirst)} | ${change(before.chooseToFinal, after.chooseToFinal)} |`,
       ]),
-    ].join('\n');
+    ].join("\n");
   const section = (network, mode) => {
-    const title = network === 'unthrottled' ? 'Unthrottled' : 'Throttled (9 Mbps, 60 ms added latency)';
+    const title = network === "unthrottled" ? "Unthrottled" : "Throttled (9 Mbps, 60 ms added latency)";
     const rows = results.find((r) => r.network === network && r.mode === mode).rows;
     return `### ${title}, ${mode}\n\n${table(rows)}`;
   };
   const lines = [
-    '# Browser speed',
-    '',
+    "# Browser speed",
+    "",
     `Two builds of the site, measured side by side on ${date} with Chromium ${chromiumVersion}, ` +
       `Node ${process.version}, on ${cpu} (${threads} logical CPUs): **before** is the site at ` +
       `\`${commits.before}\`, **after** the site at \`${commits.after}\`.`,
     `${reps} repetitions per fixture/effort cell and build, interleaved cell by cell with the builds ` +
-      'taking turns to go first; the figure is the median in milliseconds, the range in parentheses ' +
-      'is min–max, and the last two columns are the change in the median.',
-    '',
-    'Each cell times one build in a fresh browser context, from choosing the file to:',
-    '',
-    '- **choose→ready** — the engine worker reporting it has loaded its WASM and is ready to build.',
-    '- **choose→first set** — the first set on the page: the quick set (`favseed:quick-set`) at an ' +
-      'effort that searches, the only set at effort fast.',
-    '- **choose→final set** — the final set on the page (`favseed:final-set`), with every download ready.',
-    '',
-    'The before site shows one set, so its first and final set are the same instant, as they are ' +
-      'for both sites at effort fast.',
-    '',
-    '## What changed',
-    '',
-    'The site now shows a quick set as soon as one exists: every raster encoded once at the fast ' +
-      'setting, scored and offered for download, while the search for the smallest passing encode ' +
-      'goes on. The search itself walks its quality and colour ladders at the same time instead of ' +
-      'one after the other. The threaded engine runs the two walks side by side on its worker ' +
-      'threads, which more than pays for building the quick set first; the single-threaded ' +
-      'fallback has nothing to run them on but its one thread, so there the final set lands about ' +
-      'where it did, now with the quick set shown long before it. Either way the files the search ' +
-      'settles on are byte for byte the ones it chose before. The engine also starts loading when ' +
-      'the pointer or focus reaches the drop zone, and fetches Zopfli alongside itself rather than ' +
-      'after it. These runs choose the file without either, so choose→ready is the whole load in ' +
-      'both builds and shows none of that head start; a visitor who hovers first waits less than this.',
-    '',
-    '`threaded` is the default shared-memory engine; `compat` is the single-threaded fallback ' +
-      '(`?no-isolation`, taken when the document cannot share WASM memory with its worker).',
-    '',
-    'Both networks go through a small server in `bench/browser.mjs` serving each build with the ' +
-      'production headers. Unthrottled, it serves the files as they are at loopback speed, like ' +
-      '`site/test/serve.mjs`. Throttled, it serves them brotli-compressed behind one shared 9 Mbps ' +
-      'token-bucket downlink with 60 ms added per request: Chromium’s page-level network emulation ' +
-      'does not reach fetches made from inside a worker, so the engine worker’s own WASM fetch ' +
-      'would otherwise go out at full speed regardless of the setting.',
-    '',
-    '## Results',
-    '',
-    section('unthrottled', 'threaded'),
-    '',
-    section('unthrottled', 'compat'),
-    '',
-    section('throttled', 'threaded'),
-    '',
-    section('throttled', 'compat'),
-    '',
-    '## Reproducing',
-    '',
-    '```sh',
-    'bun --filter favseed-site build',
+      "taking turns to go first; the figure is the median in milliseconds, the range in parentheses " +
+      "is min–max, and the last two columns are the change in the median.",
+    "",
+    "Each cell times one build in a fresh browser context, from choosing the file to:",
+    "",
+    "- **choose→ready** — the engine worker reporting it has loaded its WASM and is ready to build.",
+    "- **choose→first set** — the first set on the page: the quick set (`favseed:quick-set`) at an " +
+      "effort that searches, the only set at effort fast.",
+    "- **choose→final set** — the final set on the page (`favseed:final-set`), with every download ready.",
+    "",
+    "The before site shows one set, so its first and final set are the same instant, as they are " +
+      "for both sites at effort fast.",
+    "",
+    "## What changed",
+    "",
+    "The site now shows a quick set as soon as one exists: every raster encoded once at the fast " +
+      "setting, scored and offered for download, while the search for the smallest passing encode " +
+      "goes on. The search itself walks its quality and colour ladders at the same time instead of " +
+      "one after the other. The threaded engine runs the two walks side by side on its worker " +
+      "threads, which more than pays for building the quick set first; the single-threaded " +
+      "fallback has nothing to run them on but its one thread, so there the final set lands about " +
+      "where it did, now with the quick set shown long before it. Either way the files the search " +
+      "settles on are byte for byte the ones it chose before. The engine also starts loading when " +
+      "the pointer or focus reaches the drop zone, and fetches Zopfli alongside itself rather than " +
+      "after it. These runs choose the file without either, so choose→ready is the whole load in " +
+      "both builds and shows none of that head start; a visitor who hovers first waits less than this.",
+    "",
+    "`threaded` is the default shared-memory engine; `compat` is the single-threaded fallback " +
+      "(`?no-isolation`, taken when the document cannot share WASM memory with its worker).",
+    "",
+    "Both networks go through a small server in `bench/browser.mjs` serving each build with the " +
+      "production headers. Unthrottled, it serves the files as they are at loopback speed, like " +
+      "`site/test/serve.mjs`. Throttled, it serves them brotli-compressed behind one shared 9 Mbps " +
+      "token-bucket downlink with 60 ms added per request: Chromium’s page-level network emulation " +
+      "does not reach fetches made from inside a worker, so the engine worker’s own WASM fetch " +
+      "would otherwise go out at full speed regardless of the setting.",
+    "",
+    "## Results",
+    "",
+    section("unthrottled", "threaded"),
+    "",
+    section("unthrottled", "compat"),
+    "",
+    section("throttled", "threaded"),
+    "",
+    section("throttled", "compat"),
+    "",
+    "## Reproducing",
+    "",
+    "```sh",
+    "bun --filter favseed-site build",
     `git worktree add /tmp/fs-before ${commits.before}`,
-    '(cd /tmp/fs-before && bun install --frozen-lockfile && bun --filter favseed-site build)',
-    'node bench/browser.mjs --write --before /tmp/fs-before/site/dist',
-    'git worktree remove /tmp/fs-before',
-    '```',
-    '',
-    'For one combination without rewriting this file: ' +
-      '`node bench/browser.mjs [--throttle] [--compat] [--reps N] [--before DIR]`; `--help` lists the rest.',
-    '',
+    "(cd /tmp/fs-before && bun install --frozen-lockfile && bun --filter favseed-site build)",
+    "node bench/browser.mjs --write --before /tmp/fs-before/site/dist",
+    "git worktree remove /tmp/fs-before",
+    "```",
+    "",
+    "For one combination without rewriting this file: " +
+      "`node bench/browser.mjs [--throttle] [--compat] [--reps N] [--before DIR]`; `--help` lists the rest.",
+    "",
   ];
-  writeFileSync(README, lines.join('\n'));
+  writeFileSync(README, lines.join("\n"));
 }
 
 // ------------------------------------------------------------------------------------- main --
@@ -557,19 +557,19 @@ async function main() {
     for (const build of builds) {
       build.servers = {};
       for (const network of networks) {
-        build.servers[network] = await startServer(build.dist, { throttle: network === 'throttled' });
+        build.servers[network] = await startServer(build.dist, { throttle: network === "throttled" });
       }
       build.checkpoint = loadCheckpoint(siteSignature(build.dist));
       saveCheckpoint(build.checkpoint); // persist the signature now, in case nothing else gets measured yet
     }
-    browser = await chromium.launch({ channel: 'chromium' });
+    browser = await chromium.launch({ channel: "chromium" });
     const chromiumVersion = browser.version();
     const results = await measureMatrix(browser, { combos, reps, builds });
     for (const { network, mode, rows } of results) printTable(network, mode, rows);
     if (write) {
       writeReadme({
         date: new Date().toISOString().slice(0, 10),
-        cpu: cpus()[0]?.model ?? 'unknown CPU',
+        cpu: cpus()[0]?.model ?? "unknown CPU",
         threads: cpus().length,
         chromiumVersion,
         reps,

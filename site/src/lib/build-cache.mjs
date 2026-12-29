@@ -1,5 +1,5 @@
 // One completed build, owned by the worker. Transfer/caller mutation never reaches this copy.
-import { buildIdentity } from '../../../lib/config.mjs';
+import { buildIdentity } from "../../../lib/config.mjs";
 export const createBuildCache = (limit = 16 * 1024 * 1024) => {
   let entry;
   return {

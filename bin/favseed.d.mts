@@ -1,8 +1,8 @@
-import type { Effort, ImageOptions, Placement, RgbaImage } from '../lib/types.mjs';
-import type { SvgStage } from '../lib/core.mjs';
-export type { Effort, ImageOptions, Placement, RgbaImage, SvgVariables } from '../lib/types.mjs';
-export type { SvgOptions, SvgResult, SafeZonePlacement } from '../lib/core.mjs';
-export { FavseedError } from '../lib/core.mjs';
+import type { Effort, ImageOptions, Placement, RgbaImage } from "../lib/types.mjs";
+import type { SvgStage } from "../lib/core.mjs";
+export type { Effort, ImageOptions, Placement, RgbaImage, SvgVariables } from "../lib/types.mjs";
+export type { SvgOptions, SvgResult, SafeZonePlacement } from "../lib/core.mjs";
+export { FavseedError } from "../lib/core.mjs";
 
 /** Every key favseed.config.js, .mjs or .ts may set. Flags win over it. */
 export interface FavseedConfig extends ImageOptions {
@@ -60,10 +60,10 @@ export function build(options: BuildOptions): Promise<BuildResult>;
 export interface BuildFilesResult {
   /** Generated files in output order, with their encoded contents. */
   files: { name: string; bytes: Uint8Array }[];
-  animated: BuildResult['animated'];
-  fit: BuildResult['fit'];
-  quality: BuildResult['quality'];
-  links: BuildResult['links'];
+  animated: BuildResult["animated"];
+  fit: BuildResult["fit"];
+  quality: BuildResult["quality"];
+  links: BuildResult["links"];
 }
 
 /** Reads input from disk and returns the generated set without writing output files. */
@@ -73,13 +73,13 @@ export function buildFiles(options: BuildOptions): Promise<BuildFilesResult>;
 export function cli(argv: string[]): Promise<number>;
 
 /** The engine's package versions, which the output bytes depend on. */
-export function engineVersions(): { '@napi-rs/image': string; zopfli: string; svgo: string };
+export function engineVersions(): { "@napi-rs/image": string; zopfli: string; svgo: string };
 
 /** One synchronous SVG pass; does not run the full build's measured accuracy selection. */
-export const optimiseSvg: SvgStage['optimiseSvg'];
+export const optimiseSvg: SvgStage["optimiseSvg"];
 
 /** One quality/colour setting a raster was (or could be) encoded at. */
-export type RasterSetting = RasterQuality['setting'];
+export type RasterSetting = RasterQuality["setting"];
 
 /** A search's outcome: the winning encode, its setting and its accuracy-bar measurement. */
 export interface SearchResult {

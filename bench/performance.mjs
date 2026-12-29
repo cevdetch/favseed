@@ -1,16 +1,16 @@
 // Full-pipeline timing, identical options and native image engine. The old compressor
 // remains a dev dependency solely for this comparison and exact-byte regression tests.
-import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { cpus } from 'node:os';
-import reference from '@gfx/zopfli';
-import { inflateSync } from 'node:zlib';
-import * as image from '@napi-rs/image';
-import { loadEngine, optimiseSvg, engineVersions } from '../bin/favseed.mjs';
-import { createEngine } from '../lib/engine.mjs';
-import { normaliseOptions } from '../lib/config.mjs';
-import { EFFORT_ITERATIONS } from '../lib/core.mjs';
-import { buildSet } from '../lib/pipeline.mjs';
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { cpus } from "node:os";
+import reference from "@gfx/zopfli";
+import { inflateSync } from "node:zlib";
+import * as image from "@napi-rs/image";
+import { loadEngine, optimiseSvg, engineVersions } from "../bin/favseed.mjs";
+import { createEngine } from "../lib/engine.mjs";
+import { normaliseOptions } from "../lib/config.mjs";
+import { EFFORT_ITERATIONS } from "../lib/core.mjs";
+import { buildSet } from "../lib/pipeline.mjs";
 
 const engines = {
   baseline: createEngine({ image, zopfli: reference, inflate: inflateSync }),
@@ -18,8 +18,8 @@ const engines = {
 };
 // The quality-80 encode with Zopfli at effort 'default' (--fast) or 'max': the search is
 // left out, so both engines time the same single encode and its finish.
-const mode = process.argv.includes('--fast') ? 'default' : 'max';
-const marks = ['tiles', 'general', 'heavy', 'gradient'];
+const mode = process.argv.includes("--fast") ? "default" : "max";
+const marks = ["tiles", "general", "heavy", "gradient"];
 const samples = new Map();
 console.log(
   JSON.stringify({
@@ -32,13 +32,13 @@ console.log(
 );
 for (let rep = 0; rep < 3; rep++) {
   for (const mark of marks) {
-    const source = await readFile(new URL(`../test/fixtures/${mark}.svg`, import.meta.url), 'utf8');
+    const source = await readFile(new URL(`../test/fixtures/${mark}.svg`, import.meta.url), "utf8");
     const results = {};
-    for (const name of rep % 2 ? ['candidate', 'baseline'] : ['baseline', 'candidate']) {
+    for (const name of rep % 2 ? ["candidate", "baseline"] : ["baseline", "candidate"]) {
       const start = performance.now();
       const result = await buildSet(
         source,
-        { ...normaliseOptions({ effort: 'fast' }), iterations: EFFORT_ITERATIONS[mode] },
+        { ...normaliseOptions({ effort: "fast" }), iterations: EFFORT_ITERATIONS[mode] },
         {
           optimiseSvg,
           engine: engines[name],

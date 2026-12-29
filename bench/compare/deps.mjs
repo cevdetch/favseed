@@ -3,19 +3,19 @@
 // package.json and package-lock.json next to this file, never into favseed's own or the site's
 // dependencies. Resolving from that directory, rather than by bare specifier, keeps them out of
 // the repository's module graph: nothing here can pick up a copy installed anywhere else.
-import { existsSync, readFileSync } from 'node:fs';
-import { createRequire, findPackageJSON } from 'node:module';
-import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { existsSync, readFileSync } from "node:fs";
+import { createRequire, findPackageJSON } from "node:module";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-export const depsDir = fileURLToPath(new URL('../out/compare/deps/', import.meta.url));
-const root = join(depsDir, 'package.json');
+export const depsDir = fileURLToPath(new URL("../out/compare/deps/", import.meta.url));
+const root = join(depsDir, "package.json");
 /** The deps root's package.json: what resolves the hoisted copies, sharp 0.35.5 among them. */
 export const depsManifest = root;
 
 const installed = () => {
-  if (!existsSync(join(depsDir, 'node_modules')))
-    throw new Error('competitors not installed: run node bench/compare/run.mjs --install');
+  if (!existsSync(join(depsDir, "node_modules")))
+    throw new Error("competitors not installed: run node bench/compare/run.mjs --install");
 };
 
 /**
@@ -25,7 +25,7 @@ const installed = () => {
 export const packageJson = (name, from = root) => {
   installed();
   const path = findPackageJSON(name, pathToFileURL(from));
-  return { ...JSON.parse(readFileSync(path, 'utf8')), path };
+  return { ...JSON.parse(readFileSync(path, "utf8")), path };
 };
 
 /**
@@ -35,7 +35,7 @@ export const packageJson = (name, from = root) => {
  */
 export const importDep = (name, from = root) => {
   const pkg = packageJson(name, from);
-  const entry = pkg.exports?.['.']?.import;
+  const entry = pkg.exports?.["."]?.import;
   const file = entry ? join(dirname(pkg.path), entry) : createRequire(from).resolve(name);
   return import(pathToFileURL(file).href);
 };

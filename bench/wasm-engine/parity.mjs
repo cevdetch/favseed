@@ -2,18 +2,18 @@
 // real work once it reproduces the native module byte for byte on the calls favseed actually
 // makes. Run through lib/engine.mjs itself, not a hand-rolled subset, so a call this harness
 // misses cannot slip past review either.
-import { createHash } from 'node:crypto';
-import { createRequire } from 'node:module';
-import { readFileSync, readdirSync, realpathSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { createHash } from "node:crypto";
+import { createRequire } from "node:module";
+import { readFileSync, readdirSync, realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
-import { createEngine, quantOptions } from '../../lib/engine.mjs';
+import { createEngine, quantOptions } from "../../lib/engine.mjs";
 
-const require = createRequire(new URL('../../package.json', import.meta.url));
+const require = createRequire(new URL("../../package.json", import.meta.url));
 
-const FIXTURES = new URL('../../test/fixtures/', import.meta.url);
+const FIXTURES = new URL("../../test/fixtures/", import.meta.url);
 const SIZES = [16, 32, 48, 180, 192, 512];
-const BACKGROUNDS = [undefined, '#000000'];
+const BACKGROUNDS = [undefined, "#000000"];
 // Five settings, not the full search ladder: two colour-only points below the 256 ceiling, and
 // two quality points below 100. Exercises both of encode()'s branches (colours kept, colours
 // dropped) and is small enough to run on every fixture/size/background without re-deriving the
@@ -27,7 +27,7 @@ const SETTINGS = [
 ];
 const MAX_REPORTED_MISMATCHES = 10;
 
-const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const settingLabel = (s) => `q${s.quality}c${s.colors}`;
 
 // A flipped byte can land in a CRC or a length field rather than pixel data, so the corrupted
@@ -45,7 +45,7 @@ const digestOf = (result) => (result.ok ? sha256(result.bytes) : `error:${result
 
 export const listFixtures = () =>
   readdirSync(FIXTURES)
-    .filter((name) => name.endsWith('.svg'))
+    .filter((name) => name.endsWith(".svg"))
     .toSorted();
 
 const TAG_IMAGE = /<image\b([^>]*)>/gi;
@@ -68,42 +68,42 @@ export const isHostDependent = (svgText) => {
 };
 
 /** The native `@napi-rs/image` with no argument, or a WASM target's Node loader by path. */
-export const loadImage = (loaderPath) => (loaderPath ? require(loaderPath) : require('@napi-rs/image'));
+export const loadImage = (loaderPath) => (loaderPath ? require(loaderPath) : require("@napi-rs/image"));
 
 /** Every output lib/engine.mjs's calls can produce for one (fixture, size, background) case,
  * in a fixed order, so the caller can zip two engines' lists together and compare by position. */
 const computeCase = async (engine, image, svgText, px, background) => {
   const outputs = [];
   const render = await attempt(() => engine.render(svgText, px, background));
-  outputs.push(['render', render]);
-  outputs.push(['renderRgba', await attempt(async () => (await engine.renderRgba(svgText, px, background)).rgba)]);
+  outputs.push(["render", render]);
+  outputs.push(["renderRgba", await attempt(async () => (await engine.renderRgba(svgText, px, background)).rgba)]);
   outputs.push([
-    'decode',
+    "decode",
     render.ok
       ? await attempt(async () => (await engine.decode(render.bytes)).rgba)
-      : { ok: false, message: 'no render' },
+      : { ok: false, message: "no render" },
   ]);
   outputs.push([
-    'lossless',
+    "lossless",
     render.ok
       ? await attempt(async () => new Uint8Array(await image.losslessCompressPng(render.bytes)))
-      : { ok: false, message: 'no render' },
+      : { ok: false, message: "no render" },
   ]);
   outputs.push([
-    'lossless-finish',
+    "lossless-finish",
     render.ok
       ? await attempt(
           async () => new Uint8Array(await image.losslessCompressPng(render.bytes, { filter: [1], strip: false })),
         )
-      : { ok: false, message: 'no render' },
+      : { ok: false, message: "no render" },
   ]);
   for (const setting of SETTINGS) {
     const label = settingLabel(setting);
     if (!render.ok) {
-      outputs.push([`encode-${label}`, { ok: false, message: 'no render' }]);
-      outputs.push([`decode-encode-${label}`, { ok: false, message: 'no render' }]);
-      outputs.push([`pngQuantize-${label}`, { ok: false, message: 'no render' }]);
-      outputs.push([`finish-sub-${label}`, { ok: false, message: 'no render' }]);
+      outputs.push([`encode-${label}`, { ok: false, message: "no render" }]);
+      outputs.push([`decode-encode-${label}`, { ok: false, message: "no render" }]);
+      outputs.push([`pngQuantize-${label}`, { ok: false, message: "no render" }]);
+      outputs.push([`finish-sub-${label}`, { ok: false, message: "no render" }]);
       continue;
     }
     const encoded = await attempt(() => engine.encode(render.bytes, setting));
@@ -112,7 +112,7 @@ const computeCase = async (engine, image, svgText, px, background) => {
       `decode-encode-${label}`,
       encoded.ok
         ? await attempt(async () => (await engine.decode(encoded.bytes)).rgba)
-        : { ok: false, message: 'no encode' },
+        : { ok: false, message: "no encode" },
     ]);
     // Called directly, with encode()'s own options, so a regression in the quantiser is caught
     // even on a setting where encode()'s lossless side wins and would otherwise hide it.
@@ -127,7 +127,7 @@ const computeCase = async (engine, image, svgText, px, background) => {
         ? await attempt(
             async () => new Uint8Array(await image.losslessCompressPng(quantised.bytes, { filter: [1], strip: false })),
           )
-        : { ok: false, message: 'no quantise' },
+        : { ok: false, message: "no quantise" },
     ]);
   }
   return outputs;
@@ -153,7 +153,7 @@ export async function compareEngines(native, wasm, { fixtures, sizes = SIZES } =
   const mismatches = [];
 
   for (const name of names) {
-    const svgText = readFileSync(new URL(name, FIXTURES), 'utf8');
+    const svgText = readFileSync(new URL(name, FIXTURES), "utf8");
     if (isHostDependent(svgText)) {
       hostDependent++;
       continue;
@@ -166,7 +166,7 @@ export async function compareEngines(native, wasm, { fixtures, sizes = SIZES } =
     }
     for (const px of sizes) {
       for (const background of BACKGROUNDS) {
-        const bgLabel = background ?? 'none';
+        const bgLabel = background ?? "none";
         const [nativeOutputs, wasmOutputs] = await Promise.all([
           computeCase(nativeEngine, native, svgText, px, background),
           computeCase(wasmEngine, wasm, svgText, px, background),
@@ -195,7 +195,7 @@ const isEntryPoint = (url) => {
 
 async function main(argv) {
   if (!argv.length) {
-    throw new Error('Usage: node bench/wasm-engine/parity.mjs <loader> [<loader> ...]');
+    throw new Error("Usage: node bench/wasm-engine/parity.mjs <loader> [<loader> ...]");
   }
   const native = loadImage();
   const allMismatches = [];
@@ -203,12 +203,12 @@ async function main(argv) {
     const wasm = loadImage(loaderPath);
     const { total, mismatches, skipped, hostDependent } = await compareEngines(native, wasm, {});
     const notes = [];
-    if (skipped) notes.push(`${skipped} fixture${skipped === 1 ? '' : 's'} skipped`);
+    if (skipped) notes.push(`${skipped} fixture${skipped === 1 ? "" : "s"} skipped`);
     if (hostDependent) notes.push(`host-dependent, skipped: ${hostDependent}`);
     process.stdout.write(
       `${loaderPath}: ${total - mismatches.length} of ${total} identical` +
-        (notes.length ? ` (${notes.join('; ')})` : '') +
-        '\n',
+        (notes.length ? ` (${notes.join("; ")})` : "") +
+        "\n",
     );
     for (const mismatch of mismatches) allMismatches.push({ ...mismatch, loader: loaderPath });
   }

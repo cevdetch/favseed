@@ -58,15 +58,15 @@ import {
   rmSync,
   statSync,
   writeFileSync,
-} from 'node:fs';
-import { createRequire } from 'node:module';
-import { basename, dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { inflateSync } from 'node:zlib';
+} from "node:fs";
+import { createRequire } from "node:module";
+import { basename, dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { inflateSync } from "node:zlib";
 
 // The isomorphic half of favseed, shared verbatim with the website. lib/core.mjs explains why
 // it is a second file and what the three seams are.
-import { createSvgStage, DEFAULT_BG, FavseedError } from '../lib/core.mjs';
+import { createSvgStage, DEFAULT_BG, FavseedError } from "../lib/core.mjs";
 import {
   checkConfig,
   CONFIG_KEYS,
@@ -74,11 +74,11 @@ import {
   normaliseOptions,
   resolveOptions,
   unknownOptions,
-} from '../lib/config.mjs';
-import { createEngine } from '../lib/engine.mjs';
-import { buildSet, describeSetting } from '../lib/pipeline.mjs';
-import { ZOPFLI_VERSION } from '../lib/zopfli.mjs';
-import { createZopfliPool } from './zopfli-pool.mjs';
+} from "../lib/config.mjs";
+import { createEngine } from "../lib/engine.mjs";
+import { buildSet, describeSetting } from "../lib/pipeline.mjs";
+import { ZOPFLI_VERSION } from "../lib/zopfli.mjs";
+import { createZopfliPool } from "./zopfli-pool.mjs";
 
 // Re-exported: the package root (`.`) is this file's API, and bench/ and the tests import from
 // here.
@@ -90,7 +90,7 @@ const require = createRequire(import.meta.url);
 // The shared plugin configuration and browser parity checks cover both distributions.
 let svgStage;
 export const optimiseSvg = (source, options) => {
-  svgStage ??= createSvgStage(require('svgo'));
+  svgStage ??= createSvgStage(require("svgo"));
   return svgStage.optimiseSvg(source, options);
 };
 export { defineConfig };
@@ -101,7 +101,7 @@ let enginePromise = null;
 export const loadEngine = () =>
   (enginePromise ??= (async () => {
     try {
-      const image = await import('@napi-rs/image');
+      const image = await import("@napi-rs/image");
       return createEngine({ image, zopfli: createZopfliPool(), inflate: (bytes) => inflateSync(bytes) });
     } catch (e) {
       enginePromise = null;
@@ -114,13 +114,13 @@ export const loadEngine = () =>
 
 /** Package versions and compression build identity: inputs to the integration cache key. */
 export const engineVersions = () => ({
-  '@napi-rs/image': require('@napi-rs/image/package.json').version,
+  "@napi-rs/image": require("@napi-rs/image/package.json").version,
   zopfli: ZOPFLI_VERSION,
   // SVGO does not export package.json. Resolve its entry without loading the optimizer.
-  svgo: JSON.parse(readFileSync(join(dirname(require.resolve('svgo')), '../package.json'), 'utf8')).version,
+  svgo: JSON.parse(readFileSync(join(dirname(require.resolve("svgo")), "../package.json"), "utf8")).version,
 });
 
-const PROG = 'favseed';
+const PROG = "favseed";
 
 // ================================================================== staging ==
 // Best-effort cleanup for live staging directories on process exit and CLI-handled signals.
@@ -141,20 +141,20 @@ const sweep = () => {
 const registerSweep = () => {
   if (sweepRegistered) return;
   sweepRegistered = true;
-  process.on('exit', sweep);
+  process.on("exit", sweep);
 };
 
 // ============================================================== the options ==
 
 // build() and buildFiles() take the config's keys and onWarn. Anything else is a typo or a
 // leftover, and silently ignoring it would build something other than what was asked for.
-const BUILD_KEYS = [...CONFIG_KEYS, 'onWarn'];
+const BUILD_KEYS = [...CONFIG_KEYS, "onWarn"];
 
 const normalise = (options) => {
   const unknown = unknownOptions(options, BUILD_KEYS);
   if (unknown) throw new FavseedError(unknown);
   const o = normaliseOptions(options);
-  if (!o.input) throw new FavseedError('no input file given');
+  if (!o.input) throw new FavseedError("no input file given");
   if (!existsSync(o.input)) throw new FavseedError(`no such file: ${o.input}`);
   if (!statSync(o.input).isFile()) throw new FavseedError(`not a file: ${o.input}`);
 
@@ -170,7 +170,7 @@ const buildFilesWithOptions = async (o, onWarn) => {
   const warn = onWarn ?? (() => {});
   let source;
   try {
-    source = readFileSync(o.input, 'utf8');
+    source = readFileSync(o.input, "utf8");
   } catch (e) {
     throw new FavseedError(`cannot read ${o.input}: ${e.message}`);
   }
@@ -180,7 +180,7 @@ const buildFilesWithOptions = async (o, onWarn) => {
   try {
     // SVGO's self-contained bundle avoids loading its Node dependency tree on a first
     // build. Reuse a stage initialized by the synchronous API, including during this await.
-    const [engine, svgo] = await Promise.all([loadEngine(), svgStage ? null : import('svgo/browser')]);
+    const [engine, svgo] = await Promise.all([loadEngine(), svgStage ? null : import("svgo/browser")]);
     svgStage ??= createSvgStage(svgo);
     return await buildSet(source, o, { engine, optimiseSvg, name: basename(o.input), warn });
   } catch (e) {
@@ -236,7 +236,7 @@ const publishSet = (set, out) => {
     LIVE.add(stage);
     for (const f of set.files) writeFileSync(join(stage, f.name), f.bytes);
     const files = set.files.map((f) => f.name);
-    const previous = join(stage, 'previous');
+    const previous = join(stage, "previous");
     mkdirSync(previous);
     const entries = files.map((name) => {
       const target = join(outDir, name),
@@ -245,7 +245,7 @@ const publishSet = (set, out) => {
       try {
         stat = lstatSync(target);
       } catch (error) {
-        if (error.code !== 'ENOENT') throw error;
+        if (error.code !== "ENOENT") throw error;
       }
       if (stat && !stat.isFile() && !stat.isSymbolicLink()) {
         throw new FavseedError(`cannot replace ${target}: destination is not a file or symlink`);
@@ -282,7 +282,7 @@ const publishSet = (set, out) => {
       if (restorationErrors.length) {
         retain = true;
         throw new FavseedError(
-          `${error.message}\nCould not restore previous output:\n${restorationErrors.join('\n')}\nRecovery files kept at ${previous}`,
+          `${error.message}\nCould not restore previous output:\n${restorationErrors.join("\n")}\nRecovery files kept at ${previous}`,
         );
       }
       throw error;
@@ -309,7 +309,7 @@ const publishSet = (set, out) => {
           rmSync(stage, { recursive: true, force: true });
         } catch (error) {
           failure = new FavseedError(
-            `${failure ? failure.message : 'Output files were written'}\nCannot remove staging directory ${stage}: ${error.message}`,
+            `${failure ? failure.message : "Output files were written"}\nCannot remove staging directory ${stage}: ${error.message}`,
           );
         }
       }
@@ -323,7 +323,7 @@ const publishSet = (set, out) => {
 
 // The config file, by name, in the working directory: the project root for every host. No
 // flag points at another file, so the CLI's surface stays what it was.
-export const CONFIG_FILES = ['favseed.config.js', 'favseed.config.mjs', 'favseed.config.ts'];
+export const CONFIG_FILES = ["favseed.config.js", "favseed.config.mjs", "favseed.config.ts"];
 
 /**
  * The first config file in `dir`, imported and checked, or an empty config when there is
@@ -339,12 +339,12 @@ export const loadConfigFile = async (dir = process.cwd()) => {
   try {
     mod = await import(pathToFileURL(join(dir, file)).href);
   } catch (e) {
-    const first = String(e?.message ?? e).split('\n')[0];
+    const first = String(e?.message ?? e).split("\n")[0];
     throw new FavseedError(
       `${file} could not be loaded: ${first}` +
-        (file.endsWith('.ts')
-          ? '\n       Node strips types but does not transform them; write favseed.config.mjs instead'
-          : ''),
+        (file.endsWith(".ts")
+          ? "\n       Node strips types but does not transform them; write favseed.config.mjs instead"
+          : ""),
     );
   }
   return { config: checkConfig(mod.default, file), file, ignored };
@@ -358,24 +358,24 @@ const die = (msg) => {
 };
 const warn = (msg) => process.stderr.write(`${PROG}: warning: ${msg}\n`);
 const CLI_FLAGS = new Set([
-  '-o',
-  '--out',
-  '--colors',
-  '--quality',
-  '--sizes',
-  '--bg',
-  '--padding',
-  '--var',
-  '--no-animation',
-  '--effort',
-  '--manifest',
-  '--html',
-  '-q',
-  '--quiet',
-  '-V',
-  '--version',
-  '-h',
-  '--help',
+  "-o",
+  "--out",
+  "--colors",
+  "--quality",
+  "--sizes",
+  "--bg",
+  "--padding",
+  "--var",
+  "--no-animation",
+  "--effort",
+  "--manifest",
+  "--html",
+  "-q",
+  "--quiet",
+  "-V",
+  "--version",
+  "-h",
+  "--help",
 ]);
 
 const USAGE = `Usage:
@@ -427,9 +427,9 @@ Outputs: icon.svg  favicon.ico  apple-touch-icon.png  icon-<size>.png
 
 const readVersion = () => {
   try {
-    return JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+    return JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
   } catch {
-    return 'unknown';
+    return "unknown";
   }
 };
 
@@ -455,8 +455,8 @@ export async function cli(argv) {
     let inline = null;
     // --opt=value, the GNU spelling. Split on the FIRST '=' only, so --var=c-x=#fff keeps
     // its own name=value pair intact.
-    if (flag.startsWith('--') && flag.includes('=')) {
-      const eq = flag.indexOf('=');
+    if (flag.startsWith("--") && flag.includes("=")) {
+      const eq = flag.indexOf("=");
       inline = flag.slice(eq + 1);
       flag = flag.slice(0, eq);
     }
@@ -465,84 +465,84 @@ export async function cli(argv) {
       consumed = true;
       if (inline !== null) return inline;
       const next = argv[i + 1];
-      const nextFlag = next?.startsWith('--') ? next.split('=', 1)[0] : next;
+      const nextFlag = next?.startsWith("--") ? next.split("=", 1)[0] : next;
       // --var --bg=#fff is a CSS assignment, even though --bg is also a flag.
-      const assignment = flag === '--var' && next?.includes('=');
-      if (next === undefined || next === '--' || (CLI_FLAGS.has(nextFlag) && !assignment)) {
+      const assignment = flag === "--var" && next?.includes("=");
+      if (next === undefined || next === "--" || (CLI_FLAGS.has(nextFlag) && !assignment)) {
         die(`${flag} needs an argument`);
       }
       return argv[++i];
     };
 
     switch (flag) {
-      case '-o':
-      case '--out':
+      case "-o":
+      case "--out":
         opts.out = need();
         break;
-      case '--colors':
+      case "--colors":
         opts.colors = need();
         break;
-      case '--quality':
+      case "--quality":
         opts.quality = need();
         break;
-      case '--sizes':
+      case "--sizes":
         opts.sizes = need();
         break;
-      case '--bg':
+      case "--bg":
         opts.bg = need();
         break;
-      case '--padding':
+      case "--padding":
         opts.padding = need();
         break;
-      case '--var': {
+      case "--var": {
         const kv = need();
-        const eq = kv.indexOf('=');
+        const eq = kv.indexOf("=");
         if (eq < 1) die(`--var takes name=value, got '${kv}'`);
         opts.vars.set(kv.slice(0, eq).trim(), kv.slice(eq + 1));
         break;
       }
-      case '--no-animation':
+      case "--no-animation":
         opts.animation = false;
         break;
-      case '--effort':
+      case "--effort":
         opts.effort = need();
         break;
-      case '--manifest':
+      case "--manifest":
         opts.manifest = true;
         break;
-      case '--html':
+      case "--html":
         opts.html = true;
         break;
-      case '-q':
-      case '--quiet':
+      case "-q":
+      case "--quiet":
         opts.quiet = true;
         break;
-      case '-V':
-      case '--version': {
+      case "-V":
+      case "--version": {
         const v = engineVersions();
-        process.stdout.write(`${PROG} ${readVersion()} (@napi-rs/image ${v['@napi-rs/image']}, zopfli ${v.zopfli})\n`);
+        process.stdout.write(`${PROG} ${readVersion()} (@napi-rs/image ${v["@napi-rs/image"]}, zopfli ${v.zopfli})\n`);
         return 0;
       }
-      case '-h':
-      case '--help':
-        process.stdout.write(USAGE + '\n');
+      case "-h":
+      case "--help":
+        process.stdout.write(USAGE + "\n");
         return 0;
-      case '--':
+      case "--":
         // End of options, POSIX-style: everything after is an operand, so an input whose
         // name begins with a dash can still be passed.
         for (const rest of argv.slice(i + 1)) {
-          if (input !== null) die('only one input file may be given');
+          if (input !== null) die("only one input file may be given");
           input = rest;
         }
         i = argv.length;
         break;
       default: {
         const a = argv[i];
-        if (a.startsWith('-') && a !== '-') {
-          process.stderr.write(USAGE + '\n');
+        if (a.startsWith("-") && a !== "-") {
+          process.stderr.write(USAGE + "\n");
           die(`unknown option: ${flag}`);
         }
-        if (input !== null) die('only one input file may be given');
+        if (input !== null) die("only one input file may be given");
         input = a;
       }
     }
@@ -572,8 +572,8 @@ export async function cli(argv) {
   });
 
   if (options.input === undefined) {
-    process.stderr.write(USAGE + '\n');
-    die('no input file given');
+    process.stderr.write(USAGE + "\n");
+    die("no input file given");
   }
 
   if (options.bg === undefined) {
@@ -582,9 +582,9 @@ export async function cli(argv) {
 
   // 128 + signal number, the common convention.
   for (const [sig, n] of [
-    ['SIGINT', 2],
-    ['SIGTERM', 15],
-    ['SIGHUP', 1],
+    ["SIGINT", 2],
+    ["SIGTERM", 15],
+    ["SIGHUP", 1],
   ]) {
     process.on(sig, () => {
       sweep();
@@ -599,8 +599,8 @@ export async function cli(argv) {
     die(e.message);
   }
 
-  if ((options.bg === null || options.bg === 'none') && options.padding != null) {
-    warn('--padding only affects apple-touch-icon.png with --bg none; size icons and favicon.ico stay unpadded');
+  if ((options.bg === null || options.bg === "none") && options.padding != null) {
+    warn("--padding only affects apple-touch-icon.png with --bg none; size icons and favicon.ico stay unpadded");
   }
 
   if (!opts.quiet) {
@@ -608,36 +608,36 @@ export async function cli(argv) {
     const { effort, pinned, iterations } = normaliseOptions(options);
     const raster = (f) => result.quality[f];
     for (const f of result.files) {
-      let note = '';
-      if (f === 'icon.svg') note = result.animated ? '  animation preserved' : '  static';
-      else if (f === 'apple-touch-icon.png' || f.startsWith('icon-')) {
-        const where = f === 'apple-touch-icon.png' ? result.fit.apple : result.fit.icons[Number(f.slice(5, -4))];
+      let note = "";
+      if (f === "icon.svg") note = result.animated ? "  animation preserved" : "  static";
+      else if (f === "apple-touch-icon.png" || f.startsWith("icon-")) {
+        const where = f === "apple-touch-icon.png" ? result.fit.apple : result.fit.icons[Number(f.slice(5, -4))];
         // Under --bg none the size icons are transparent and unpadded, so there is no fit.
         note = !where
-          ? '  transparent, unpadded (--bg none)'
+          ? "  transparent, unpadded (--bg none)"
           : where.fullBleed
-            ? '  full-bleed source, used as it is'
+            ? "  full-bleed source, used as it is"
             : // The box is the source viewBox's square, larger than the icon when the mark has a
               // margin of its own: the measurement places the mark, not the viewBox.
-              `  viewBox at ${where.box}px on the ${where.canvas}px icon, mark in the safe zone${where.snapped ? ', on whole pixels' : ''}`;
+              `  viewBox at ${where.box}px on the ${where.canvas}px icon, mark in the safe zone${where.snapped ? ", on whole pixels" : ""}`;
       }
       // A search chooses per raster, so each file names the setting it kept. A pinned build
       // and effort fast use one setting throughout, which the summary line names once.
-      if (raster(f) && !pinned && effort !== 'fast') {
-        note += `${note ? ';' : ' '} ${describeSetting(raster(f).setting)}`;
+      if (raster(f) && !pinned && effort !== "fast") {
+        note += `${note ? ";" : " "} ${describeSetting(raster(f).setting)}`;
       }
       process.stdout.write(`${f.padEnd(22)} ${String(result.bytes[f]).padStart(6)} B${note}\n`);
     }
-    const zopfli = iterations ? `Zopfli at ${iterations} iterations` : 'no Zopfli';
+    const zopfli = iterations ? `Zopfli at ${iterations} iterations` : "no Zopfli";
     process.stdout.write(
       pinned
         ? `effort ${effort}: pinned at ${describeSetting(pinned)}, no search; ${zopfli}\n`
-        : effort === 'fast'
+        : effort === "fast"
           ? `effort fast: one encode at quality 80, no search; ${zopfli}\n`
           : `effort ${effort}: the smallest encode that passes the accuracy bar; ${zopfli}\n`,
     );
   }
-  if (opts.html) process.stdout.write('\n' + result.links);
+  if (opts.html) process.stdout.write("\n" + result.links);
   return 0;
 }
 

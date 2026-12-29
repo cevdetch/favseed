@@ -1,23 +1,23 @@
 // buildSet on its own: the file set, the order and the determinism, with nothing written.
-import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { describe, it } from 'node:test';
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
 
-import { loadEngine, optimiseSvg } from '../bin/favseed.mjs';
-import { normaliseOptions } from '../lib/config.mjs';
-import { buildSet } from '../lib/pipeline.mjs';
-import { EFFORT_ITERATIONS, mapImages, maskableFit, MASK_SAFE_RADIUS } from '../lib/core.mjs';
-import { decode, header } from './lib/png.mjs';
-import { reference as suiteReference, score } from './lib/accuracy.mjs';
-import { passesBar } from '../lib/quality.mjs';
-import { gridSvg } from './fixtures/small-grid.gen.mjs';
-import { framingCases } from './lib/framing.mjs';
+import { loadEngine, optimiseSvg } from "../bin/favseed.mjs";
+import { normaliseOptions } from "../lib/config.mjs";
+import { buildSet } from "../lib/pipeline.mjs";
+import { EFFORT_ITERATIONS, mapImages, maskableFit, MASK_SAFE_RADIUS } from "../lib/core.mjs";
+import { decode, header } from "./lib/png.mjs";
+import { reference as suiteReference, score } from "./lib/accuracy.mjs";
+import { passesBar } from "../lib/quality.mjs";
+import { gridSvg } from "./fixtures/small-grid.gen.mjs";
+import { framingCases } from "./lib/framing.mjs";
 
-const read = (n) => readFileSync(new URL(`./fixtures/${n}.svg`, import.meta.url), 'utf8');
+const read = (n) => readFileSync(new URL(`./fixtures/${n}.svg`, import.meta.url), "utf8");
 const engine = await loadEngine();
 // Effort 'fast' and no Zopfli unless a test asks: most tests here are about the set, not the
 // search, and zero iterations leave finish() returning the search's own bytes.
-const opts = ({ iterations = 0, effort = 'fast', ...extra } = {}) => ({
+const opts = ({ iterations = 0, effort = "fast", ...extra } = {}) => ({
   ...normaliseOptions({ sizes: [32], effort, ...extra }),
   iterations,
 });
@@ -27,8 +27,8 @@ const rendered = async (svg) => {
   return { width, height, data: rgba };
 };
 
-describe('opaque extent', () => {
-  it('measures outer pixel corners, including sparse rows and odd rectangular canvases', () => {
+describe("opaque extent", () => {
+  it("measures outer pixel corners, including sparse rows and odd rectangular canvases", () => {
     for (const [width, height, points] of [
       [
         7,
@@ -81,67 +81,67 @@ describe('opaque extent', () => {
     }
   });
 
-  it('rejects an entirely transparent canvas', () => {
+  it("rejects an entirely transparent canvas", () => {
     assert.throws(() => maskableFit({ width: 7, height: 5, rgba: new Uint8Array(7 * 5 * 4) }), /renders nothing/);
   });
 });
 
-describe('selective SVG precision', () => {
+describe("selective SVG precision", () => {
   for (const size of [1, 16, 24, 0.001]) {
     it(`keeps the ${size}-unit mark within the source SVG error budget`, async () => {
       const source = gridSvg(size);
       const set = await buildSet(source, opts({ padding: 20 }), { engine, optimiseSvg });
-      const icon = new TextDecoder().decode(set.files.find((f) => f.name === 'icon.svg').bytes);
+      const icon = new TextDecoder().decode(set.files.find((f) => f.name === "icon.svg").bytes);
       const error = score(await rendered(icon), await rendered(source));
       assert.ok(error.pct <= 1, `SVG source error ${error.pct}% exceeds 1%`);
     });
   }
 
-  it('keeps gradient stop rounding within the SVG error budget', async () => {
-    const source = read('gradient'),
-      set = await run('gradient', { padding: 20 });
-    const icon = new TextDecoder().decode(set.files.find((f) => f.name === 'icon.svg').bytes);
+  it("keeps gradient stop rounding within the SVG error budget", async () => {
+    const source = read("gradient"),
+      set = await run("gradient", { padding: 20 });
+    const icon = new TextDecoder().decode(set.files.find((f) => f.name === "icon.svg").bytes);
     assert.ok(score(await rendered(icon), await rendered(source)).pct <= 1);
   });
 
-  it('retains the compact p1 output for already-accurate marks', async () => {
-    for (const mark of ['general', 'heavy']) {
+  it("retains the compact p1 output for already-accurate marks", async () => {
+    for (const mark of ["general", "heavy"]) {
       const set = await run(mark, { padding: 20 });
-      const icon = new TextDecoder().decode(set.files.find((f) => f.name === 'icon.svg').bytes);
+      const icon = new TextDecoder().decode(set.files.find((f) => f.name === "icon.svg").bytes);
       assert.equal(icon, optimiseSvg(read(mark)).data);
     }
   });
 
-  it('prepares an unrounded reference with resolved variables and requested motion', async () => {
-    const source = read('gradient').replace('#E9873F', 'var(--accent, #E9873F)');
-    const prepared = optimiseSvg(source, { reference: true, vars: { accent: '#112233' } });
+  it("prepares an unrounded reference with resolved variables and requested motion", async () => {
+    const source = read("gradient").replace("#E9873F", "var(--accent, #E9873F)");
+    const prepared = optimiseSvg(source, { reference: true, vars: { accent: "#112233" } });
     assert.match(prepared.data, /offset="\.42"/);
     assert.match(prepared.data, /offset="\.78"/);
     assert.match(prepared.data, /#112233/);
     assert.doesNotMatch(prepared.data, /var\(/);
-    assert.match(optimiseSvg(read('animated'), { reference: true }).data, /@keyframes/);
-    assert.doesNotMatch(optimiseSvg(read('animated'), { reference: true, animation: false }).data, /@keyframes/);
+    assert.match(optimiseSvg(read("animated"), { reference: true }).data, /@keyframes/);
+    assert.doesNotMatch(optimiseSvg(read("animated"), { reference: true, animation: false }).data, /@keyframes/);
   });
 });
 
-describe('proportions in exported rasters', () => {
+describe("proportions in exported rasters", () => {
   for (const { mark, golden } of framingCases) {
     it(`${mark}: transparent PNG and ICO preserve the original shape`, async () => {
-      const set = await run(mark, { bg: 'none', sizes: [32, 128], padding: 0 });
+      const set = await run(mark, { bg: "none", sizes: [32, 128], padding: 0 });
       for (const file of set.files.filter((file) => /\.(png|ico)$/.test(file.name))) {
-        const actual = decode(Buffer.from(file.name.endsWith('.ico') ? file.bytes.subarray(22) : file.bytes));
+        const actual = decode(Buffer.from(file.name.endsWith(".ico") ? file.bytes.subarray(22) : file.bytes));
         const expected = decode(Buffer.from(await engine.render(golden, actual.width)));
-        assert.ok(score(actual, expected).pct <= 1, file.name + ' distorts the source');
+        assert.ok(score(actual, expected).pct <= 1, file.name + " distorts the source");
       }
       assert.equal(new TextDecoder().decode(set.files[0].bytes), optimiseSvg(read(mark)).data);
     });
   }
 });
 
-describe('buildSet', () => {
-  it('shares an unpadded48px PNG with the ICO while preserving an explicit32px PNG', async () => {
+describe("buildSet", () => {
+  it("shares an unpadded48px PNG with the ICO while preserving an explicit32px PNG", async () => {
     const renderedSizes = [];
-    const set = await buildSet(read('general'), opts({ bg: 'none', sizes: [32, 48], padding: 0 }), {
+    const set = await buildSet(read("general"), opts({ bg: "none", sizes: [32, 48], padding: 0 }), {
       optimiseSvg,
       engine: {
         ...engine,
@@ -152,10 +152,10 @@ describe('buildSet', () => {
       },
     });
     const file = (name) => set.files.find((f) => f.name === name).bytes;
-    const ico = file('favicon.ico'),
-      png32 = file('icon-32.png');
+    const ico = file("favicon.ico"),
+      png32 = file("icon-32.png");
     assert.deepEqual([...ico.subarray(6, 8)], [48, 48]);
-    assert.deepEqual(file('icon-48.png'), ico.subarray(22));
+    assert.deepEqual(file("icon-48.png"), ico.subarray(22));
     assert.deepEqual([header(Buffer.from(png32)).width, header(Buffer.from(png32)).height], [32, 32]);
     assert.deepEqual(
       renderedSizes.toSorted((a, b) => a - b),
@@ -163,9 +163,9 @@ describe('buildSet', () => {
     );
   });
 
-  it('renders padded48px output separately from the unpadded48px ICO', async () => {
+  it("renders padded48px output separately from the unpadded48px ICO", async () => {
     const renderedSizes = [];
-    const set = await buildSet(read('general'), opts({ sizes: [48], padding: 20 }), {
+    const set = await buildSet(read("general"), opts({ sizes: [48], padding: 20 }), {
       optimiseSvg,
       engine: {
         ...engine,
@@ -175,26 +175,26 @@ describe('buildSet', () => {
         },
       },
     });
-    const ico = set.files.find((f) => f.name === 'favicon.ico').bytes;
-    const png = set.files.find((f) => f.name === 'icon-48.png').bytes;
+    const ico = set.files.find((f) => f.name === "favicon.ico").bytes;
+    const png = set.files.find((f) => f.name === "icon-48.png").bytes;
     assert.deepEqual([...ico.subarray(6, 8)], [48, 48]);
     assert.notDeepEqual(png, ico.subarray(22));
     assert.equal(renderedSizes.filter((size) => size === 48).length, 2);
   });
 
-  it('returns the set in the CLI order, as bytes', async () => {
-    const set = await run('general', { manifest: true });
+  it("returns the set in the CLI order, as bytes", async () => {
+    const set = await run("general", { manifest: true });
     assert.deepEqual(
       set.files.map((f) => f.name),
-      ['icon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-32.png', 'site.webmanifest'],
+      ["icon.svg", "favicon.ico", "apple-touch-icon.png", "icon-32.png", "site.webmanifest"],
     );
     for (const f of set.files) assert.ok(f.bytes instanceof Uint8Array && f.bytes.length > 0, f.name);
     assert.equal(header(Buffer.from(set.files[2].bytes)).width, 180);
   });
 
-  it('gives the same bytes twice', async () => {
-    const a = await run('heavy', { iterations: 15 }),
-      b = await run('heavy', { iterations: 15 });
+  it("gives the same bytes twice", async () => {
+    const a = await run("heavy", { iterations: 15 }),
+      b = await run("heavy", { iterations: 15 });
     assert.deepEqual(
       a.files.map((f) => [...f.bytes]),
       b.files.map((f) => [...f.bytes]),
@@ -202,9 +202,9 @@ describe('buildSet', () => {
   });
 
   it("effort 'fast' encodes as a pinned quality 80 does, and quality 100 restores higher fidelity", async () => {
-    const defaults = await run('gradient'),
-      full = await run('gradient', { quality: 100 }),
-      low = await run('gradient', { quality: 80 });
+    const defaults = await run("gradient"),
+      full = await run("gradient", { quality: 100 }),
+      low = await run("gradient", { quality: 80 });
     // The same bytes; only the pin is scored against the bar.
     const { quality: scored, ...pinned } = low,
       { quality: unscored, ...fast } = defaults;
@@ -212,41 +212,41 @@ describe('buildSet', () => {
     for (const [file, q] of Object.entries(scored)) {
       assert.deepEqual(q.setting, unscored[file].setting, file);
       assert.equal(unscored[file].pass, null, file);
-      assert.equal(typeof q.pass, 'boolean', file);
+      assert.equal(typeof q.pass, "boolean", file);
     }
     assert.deepEqual(low.fit, full.fit);
     assert.deepEqual(
-      low.files.find((f) => f.name === 'icon.svg'),
-      full.files.find((f) => f.name === 'icon.svg'),
+      low.files.find((f) => f.name === "icon.svg"),
+      full.files.find((f) => f.name === "icon.svg"),
     );
-    const pixels = (set) => set.files.find((f) => f.name === 'apple-touch-icon.png').bytes;
+    const pixels = (set) => set.files.find((f) => f.name === "apple-touch-icon.png").bytes;
     assert.ok(pixels(low).length < pixels(full).length);
     assert.notDeepEqual(pixels(low), pixels(full));
   });
 
-  it('emits one SVG preserving motion, style references and accessibility', async () => {
-    const set = await run('animated');
+  it("emits one SVG preserving motion, style references and accessibility", async () => {
+    const set = await run("animated");
     assert.equal(set.animated, true);
     assert.deepEqual(
-      set.files.filter((f) => f.name.endsWith('.svg')).map((f) => f.name),
-      ['icon.svg'],
+      set.files.filter((f) => f.name.endsWith(".svg")).map((f) => f.name),
+      ["icon.svg"],
     );
-    const icon = new TextDecoder().decode(set.files.find((f) => f.name === 'icon.svg').bytes);
+    const icon = new TextDecoder().decode(set.files.find((f) => f.name === "icon.svg").bytes);
     assert.match(icon, /@keyframes/);
     assert.match(icon, /prefers-reduced-motion/);
     assert.match(icon, /class="ring"/);
     assert.match(icon, /aria-label="Animated fixture"/);
-    const still = await run('animated', { animation: false });
+    const still = await run("animated", { animation: false });
     assert.equal(still.animated, false);
     assert.doesNotMatch(
-      new TextDecoder().decode(still.files.find((f) => f.name === 'icon.svg').bytes),
+      new TextDecoder().decode(still.files.find((f) => f.name === "icon.svg").bytes),
       /@keyframes|animation:/,
     );
   });
 
-  it('optimizes an already-accurate SVG once and leaves its non-square viewBox intact', async () => {
+  it("optimizes an already-accurate SVG once and leaves its non-square viewBox intact", async () => {
     let calls = 0;
-    const set = await buildSet(read('wide'), opts(), {
+    const set = await buildSet(read("wide"), opts(), {
       engine,
       optimiseSvg: (...args) => {
         if (!args[1]?.reference) calls++;
@@ -254,23 +254,23 @@ describe('buildSet', () => {
       },
     });
     assert.equal(calls, 1);
-    const icon = new TextDecoder().decode(set.files.find((f) => f.name === 'icon.svg').bytes);
+    const icon = new TextDecoder().decode(set.files.find((f) => f.name === "icon.svg").bytes);
     assert.match(icon, /viewBox="0 0 128 64"/);
     assert.doesNotMatch(icon, /preserveAspectRatio="none"/);
   });
 
-  it('rejects input that is not an SVG', async () => {
+  it("rejects input that is not an SVG", async () => {
     await assert.rejects(
-      buildSet('hello', opts(), { engine, optimiseSvg, name: 'x.txt' }),
+      buildSet("hello", opts(), { engine, optimiseSvg, name: "x.txt" }),
       /not an SVG \(no <svg> element found\): x\.txt/,
     );
   });
 
-  it('rejects a translucent ground before rendering anything', async () => {
-    await assert.rejects(run('flat', { bg: '#ffffff80' }), /--bg must be opaque/);
+  it("rejects a translucent ground before rendering anything", async () => {
+    await assert.rejects(run("flat", { bg: "#ffffff80" }), /--bg must be opaque/);
   });
 
-  it('overlaps default raster jobs within four slots and keeps large jobs serial', async () => {
+  it("overlaps default raster jobs within four slots and keeps large jobs serial", async () => {
     for (const [sizes, concurrent] of [
       [[192, 512], true],
       [[1024], false],
@@ -290,11 +290,11 @@ describe('buildSet', () => {
           return out;
         },
       };
-      const set = await buildSet(read('tiles'), opts({ sizes, padding: 20 }), { engine: counted, optimiseSvg });
+      const set = await buildSet(read("tiles"), opts({ sizes, padding: 20 }), { engine: counted, optimiseSvg });
       assert.equal(active, 0);
       assert.ok(peak <= 4);
       assert.equal(peak > 1, concurrent);
-      assert.equal(set.files.filter((f) => f.name.endsWith('.png')).length, sizes.length + 1);
+      assert.equal(set.files.filter((f) => f.name.endsWith(".png")).length, sizes.length + 1);
     }
   });
 
@@ -323,7 +323,7 @@ describe('buildSet', () => {
           return out;
         },
       };
-      await buildSet(read('tiles'), opts({ sizes: [192, 512], padding: 20, ...extra }), {
+      await buildSet(read("tiles"), opts({ sizes: [192, 512], padding: 20, ...extra }), {
         engine: counted,
         optimiseSvg,
       });
@@ -338,12 +338,12 @@ describe('buildSet', () => {
     assert.ok(gated.peakBytes <= 16 * 1024 * 1024, `${gated.peakBytes} B in flight`);
   });
 
-  it('drains sibling raster jobs before reporting a failed batch', async () => {
+  it("drains sibling raster jobs before reporting a failed batch", async () => {
     const finished = [];
     const failing = {
       ...engine,
       render: async (svg, px, bg) => {
-        if (px === 180) throw new Error('raster failed');
+        if (px === 180) throw new Error("raster failed");
         await new Promise((resolve) => setTimeout(resolve, 10));
         return engine.render(svg, px, bg);
       },
@@ -354,7 +354,7 @@ describe('buildSet', () => {
       },
     };
     await assert.rejects(
-      buildSet(read('tiles'), opts({ sizes: [192, 512], padding: 20 }), { engine: failing, optimiseSvg }),
+      buildSet(read("tiles"), opts({ sizes: [192, 512], padding: 20 }), { engine: failing, optimiseSvg }),
       /raster failed/,
     );
     assert.deepEqual(
@@ -363,7 +363,7 @@ describe('buildSet', () => {
     );
   });
 
-  it('reuses transparent placement renders and reports completed raster jobs', async () => {
+  it("reuses transparent placement renders and reports completed raster jobs", async () => {
     const calls = new Map(),
       events = [];
     const counted = {
@@ -375,29 +375,29 @@ describe('buildSet', () => {
       },
     };
     const options = opts({ sizes: [180, 192] });
-    const actual = await buildSet(read('general'), options, {
+    const actual = await buildSet(read("general"), options, {
       engine: counted,
       optimiseSvg,
       progress: (event) => events.push(event),
     });
     assert.ok(
       [...calls.values()].every((n) => n === 1),
-      'each placement render is reused',
+      "each placement render is reused",
     );
-    assert.equal(events[0].phase, 'placement');
-    assert.deepEqual(events.at(-1), { phase: 'complete', completed: 3, total: 3 });
+    assert.equal(events[0].phase, "placement");
+    assert.deepEqual(events.at(-1), { phase: "complete", completed: 3, total: 3 });
     assert.deepEqual(
-      events.filter((e) => e.phase === 'raster').map((e) => e.completed),
+      events.filter((e) => e.phase === "raster").map((e) => e.completed),
       [0, 1, 2, 3],
     );
-    const expected = await buildSet(read('general'), options, { engine, optimiseSvg });
+    const expected = await buildSet(read("general"), options, { engine, optimiseSvg });
     assert.deepEqual(actual, expected);
-    assert.deepEqual(actual.files[2].bytes, actual.files[3].bytes, '180px alias matches apple');
+    assert.deepEqual(actual.files[2].bytes, actual.files[3].bytes, "180px alias matches apple");
   });
 
-  it('reuses moderate-margin probes across output sizes', async () => {
+  it("reuses moderate-margin probes across output sizes", async () => {
     let calls = 0;
-    await buildSet(read('flat'), opts({ sizes: [192, 512], manifest: true }), {
+    await buildSet(read("flat"), opts({ sizes: [192, 512], manifest: true }), {
       optimiseSvg,
       engine: {
         ...engine,
@@ -414,7 +414,7 @@ describe('buildSet', () => {
 });
 
 const rgba = (img) => ({ width: img.width, height: img.height, rgba: img.data });
-const pngOf = (file) => Buffer.from(file.name.endsWith('.ico') ? file.bytes.subarray(22) : file.bytes);
+const pngOf = (file) => Buffer.from(file.name.endsWith(".ico") ? file.bytes.subarray(22) : file.bytes);
 const rasters = (set) => set.files.filter((f) => /\.(png|ico)$/.test(f.name));
 // Every reference engine.search is handed, by the PNG it chose: finish() returns its input
 // unchanged at zero iterations, so the shipped bytes identify the search that made them.
@@ -433,7 +433,7 @@ const recording = () => {
   };
 };
 
-describe('raster search', () => {
+describe("raster search", () => {
   it("renders no reference at effort 'fast' when nothing is pinned", async () => {
     const { seen, engine: recorder } = recording();
     let grounded = 0;
@@ -444,24 +444,24 @@ describe('raster search', () => {
         return engine.renderRgba(svg, px, bg);
       },
     };
-    const set = await buildSet(read('general'), opts({ sizes: [192] }), { engine: counted, optimiseSvg });
-    assert.equal(grounded, 0, 'a reference was rendered for an ungated build');
+    const set = await buildSet(read("general"), opts({ sizes: [192] }), { engine: counted, optimiseSvg });
+    assert.equal(grounded, 0, "a reference was rendered for an ungated build");
     assert.ok(seen.length > 0);
     for (const { reference, options } of seen) {
       assert.equal(reference, null);
-      assert.deepEqual(options, { effort: 'fast', pinned: null });
+      assert.deepEqual(options, { effort: "fast", pinned: null });
     }
-    assert.deepEqual(Object.keys(set.quality), ['favicon.ico', 'apple-touch-icon.png', 'icon-192.png']);
+    assert.deepEqual(Object.keys(set.quality), ["favicon.ico", "apple-touch-icon.png", "icon-192.png"]);
     for (const q of Object.values(set.quality)) {
       assert.deepEqual(q, { setting: { quality: 80, colors: 256 }, pct: null, edge: null, pass: null });
     }
   });
 
-  for (const name of ['general', 'gradient', 'heavy', 'tiles']) {
+  for (const name of ["general", "gradient", "heavy", "tiles"]) {
     it(`${name}: effort 'default' ships rasters inside the bar against the suite's own reference`, async () => {
       const { seen, engine: recorder } = recording();
       const fast = await run(name, { sizes: [192, 512] });
-      const set = await buildSet(read(name), opts({ sizes: [192, 512], effort: 'default' }), {
+      const set = await buildSet(read(name), opts({ sizes: [192, 512], effort: "default" }), {
         engine: recorder,
         optimiseSvg,
         name: `${name}.svg`,
@@ -484,12 +484,12 @@ describe('raster search', () => {
           pass: true,
         });
 
-        const fitted = file.name !== 'favicon.ico';
+        const fitted = file.name !== "favicon.ico";
         const suite = rgba(
           await suiteReference({
             source: `test/fixtures/${name}.svg`,
             px: image.width,
-            bg: fitted ? '#000000' : undefined,
+            bg: fitted ? "#000000" : undefined,
             vars: {},
             fitted,
           }),
@@ -510,9 +510,9 @@ describe('raster search', () => {
     });
   }
 
-  it('warns once per file when a pinned setting misses the bar, and still builds', async () => {
+  it("warns once per file when a pinned setting misses the bar, and still builds", async () => {
     const warnings = [];
-    const set = await buildSet(read('gradient'), opts({ sizes: [48, 192], bg: 'none', colors: 2 }), {
+    const set = await buildSet(read("gradient"), opts({ sizes: [48, 192], bg: "none", colors: 2 }), {
       engine,
       optimiseSvg,
       warn: (message) => warnings.push(message),
@@ -520,9 +520,9 @@ describe('raster search', () => {
     const missed = Object.entries(set.quality).filter(([, q]) => q.pass === false);
     assert.deepEqual(
       missed.map(([file]) => file),
-      ['favicon.ico', 'apple-touch-icon.png', 'icon-48.png', 'icon-192.png'],
+      ["favicon.ico", "apple-touch-icon.png", "icon-48.png", "icon-192.png"],
     );
-    const misses = warnings.filter((w) => w.includes('misses the accuracy bar'));
+    const misses = warnings.filter((w) => w.includes("misses the accuracy bar"));
     assert.equal(misses.length, missed.length);
     for (const [file, q] of missed) {
       assert.deepEqual(q.setting, { quality: 100, colors: 2 });
@@ -536,14 +536,14 @@ describe('raster search', () => {
     }
   });
 
-  it('names a pinned quality below 100 by its quality', async () => {
+  it("names a pinned quality below 100 by its quality", async () => {
     const warnings = [];
-    const set = await buildSet(read('gradient'), opts({ quality: 1 }), {
+    const set = await buildSet(read("gradient"), opts({ quality: 1 }), {
       engine,
       optimiseSvg,
       warn: (message) => warnings.push(message),
     });
-    const q = set.quality['apple-touch-icon.png'];
+    const q = set.quality["apple-touch-icon.png"];
     assert.equal(q.pass, false);
     assert.ok(
       warnings.includes(
@@ -552,9 +552,9 @@ describe('raster search', () => {
     );
   });
 
-  it('stays quiet when a pinned setting clears the bar', async () => {
+  it("stays quiet when a pinned setting clears the bar", async () => {
     const warnings = [];
-    const set = await buildSet(read('tiles'), opts({ quality: 90 }), {
+    const set = await buildSet(read("tiles"), opts({ quality: 90 }), {
       engine,
       optimiseSvg,
       warn: (message) => warnings.push(message),
@@ -569,9 +569,9 @@ describe('raster search', () => {
 
 // A default build with Zopfli on, so the early set only matches a separate fast build if it
 // is finished at effort 'fast''s own iterations rather than the build's.
-const defaultBuild = (extra) => opts({ effort: 'default', iterations: EFFORT_ITERATIONS.default, ...extra });
+const defaultBuild = (extra) => opts({ effort: "default", iterations: EFFORT_ITERATIONS.default, ...extra });
 
-describe('the fast set first', () => {
+describe("the fast set first", () => {
   it("hands the set a separate effort 'fast' build gives to early, once, before the final set", async () => {
     const early = [],
       events = [];
@@ -584,18 +584,18 @@ describe('the fast set first', () => {
       },
     };
     const options = defaultBuild({ manifest: true });
-    const final = await buildSet(read('general'), options, {
+    const final = await buildSet(read("general"), options, {
       engine: counted,
       optimiseSvg,
       early: (set) => early.push({ set, eventsSoFar: events.length }),
       progress: (event) => events.push(event),
     });
     assert.equal(early.length, 1);
-    const fast = await buildSet(read('general'), opts({ manifest: true }), { engine, optimiseSvg });
+    const fast = await buildSet(read("general"), opts({ manifest: true }), { engine, optimiseSvg });
     assert.deepEqual(early[0].set, fast);
     // Called during the build: the 'early' event follows it at once, and the final search after.
-    assert.deepEqual(events[early[0].eventsSoFar], { phase: 'early' });
-    assert.ok(events.slice(early[0].eventsSoFar).some((e) => e.phase === 'search'));
+    assert.deepEqual(events[early[0].eventsSoFar], { phase: "early" });
+    assert.ok(events.slice(early[0].eventsSoFar).some((e) => e.phase === "search"));
     // One render per job: the final search reuses the first pass's render.
     assert.equal(renders, 3);
 
@@ -614,20 +614,20 @@ describe('the fast set first', () => {
         return engine.search(raw, reference, searchOptions);
       },
     };
-    const today = await buildSet(read('general'), options, { engine: plain, optimiseSvg });
+    const today = await buildSet(read("general"), options, { engine: plain, optimiseSvg });
     assert.deepEqual(final, today);
     assert.equal(plainRenders, 3);
     assert.equal(seen.length, 3);
     for (const searchOptions of seen) {
-      assert.equal(searchOptions.effort, 'default');
+      assert.equal(searchOptions.effort, "default");
       assert.equal(searchOptions.seed, undefined);
     }
   });
 
-  for (const effort of ['default', 'max']) {
+  for (const effort of ["default", "max"]) {
     it(`gives early its own buffers at effort '${effort}': transferring or zeroing them changes nothing`, async () => {
       const options = defaultBuild({ effort, manifest: true });
-      const today = await buildSet(read('general'), options, { engine, optimiseSvg });
+      const today = await buildSet(read("general"), options, { engine, optimiseSvg });
       const hosts = {
         transfer: (set) => structuredClone(set, { transfer: set.files.map((f) => f.bytes.buffer) }),
         zero: (set) => {
@@ -636,7 +636,7 @@ describe('the fast set first', () => {
       };
       for (const [host, use] of Object.entries(hosts)) {
         let handed;
-        const final = await buildSet(read('general'), options, {
+        const final = await buildSet(read("general"), options, {
           engine,
           optimiseSvg,
           early: (set) => {
@@ -651,43 +651,43 @@ describe('the fast set first', () => {
   }
 
   it("is not built at effort 'fast' or for a pinned setting", async () => {
-    for (const extra of [{}, { effort: 'default', quality: 90 }, { effort: 'max', colors: 64 }]) {
+    for (const extra of [{}, { effort: "default", quality: 90 }, { effort: "max", colors: 64 }]) {
       const events = [];
       let called = 0;
-      await buildSet(read('general'), opts(extra), {
+      await buildSet(read("general"), opts(extra), {
         engine,
         optimiseSvg,
         early: () => called++,
         progress: (event) => events.push(event),
       });
       assert.equal(called, 0, JSON.stringify(extra));
-      assert.ok(!events.some((e) => e.phase === 'early'), JSON.stringify(extra));
+      assert.ok(!events.some((e) => e.phase === "early"), JSON.stringify(extra));
     }
   });
 
-  it('survives an early callback that throws or rejects, and builds the same set', async () => {
+  it("survives an early callback that throws or rejects, and builds the same set", async () => {
     const options = defaultBuild();
-    const today = await buildSet(read('general'), options, { engine, optimiseSvg });
+    const today = await buildSet(read("general"), options, { engine, optimiseSvg });
     for (const early of [
       () => {
-        throw new Error('host failed');
+        throw new Error("host failed");
       },
-      () => Promise.reject(new Error('host failed later')),
+      () => Promise.reject(new Error("host failed later")),
     ]) {
-      assert.deepEqual(await buildSet(read('general'), options, { engine, optimiseSvg, early }), today);
+      assert.deepEqual(await buildSet(read("general"), options, { engine, optimiseSvg, early }), today);
     }
   });
 
-  it('reports each search probe per file, between the raster events', async () => {
+  it("reports each search probe per file, between the raster events", async () => {
     const events = [];
-    await buildSet(read('general'), defaultBuild(), {
+    await buildSet(read("general"), defaultBuild(), {
       engine,
       optimiseSvg,
       progress: (event) => events.push(event),
     });
-    const searches = events.filter((e) => e.phase === 'search');
+    const searches = events.filter((e) => e.phase === "search");
     const byFile = Map.groupBy(searches, (e) => e.file);
-    assert.deepEqual([...byFile.keys()].toSorted(), ['apple-touch-icon.png', 'favicon.ico', 'icon-32.png']);
+    assert.deepEqual([...byFile.keys()].toSorted(), ["apple-touch-icon.png", "favicon.ico", "icon-32.png"]);
     for (const [file, list] of byFile) {
       assert.deepEqual(
         list.map((e) => e.done),
@@ -695,25 +695,25 @@ describe('the fast set first', () => {
         file,
       );
       for (const e of list) {
-        assert.deepEqual(Object.keys(e), ['phase', 'file', 'done', 'total'], file);
+        assert.deepEqual(Object.keys(e), ["phase", "file", "done", "total"], file);
         assert.equal(e.total, 9, file);
       }
     }
-    const first = events.findIndex((e) => e.phase === 'search'),
-      last = events.findLastIndex((e) => e.phase === 'search');
-    assert.ok(events.slice(0, first).some((e) => e.phase === 'raster'));
-    assert.deepEqual(events.at(-1), { phase: 'complete', completed: 3, total: 3 });
+    const first = events.findIndex((e) => e.phase === "search"),
+      last = events.findLastIndex((e) => e.phase === "search");
+    assert.ok(events.slice(0, first).some((e) => e.phase === "raster"));
+    assert.deepEqual(events.at(-1), { phase: "complete", completed: 3, total: 3 });
     assert.ok(last < events.length - 1);
     assert.deepEqual(
-      events.filter((e) => e.phase === 'raster').map((e) => e.completed),
+      events.filter((e) => e.phase === "raster").map((e) => e.completed),
       [0, 1, 2, 3],
     );
   });
 });
 
-describe('mapImages', () => {
+describe("mapImages", () => {
   const later = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  it('starts items in the order given and returns results in input order', async () => {
+  it("starts items in the order given and returns results in input order", async () => {
     const started = [];
     const results = await mapImages(
       [16, 512, 180, 48],
@@ -727,7 +727,7 @@ describe('mapImages', () => {
     assert.deepEqual(started, [16, 512, 180, 48]);
     assert.deepEqual(results, [32, 1024, 360, 96]);
   });
-  it('starts the next job as soon as one finishes, not when a whole batch does', async () => {
+  it("starts the next job as soon as one finishes, not when a whole batch does", async () => {
     const started = [];
     let slowDone = false;
     // Five jobs, four at a time: the fifth must start while the slow one still runs.
@@ -745,7 +745,7 @@ describe('mapImages', () => {
     assert.equal(started.length, 5);
     assert.equal(started[4].slowDone, false);
   });
-  it('runs one job at a time when serial', async () => {
+  it("runs one job at a time when serial", async () => {
     let running = 0,
       most = 0;
     await mapImages(
@@ -760,7 +760,7 @@ describe('mapImages', () => {
     );
     assert.equal(most, 1);
   });
-  it('keeps the working-pixel budget: two 1024 px canvases never run together', async () => {
+  it("keeps the working-pixel budget: two 1024 px canvases never run together", async () => {
     let running = 0,
       most = 0;
     // 1024 px costs 4 MiB of canvas; with 10 MiB of extra bytes each, two exceed 16 MiB.
@@ -776,8 +776,8 @@ describe('mapImages', () => {
     );
     assert.equal(most, 1);
   });
-  it('stops starting jobs after a failure, lets running ones finish, then rejects with the first', async () => {
-    const failure = new Error('first');
+  it("stops starting jobs after a failure, lets running ones finish, then rejects with the first", async () => {
+    const failure = new Error("first");
     const started = [];
     let drained = false;
     await assert.rejects(
@@ -796,12 +796,12 @@ describe('mapImages', () => {
       ),
       (error) => error === failure,
     );
-    assert.ok(drained, 'the running job finished before the rejection');
-    assert.equal(started.length, 4, 'no job starts once one has failed');
+    assert.ok(drained, "the running job finished before the rejection");
+    assert.equal(started.length, 4, "no job starts once one has failed");
   });
 });
 
-describe('raster job order', () => {
+describe("raster job order", () => {
   // Renders in the order the raster pass starts its jobs; placement renders happen earlier, at
   // other sizes, and the ICO payload's render of the plain mark is a cache hit of placement's.
   const renderOrder = async (iterations) => {
@@ -813,13 +813,13 @@ describe('raster job order', () => {
         return engine.render(svg, px, bg);
       },
     };
-    await buildSet(read('tiles'), opts({ sizes: [192, 512], padding: 20, iterations }), {
+    await buildSet(read("tiles"), opts({ sizes: [192, 512], padding: 20, iterations }), {
       engine: counted,
       optimiseSvg,
     });
     return order;
   };
-  it('starts the largest job first when the pass finishes with Zopfli', async () => {
+  it("starts the largest job first when the pass finishes with Zopfli", async () => {
     assert.equal((await renderOrder(1))[0], 512);
   });
   it("keeps the set's order when there is nothing to finish", async () => {

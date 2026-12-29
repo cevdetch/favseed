@@ -43,14 +43,14 @@
 // Every var() in the fixtures carries a fallback and none is defined, so this corpus never shows
 // the black render; the pass counts are still reported without the var() inputs, so a corpus
 // that does show it shows it there.
-import { execFileSync, fork } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { cpus, loadavg, release, totalmem, type } from 'node:os';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
-import { corpusFiles } from '../corpus/files.mjs';
+import { execFileSync, fork } from "node:child_process";
+import { createHash } from "node:crypto";
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpus, loadavg, release, totalmem, type } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { corpusFiles } from "../corpus/files.mjs";
 import {
   classify,
   determinismOf,
@@ -60,14 +60,14 @@ import {
   outcomeKey,
   scoreSize,
   setDigest,
-} from './lib.mjs';
-import { varCheck } from './var-check.mjs';
-import { writeReadme } from './readme.mjs';
-import { depsDir, requireDep } from './deps.mjs';
+} from "./lib.mjs";
+import { varCheck } from "./var-check.mjs";
+import { writeReadme } from "./readme.mjs";
+import { depsDir, requireDep } from "./deps.mjs";
 
-const HERE = new URL('./', import.meta.url);
-const OUT = new URL('../out/compare/', import.meta.url);
-const TOOLS = ['favseed', 'favicons', 'astro-favicons', 'vite-pwa', 'realfavicon'];
+const HERE = new URL("./", import.meta.url);
+const OUT = new URL("../out/compare/", import.meta.url);
+const TOOLS = ["favseed", "favicons", "astro-favicons", "vite-pwa", "realfavicon"];
 const SIZES = [192, 512];
 // A plain filled circle: every tool builds it, and it shares nothing with any input.
 const WARMUP =
@@ -75,20 +75,20 @@ const WARMUP =
 
 const { values: args } = parseArgs({
   options: {
-    install: { type: 'boolean' },
-    only: { type: 'string' },
-    inputs: { type: 'string' },
-    reps: { type: 'string', default: '3' },
-    write: { type: 'boolean' },
-    readme: { type: 'boolean' },
-    child: { type: 'string' },
-    like: { type: 'boolean' },
-    'inputs-file': { type: 'string' },
-    warmup: { type: 'string' },
+    install: { type: "boolean" },
+    only: { type: "string" },
+    inputs: { type: "string" },
+    reps: { type: "string", default: "3" },
+    write: { type: "boolean" },
+    readme: { type: "boolean" },
+    child: { type: "string" },
+    like: { type: "boolean" },
+    "inputs-file": { type: "string" },
+    warmup: { type: "string" },
   },
 });
 
-const sha256 = (data) => createHash('sha256').update(data).digest('hex');
+const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 const now = () => performance.timeOrigin + performance.now();
 const loadTool = (id) => {
   if (!TOOLS.includes(id)) throw new Error(`unknown tool ${id}`);
@@ -97,7 +97,7 @@ const loadTool = (id) => {
 // What a build produced, comparable whether it succeeded or failed.
 const outcome = (set) => outcomeKey(set.error ? set : { digest: setDigest(set.files) });
 const ratio = ({ pass, scored }) => `${pass}/${scored}`;
-const git = (...argv) => execFileSync('git', argv, { cwd: fileURLToPath(HERE), encoding: 'utf8' }).trim();
+const git = (...argv) => execFileSync("git", argv, { cwd: fileURLToPath(HERE), encoding: "utf8" }).trim();
 const sharpLabel = (sharp) =>
   `sharp ${sharp.versions.sharp} (libvips ${sharp.versions.vips}, librsvg ${sharp.versions.rsvg})`;
 
@@ -113,23 +113,23 @@ async function sharpReference(sharp, svg, px) {
       ? Math.min(Math.max(1, base, (base * px) / meta.width, (base * px) / meta.height), 100000)
       : undefined;
   const { data, info } = await sharp(svg, { density })
-    .resize({ width: px, height: px, fit: 'contain', background: '#00000000' })
+    .resize({ width: px, height: px, fit: "contain", background: "#00000000" })
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-  if (info.width !== px || info.height !== px || info.channels !== 4) throw new Error('unexpected reference shape');
+  if (info.width !== px || info.height !== px || info.channels !== 4) throw new Error("unexpected reference shape");
   return data;
 }
 
 // ------------------------------------------------------------------------------- child --
 
 if (args.child) {
-  const inputs = JSON.parse(readFileSync(args['inputs-file'], 'utf8'));
+  const inputs = JSON.parse(readFileSync(args["inputs-file"], "utf8"));
   const tool = await loadTool(args.child);
   if (args.like) {
     // Untimed: write each like-for-like pair, and the sharp reference rendered by this tool's
     // own sharp copy as raw RGBA, where the parent scores them.
-    const sharp = requireDep('sharp', tool.sharpFrom);
+    const sharp = requireDep("sharp", tool.sharpFrom);
     const errors = {},
       referenceErrors = {},
       settings = {};
@@ -151,7 +151,7 @@ if (args.child) {
           (referenceErrors[input.name] ??= {})[px] = error.message;
         }
     }
-    process.send({ type: 'like', errors, referenceErrors, settings, sharp: sharpLabel(sharp) }, () => process.exit(0));
+    process.send({ type: "like", errors, referenceErrors, settings, sharp: sharpLabel(sharp) }, () => process.exit(0));
   } else {
     const build = async (path) => {
       const start = performance.now();
@@ -183,7 +183,7 @@ if (args.child) {
     const again = await build(inputs[0].path);
     process.send(
       {
-        type: 'timed',
+        type: "timed",
         label: tool.label,
         versions: tool.versions,
         engine: tool.engine,
@@ -206,13 +206,13 @@ if (args.child) {
 function runChild(tool, inputsFile, extra) {
   return new Promise((resolve, reject) => {
     const started = now();
-    const child = fork(import.meta.filename, ['--child', tool, '--inputs-file', inputsFile, ...extra], {
-      stdio: ['ignore', 'inherit', 'inherit', 'ipc'],
+    const child = fork(import.meta.filename, ["--child", tool, "--inputs-file", inputsFile, ...extra], {
+      stdio: ["ignore", "inherit", "inherit", "ipc"],
     });
     let message;
-    child.on('message', (m) => (message = m));
-    child.on('error', reject);
-    child.on('exit', (code) => {
+    child.on("message", (m) => (message = m));
+    child.on("error", reject);
+    child.on("exit", (code) => {
       if (code !== 0 || !message) reject(new Error(`${tool} child exited with code ${code}`));
       else resolve({ ...message, started });
     });
@@ -221,24 +221,24 @@ function runChild(tool, inputsFile, extra) {
 
 function install() {
   mkdirSync(depsDir, { recursive: true });
-  for (const name of ['package.json', 'package-lock.json']) copyFileSync(new URL(name, HERE), join(depsDir, name));
+  for (const name of ["package.json", "package-lock.json"]) copyFileSync(new URL(name, HERE), join(depsDir, name));
   // sharp ships its libvips binaries as optional dependencies (@img/sharp-*), so no package here
   // needs an install script, and none is run.
-  execFileSync('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund', '--prefix', depsDir], {
-    stdio: 'inherit',
+  execFileSync("npm", ["ci", "--ignore-scripts", "--no-audit", "--no-fund", "--prefix", depsDir], {
+    stdio: "inherit",
   });
   // One copy per resolution, since three are installed: the root's, favilib's, the adapter's.
   const anchors = [
-    'package.json',
-    'node_modules/favilib/package.json',
-    'node_modules/@realfavicongenerator/image-adapter-node/package.json',
+    "package.json",
+    "node_modules/favilib/package.json",
+    "node_modules/@realfavicongenerator/image-adapter-node/package.json",
   ];
   for (const anchor of anchors) {
     try {
       execFileSync(
         process.execPath,
-        ['-e', `require('node:module').createRequire(${JSON.stringify(join(depsDir, anchor))})('sharp')`],
-        { stdio: 'pipe' },
+        ["-e", `require('node:module').createRequire(${JSON.stringify(join(depsDir, anchor))})('sharp')`],
+        { stdio: "pipe" },
       );
     } catch (error) {
       throw new Error(
@@ -260,20 +260,20 @@ function install() {
 // case the hashes name the committed code, not the code that ran.
 function checkout() {
   return {
-    commit: git('rev-parse', '--short', 'HEAD'),
-    dirty: git('status', '--porcelain').length > 0,
-    buildCommit: git('log', '-1', '--format=%h', '--', ':/bin', ':/lib'),
-    trees: { bin: git('rev-parse', 'HEAD:bin'), lib: git('rev-parse', 'HEAD:lib') },
-    lockfile: git('rev-parse', 'HEAD:bun.lock'),
-    lockfileName: 'bun.lock',
-    installCommand: 'bun install',
-    buildDirty: git('status', '--porcelain', '--', ':/bin', ':/lib', ':/bun.lock').length > 0,
+    commit: git("rev-parse", "--short", "HEAD"),
+    dirty: git("status", "--porcelain").length > 0,
+    buildCommit: git("log", "-1", "--format=%h", "--", ":/bin", ":/lib"),
+    trees: { bin: git("rev-parse", "HEAD:bin"), lib: git("rev-parse", "HEAD:lib") },
+    lockfile: git("rev-parse", "HEAD:bun.lock"),
+    lockfileName: "bun.lock",
+    installCommand: "bun install",
+    buildDirty: git("status", "--porcelain", "--", ":/bin", ":/lib", ":/bun.lock").length > 0,
   };
 }
 
 async function main() {
   if (args.readme) {
-    writeReadme(JSON.parse(readFileSync(new URL('results.json', HERE), 'utf8')));
+    writeReadme(JSON.parse(readFileSync(new URL("results.json", HERE), "utf8")));
     return;
   }
   if (args.install) install();
@@ -282,27 +282,27 @@ async function main() {
   // equally, so the numbers are only worth what this says about the conditions.
   const loadBefore = loadavg();
   const reps = Number(args.reps);
-  if (!Number.isInteger(reps) || reps < 1) throw new Error('--reps takes a positive integer');
+  if (!Number.isInteger(reps) || reps < 1) throw new Error("--reps takes a positive integer");
   let inputs = await corpusFiles({ fixtures: true, open: true });
   if (args.only) {
-    const names = args.only.split(',');
+    const names = args.only.split(",");
     const unknown = names.filter((name) => !inputs.some((input) => input.name === name));
-    if (unknown.length) throw new Error(`--only: no input named ${unknown.join(', ')}`);
+    if (unknown.length) throw new Error(`--only: no input named ${unknown.join(", ")}`);
     inputs = inputs.filter((input) => names.includes(input.name));
   }
   if (args.inputs) {
     const n = Number(args.inputs);
-    if (!Number.isInteger(n) || n < 1) throw new Error('--inputs takes a positive integer');
+    if (!Number.isInteger(n) || n < 1) throw new Error("--inputs takes a positive integer");
     inputs = inputs.slice(0, n);
   }
   const outDir = fileURLToPath(OUT);
-  const likeRoot = join(outDir, 'like');
+  const likeRoot = join(outDir, "like");
   rmSync(likeRoot, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
   inputs = inputs.map((input) => ({ ...input, likeDir: join(likeRoot, input.corpus, input.name) }));
-  const inputsFile = join(outDir, 'inputs.json');
-  writeFileSync(inputsFile, JSON.stringify(inputs, null, 2) + '\n');
-  const warmupFile = join(outDir, 'warmup.svg');
+  const inputsFile = join(outDir, "inputs.json");
+  writeFileSync(inputsFile, JSON.stringify(inputs, null, 2) + "\n");
+  const warmupFile = join(outDir, "warmup.svg");
   writeFileSync(warmupFile, WARMUP);
 
   // Whole sets, timed.
@@ -310,13 +310,13 @@ async function main() {
   for (let rep = 0; rep < reps; rep++) {
     const order = [...TOOLS.slice(rep % TOOLS.length), ...TOOLS.slice(0, rep % TOOLS.length)];
     for (const id of order) {
-      const run = await runChild(id, inputsFile, ['--warmup', warmupFile]);
+      const run = await runChild(id, inputsFile, ["--warmup", warmupFile]);
       if (run.warmError) throw new Error(`${id} cannot build the warm-up mark: ${run.warmError}`);
       timed[id].push({ ...run, cold: run.firstSet - run.started });
       const failed = run.inputs.filter((input) => input.error).length;
       console.error(
         `rep ${rep + 1}/${reps} ${id}: ${(run.inputs.reduce((sum, input) => sum + input.ms, 0) / 1000).toFixed(1)} s` +
-          `, cold ${(run.firstSet - run.started).toFixed(0)} ms${failed ? `, ${failed} failed` : ''}`,
+          `, cold ${(run.firstSet - run.started).toFixed(0)} ms${failed ? `, ${failed} failed` : ""}`,
       );
     }
   }
@@ -325,12 +325,12 @@ async function main() {
   // tools between them load three sharp releases, and two libvips builds should not share one
   // process.
   const liked = {};
-  for (const id of TOOLS) liked[id] = await runChild(id, inputsFile, ['--like']);
+  for (const id of TOOLS) liked[id] = await runChild(id, inputsFile, ["--like"]);
 
-  const { reference } = await import('../../test/lib/accuracy.mjs');
-  const { decode } = await import('../../test/lib/png.mjs');
-  const { passesBar, prepareReference } = await import('../../lib/quality.mjs');
-  const { engineVersions } = await import('../../bin/favseed.mjs');
+  const { reference } = await import("../../test/lib/accuracy.mjs");
+  const { decode } = await import("../../test/lib/png.mjs");
+  const { passesBar, prepareReference } = await import("../../lib/quality.mjs");
+  const { engineVersions } = await import("../../bin/favseed.mjs");
   const score = (candidate, ref) => {
     const { pass, pct, edge } = passesBar(candidate, ref);
     return { pct: Number(pct.toFixed(4)), edge: Number(edge.toFixed(4)), pass };
@@ -345,7 +345,7 @@ async function main() {
       name: input.name,
       sha256: sha256(source),
       // The var() split the summary reports; see the note at the top.
-      usesVar: source.toString('utf8').includes('var('),
+      usesVar: source.toString("utf8").includes("var("),
       tools: {},
     };
     const resvg = {};
@@ -376,9 +376,9 @@ async function main() {
           first.files.filter((f) => classify(f.name) === kind).reduce((sum, f) => sum + f.size, 0);
         Object.assign(entry, {
           files: first.files.length,
-          rasterBytes: bytesOf('raster'),
-          svgBytes: bytesOf('svg'),
-          otherBytes: bytesOf('other'),
+          rasterBytes: bytesOf("raster"),
+          svgBytes: bytesOf("svg"),
+          otherBytes: bytesOf("other"),
           digest: first.digest,
         });
         hashes[`${input.corpus}/${input.name}`][id] = Object.fromEntries(first.files.map((f) => [f.name, f.sha256]));
@@ -435,7 +435,7 @@ async function main() {
       label: run.label,
       versions: run.versions,
       fileNames: built ? built.files.map((f) => f.name).toSorted() : [],
-      ...(id === 'favseed' && revision),
+      ...(id === "favseed" && revision),
       ...(run.pngQuality && { pngQuality: run.pngQuality }),
       ...(run.engine && { engine: run.engine }),
       ...(run.preset && { preset: run.preset }),
@@ -449,8 +449,8 @@ async function main() {
   );
 
   const groups = {
-    fixtures: rows.filter((r) => r.corpus === 'fixtures'),
-    open: rows.filter((r) => r.corpus === 'open'),
+    fixtures: rows.filter((r) => r.corpus === "fixtures"),
+    open: rows.filter((r) => r.corpus === "open"),
     all: rows,
   };
   const summary = {};
@@ -473,8 +473,8 @@ async function main() {
     reps,
     tools,
     references: {
-      resvg: `@napi-rs/image ${engineVersions()['@napi-rs/image']}`,
-      sharp: 'per tool: tools[].sharpReference',
+      resvg: `@napi-rs/image ${engineVersions()["@napi-rs/image"]}`,
+      sharp: "per tool: tools[].sharpReference",
     },
     // How librsvg draws var() in each sharp copy (var-check.mjs), next to the results it explains.
     varCheck: varCheck(),
@@ -482,10 +482,10 @@ async function main() {
     determinism,
     inputs: rows,
   };
-  writeFileSync(join(outDir, 'results.json'), formatResults(results));
-  writeFileSync(join(outDir, 'hashes.json'), JSON.stringify(hashes, null, 2) + '\n');
+  writeFileSync(join(outDir, "results.json"), formatResults(results));
+  writeFileSync(join(outDir, "hashes.json"), JSON.stringify(hashes, null, 2) + "\n");
   if (args.write) {
-    copyFileSync(join(outDir, 'results.json'), new URL('results.json', HERE));
+    copyFileSync(join(outDir, "results.json"), new URL("results.json", HERE));
     writeReadme(results);
   }
   print(results);
@@ -498,7 +498,7 @@ function round2(n) {
 // The distribution's own name, from /etc/os-release where there is one.
 function osName() {
   try {
-    return /^PRETTY_NAME="?([^"\n]*)"?$/m.exec(readFileSync('/etc/os-release', 'utf8'))?.[1] ?? process.platform;
+    return /^PRETTY_NAME="?([^"\n]*)"?$/m.exec(readFileSync("/etc/os-release", "utf8"))?.[1] ?? process.platform;
   } catch {
     return process.platform;
   }
@@ -506,7 +506,7 @@ function osName() {
 
 function readOptional(path) {
   try {
-    return readFileSync(path, 'utf8').trim();
+    return readFileSync(path, "utf8").trim();
   } catch {
     return undefined;
   }
@@ -515,9 +515,9 @@ function readOptional(path) {
 // The CPU power settings, where Linux exposes them: they move every timing, and a laptop on a
 // low-power profile runs every tool slower than the same machine set to performance.
 function power() {
-  const cpu = '/sys/devices/system/cpu/cpu0/cpufreq/';
+  const cpu = "/sys/devices/system/cpu/cpu0/cpufreq/";
   const found = {
-    platformProfile: readOptional('/sys/firmware/acpi/platform_profile'),
+    platformProfile: readOptional("/sys/firmware/acpi/platform_profile"),
     governor: readOptional(`${cpu}scaling_governor`),
     energyPreference: readOptional(`${cpu}energy_performance_preference`),
   };
@@ -537,14 +537,14 @@ function print({ tools, summary, determinism }) {
   const all = summary.all;
   console.log(
     `totals over the ${all.common.inputs} of ${all.inputs} inputs every tool built` +
-      (all.common.excluded.length ? ` (left out: ${all.common.excluded.join(', ')})` : ''),
+      (all.common.excluded.length ? ` (left out: ${all.common.excluded.join(", ")})` : ""),
   );
   console.log(
-    'tool | sharp reference | files | failed | raster B | svg B | other B | total s | cold s | like B (192+512) | pass resvg | pass sharp | pass resvg, no var() | deterministic',
+    "tool | sharp reference | files | failed | raster B | svg B | other B | total s | cold s | like B (192+512) | pass resvg | pass sharp | pass resvg, no var() | deterministic",
   );
   for (const { id, label, sharpReference: sharpRef } of tools) {
     const s = all.tools[id];
-    const files = s.files ? (s.files.min === s.files.max ? `${s.files.min}` : `${s.files.min}-${s.files.max}`) : '-';
+    const files = s.files ? (s.files.min === s.files.max ? `${s.files.min}` : `${s.files.min}-${s.files.max}`) : "-";
     console.log(
       [
         label,
@@ -560,8 +560,8 @@ function print({ tools, summary, determinism }) {
         ratio(s.like.resvg),
         ratio(s.like.sharp),
         ratio(s.like.withoutVar.resvg),
-        determinism[id].deterministic ? 'yes' : `no (${determinism[id].differing.join(', ') || 'repeat'})`,
-      ].join(' | '),
+        determinism[id].deterministic ? "yes" : `no (${determinism[id].differing.join(", ") || "repeat"})`,
+      ].join(" | "),
     );
   }
 }

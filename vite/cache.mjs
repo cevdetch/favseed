@@ -1,19 +1,19 @@
 // The content-addressed cache every host shares: node_modules/.cache/favseed/<sha256>/. A slot
 // is written to a temp directory and renamed into place, so an interrupted build cannot leave
 // a half-populated slot that later reads as a hit.
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, utimes, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, utimes, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 
-import { buildIdentity, normaliseOptions } from '../lib/config.mjs';
+import { buildIdentity, normaliseOptions } from "../lib/config.mjs";
 
-const sha256 = (data) => createHash('sha256').update(data).digest('hex');
+const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 
 let version = null;
 /** favseed's own version: a changed default is a minor release at least, so it is in the key. */
 export const favseedVersion = () =>
-  (version ??= JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version);
+  (version ??= JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version);
 
 /**
  * The cache key, and the reason the cache is safe to trust: favseed's version, the input bytes,
@@ -33,8 +33,8 @@ export const cacheKey = ({ version: release, source, options, engine }) =>
   );
 
 const generatedAsset = (name) =>
-  typeof name === 'string' &&
-  (['icon.svg', 'favicon.ico', 'apple-touch-icon.png', 'site.webmanifest'].includes(name) ||
+  typeof name === "string" &&
+  (["icon.svg", "favicon.ico", "apple-touch-icon.png", "site.webmanifest"].includes(name) ||
     /^icon-[1-9]\d*\.png$/.test(name));
 
 export const cacheIndex = async (slot) => {
@@ -42,8 +42,8 @@ export const cacheIndex = async (slot) => {
     const info = await lstat(slot);
     if (!info.isDirectory()) return null;
     const entries = await readdir(slot, { withFileTypes: true });
-    if (!entries.some((entry) => entry.name === 'index.json' && entry.isFile())) return null;
-    const { files, hashes } = JSON.parse(await readFile(join(slot, 'index.json'), 'utf8')) ?? {};
+    if (!entries.some((entry) => entry.name === "index.json" && entry.isFile())) return null;
+    const { files, hashes } = JSON.parse(await readFile(join(slot, "index.json"), "utf8")) ?? {};
     // An index without a content hash per file cannot show its assets are unchanged: not a slot.
     if (
       !Array.isArray(files) ||
@@ -52,7 +52,7 @@ export const cacheIndex = async (slot) => {
       new Set(files).size !== files.length ||
       !files.every((name) => entries.some((entry) => entry.name === name && entry.isFile())) ||
       !hashes ||
-      typeof hashes !== 'object' ||
+      typeof hashes !== "object" ||
       Array.isArray(hashes) ||
       Object.keys(hashes).length !== files.length ||
       !files.every((name) => Object.hasOwn(hashes, name) && /^[a-f0-9]{64}$/.test(hashes[name]))
@@ -60,7 +60,7 @@ export const cacheIndex = async (slot) => {
       return null;
     return { files, hashes, info, managed: entries.length === files.length + 1 };
   } catch (error) {
-    if (error.code === 'ENOENT' || error.code === 'ENOTDIR' || error instanceof SyntaxError) return null;
+    if (error.code === "ENOENT" || error.code === "ENOTDIR" || error instanceof SyntaxError) return null;
     throw error;
   }
 };
@@ -72,7 +72,7 @@ export const readCachedSet = async (slot, index) => {
   try {
     return await Promise.all(index.files.map(async (name) => ({ name, bytes: await readFile(join(slot, name)) })));
   } catch (error) {
-    if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return null;
+    if (error.code === "ENOENT" || error.code === "ENOTDIR") return null;
     throw error;
   }
 };
@@ -83,11 +83,11 @@ export const readSlot = (cacheDir, key) => readCachedSet(join(cacheDir, key));
 /** Writes the files whole or not at all, with their hashes so pruning can trust the slot. */
 export const writeSlot = async (cacheDir, key, files) => {
   await mkdir(cacheDir, { recursive: true });
-  const staging = await mkdtemp(join(cacheDir, '.tmp-'));
+  const staging = await mkdtemp(join(cacheDir, ".tmp-"));
   try {
     for (const f of files) await writeFile(join(staging, f.name), f.bytes);
     const hashes = Object.fromEntries(files.map((f) => [f.name, sha256(f.bytes)]));
-    await writeFile(join(staging, 'index.json'), JSON.stringify({ files: files.map((f) => f.name), hashes }));
+    await writeFile(join(staging, "index.json"), JSON.stringify({ files: files.map((f) => f.name), hashes }));
     const slot = join(cacheDir, key);
     await rm(slot, { recursive: true, force: true });
     await rename(staging, slot);
@@ -117,7 +117,7 @@ export const pruneCache = async (cacheDir, currentKey) => {
         await utimes(slot, now, now);
         used = now.getTime();
       } catch (error) {
-        if (error.code === 'ENOENT') continue;
+        if (error.code === "ENOENT") continue;
         throw error;
       }
     }

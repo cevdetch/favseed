@@ -12,9 +12,9 @@
 // Inspect at most 64 KiB through the closing head, then forward bytes as they arrive.
 // Oversized or unclosed heads pass through unchanged; <Head /> avoids inspection entirely.
 
-import { links } from 'virtual:favseed';
+import { links } from "virtual:favseed";
 
-import { declaresIcon } from '../lib/core.mjs';
+import { declaresIcon } from "../lib/core.mjs";
 
 const HEAD_LIMIT = 64 * 1024;
 const encodedLinks = new TextEncoder().encode(links);
@@ -81,12 +81,12 @@ const injectHead = () => {
 export const onRequest = async (context, next) => {
   const response = await next();
 
-  const type = response.headers.get('content-type') ?? '';
-  if (!type.toLowerCase().includes('text/html') || !response.body) return response;
+  const type = response.headers.get("content-type") ?? "";
+  if (!type.toLowerCase().includes("text/html") || !response.body) return response;
 
   const headers = new Headers(response.headers);
   // Decide during consumption, so the final length is not known when headers leave.
-  headers.delete('content-length');
+  headers.delete("content-length");
   return new Response(response.body.pipeThrough(injectHead()), {
     status: response.status,
     statusText: response.statusText,

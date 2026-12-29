@@ -13,11 +13,11 @@
 // 16 px almost every pixel is an anti-aliasing edge, so one RMSE threshold would either wave
 // through the large sizes or fail every small one.
 
-import { readFileSync } from 'node:fs';
-import { loadEngine } from '../../bin/favseed.mjs';
-import { placeInSafeZone } from '../../lib/core.mjs';
-import { decode } from './png.mjs';
-import { resolveVars } from './resolve.mjs';
+import { readFileSync } from "node:fs";
+import { loadEngine } from "../../bin/favseed.mjs";
+import { placeInSafeZone } from "../../lib/core.mjs";
+import { decode } from "./png.mjs";
+import { resolveVars } from "./resolve.mjs";
 
 export const THRESHOLD_PCT = 1.0;
 const CHANNEL_TOLERANCE = 8; // out of 255
@@ -34,9 +34,9 @@ const CHANNEL_TOLERANCE = 8; // out of 255
  * The placement is shared on purpose (the gate is about pixels, not about re-deriving where
  * the mark goes), and the masked-icon tests check the placement itself.
  */
-export async function reference({ source, px, bg, vars, fitted = false, padding = 'auto' }) {
+export async function reference({ source, px, bg, vars, fitted = false, padding = "auto" }) {
   const engine = await loadEngine();
-  let svg = resolveVars(readFileSync(source, 'utf8'), vars);
+  let svg = resolveVars(readFileSync(source, "utf8"), vars);
   // Keep the source's rectangular viewport intact and center it in a square.
   // Literal geometric goldens in engine/pipeline tests independently verify framing.
   const vb = /\bviewBox\s*=\s*"([^"]*)"/.exec(svg);
@@ -47,14 +47,14 @@ export async function reference({ source, px, bg, vars, fitted = false, padding 
       .map(Number);
     if (w > 0 && h > 0 && w !== h) {
       const box = Math.max(w, h);
-      const start = svg.indexOf('<svg');
+      const start = svg.indexOf("<svg");
       const prolog = svg.slice(0, start),
         sourceRoot = svg
           .slice(start)
           .replace(
             /<svg\b([^>]*?)(\/?)>/,
             (_m, attrs, close) =>
-              `<svg${attrs.replace(/\s(?:x|y|width|height)\s*=\s*"[^"]*"/g, '')} x="${(box - w) / 2}" y="${(box - h) / 2}" width="${w}" height="${h}"${close}>`,
+              `<svg${attrs.replace(/\s(?:x|y|width|height)\s*=\s*"[^"]*"/g, "")} x="${(box - w) / 2}" y="${(box - h) / 2}" width="${w}" height="${h}"${close}>`,
           );
       svg = `${prolog}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box} ${box}">${sourceRoot}</svg>`;
     }
