@@ -83,8 +83,8 @@
     "test:astro": "bun test --timeout 240000 ./test/astro.test.mjs",
     "bench": "bun bench/bench.mjs",
     "lint": "bun lint --type-aware --pass-on-unpruned-suppressions . && knip",
-    "format": "oxfmt .",
-    "format:check": "oxfmt --check .",
+    "format": "bun fmt .",
+    "format:check": "bun fmt --check .",
     "check:package": "publint --strict && attw --pack --profile esm-only --exclude-entrypoints ./astro/Head.astro ./astro/middleware ."
   },
   "dependencies": {
@@ -96,7 +96,6 @@
     "@gfx/zopfli": "1.0.15",
     "@types/node": "^26.6.6",
     "knip": "6.57.0",
-    "oxfmt": "0.84.0",
     "publint": "0.3.25",
     "typescript": "7.1.2",
     "vite": "8.4.5"

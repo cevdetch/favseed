@@ -6,14 +6,14 @@
 // Workers start on the first call, so a build with no Zopfli (effort 'fast') starts none. An idle
 // worker is unref'd and never keeps the process alive; a busy one does, as an in-thread finish
 // would. A worker that dies rejects only its own call and is replaced by the next one.
-import { availableParallelism } from 'node:os';
-import { Worker } from 'node:worker_threads';
+import { availableParallelism } from "node:os";
+import { Worker } from "node:worker_threads";
 
 const ERRORS = { RangeError, TypeError };
 
 export const createZopfliPool = ({
   size = Math.min(2, availableParallelism()),
-  script = new URL('./zopfli-worker.mjs', import.meta.url),
+  script = new URL("./zopfli-worker.mjs", import.meta.url),
 } = {}) => {
   const idle = [],
     queue = [];
@@ -34,7 +34,7 @@ export const createZopfliPool = ({
     const worker = new Worker(script, { execArgv: [] });
     workers++;
     worker.unref();
-    worker.on('message', ({ result, error }) => {
+    worker.on("message", ({ result, error }) => {
       const call = worker.current;
       if (!call) return;
       if (error) {
@@ -53,8 +53,8 @@ export const createZopfliPool = ({
       // A queued call would otherwise wait for a worker that never comes.
       if (queue.length) run(spawn(), queue.shift());
     };
-    worker.on('error', lost);
-    worker.on('exit', (code) => lost(new Error(`Zopfli worker stopped with exit code ${code}`)));
+    worker.on("error", lost);
+    worker.on("exit", (code) => lost(new Error(`Zopfli worker stopped with exit code ${code}`)));
     return worker;
   };
 

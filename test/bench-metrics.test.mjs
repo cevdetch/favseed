@@ -1,6 +1,6 @@
-import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
-import { edgeError, rmse, ssim } from '../bench/lib/metrics.mjs';
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { edgeError, rmse, ssim } from "../bench/lib/metrics.mjs";
 
 const image = (w, h, f) => {
   const data = new Uint8Array(w * h * 4);
@@ -11,18 +11,18 @@ const edge = image(16, 16, (x) => (x < 8 ? [0, 0, 0] : [255, 255, 255]));
 const ramp = image(16, 16, (x) => [x * 16, x * 16, x * 16]);
 const hard = image(16, 16, (x) => (x < 8 ? [0, 0, 0] : [255, 255, 255]));
 
-describe('second-gate metrics', () => {
-  it('scores identical images as perfect', () => {
+describe("second-gate metrics", () => {
+  it("scores identical images as perfect", () => {
     assert.equal(rmse(edge, edge), 0);
     assert.equal(edgeError(edge, edge), 0);
     assert.equal(ssim(edge, edge), 1);
   });
-  it('sees a ramp collapsed to two levels', () => {
+  it("sees a ramp collapsed to two levels", () => {
     assert.ok(rmse(hard, ramp) > 20);
     assert.ok(ssim(hard, ramp) < 0.95);
     assert.ok(edgeError(hard, ramp) > 0);
   });
-  it('weights error at edges more than error in flat regions', () => {
+  it("weights error at edges more than error in flat regions", () => {
     const flatNoise = image(16, 16, (x, y) =>
       x === 2 && y === 2 ? [40, 40, 40] : x < 8 ? [0, 0, 0] : [255, 255, 255],
     );

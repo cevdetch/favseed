@@ -14,28 +14,28 @@
 //
 // astro:config:setup must not build. It runs on every dev-server restart; the Vite plugin
 // builds lazily, from a content-addressed cache (vite/cache.mjs).
-import { createHash } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
 
-import { normaliseOptions } from '../lib/config.mjs';
-import { linkTags } from '../lib/core.mjs';
-import { validateOptions } from './options.mjs';
+import { normaliseOptions } from "../lib/config.mjs";
+import { linkTags } from "../lib/core.mjs";
+import { validateOptions } from "./options.mjs";
 
 export default function favseed(options = {}) {
   validateOptions(options);
-  const { head = 'inject', ...pluginOptions } = options;
+  const { head = "inject", ...pluginOptions } = options;
 
   return {
-    name: 'favseed',
+    name: "favseed",
     hooks: {
-      'astro:config:setup': async ({ command, config, addMiddleware, updateConfig, logger }) => {
+      "astro:config:setup": async ({ command, config, addMiddleware, updateConfig, logger }) => {
         // `sync` only writes types, and `preview` serves what a previous build produced.
-        if (command === 'sync' || command === 'preview') return;
+        if (command === "sync" || command === "preview") return;
         // Imported here, not at the top: the Vite plugin loads the Node build module, which
         // configuration, `sync` and `preview` never need.
         const [{ default: favseedVite }, { loadConfigFile }] = await Promise.all([
-          import('../vite/index.mjs'),
-          import('../bin/favseed.mjs'),
+          import("../vite/index.mjs"),
+          import("../bin/favseed.mjs"),
         ]);
         const { base } = normaliseOptions({ base: config.base });
         // The plugin reads favseed.config.* too, and the manifest link depends on it. A broken
@@ -45,20 +45,20 @@ export default function favseed(options = {}) {
           () => ({}),
         );
         const links = linkTags(base, Boolean(pluginOptions.manifest ?? file.manifest));
-        const inject = head === true || head === 'inject';
+        const inject = head === true || head === "inject";
 
         updateConfig({
           vite: {
             // Astro hashes Vite defines for incremental builds, but not integration options or
             // middleware: fold the links and the injection mode in, so cached HTML cannot keep
             // a previous head.
-            ...(command === 'build' && config.experimental?.incrementalBuild
+            ...(command === "build" && config.experimental?.incrementalBuild
               ? {
                   define: {
                     __FAVSEED_HEAD_SIGNATURE__: JSON.stringify(
-                      createHash('sha256')
+                      createHash("sha256")
                         .update(JSON.stringify([links, inject]))
-                        .digest('hex'),
+                        .digest("hex"),
                     ),
                   },
                 }
@@ -66,13 +66,13 @@ export default function favseed(options = {}) {
             plugins: [
               favseedVite({ ...pluginOptions, base }),
               {
-                name: 'favseed:astro',
+                name: "favseed:astro",
                 // The middleware imports virtual:favseed, so every server environment must
                 // transform favseed rather than externalise it.
                 configEnvironment(name, env) {
-                  const consumer = env.consumer ?? (name === 'client' ? 'client' : 'server');
-                  if (consumer === 'server' && env.resolve?.noExternal !== true) {
-                    return { resolve: { noExternal: ['favseed'] } };
+                  const consumer = env.consumer ?? (name === "client" ? "client" : "server");
+                  if (consumer === "server" && env.resolve?.noExternal !== true) {
+                    return { resolve: { noExternal: ["favseed"] } };
                   }
                 },
               },
@@ -81,7 +81,7 @@ export default function favseed(options = {}) {
         });
 
         // 'post' so the splice happens after the page has produced its HTML.
-        if (inject) addMiddleware({ entrypoint: 'favseed/astro/middleware', order: 'post' });
+        if (inject) addMiddleware({ entrypoint: "favseed/astro/middleware", order: "post" });
         else if (head === false) logger.info(`add these to your <head>:\n${links}`);
       },
     },

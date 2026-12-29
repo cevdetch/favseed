@@ -21,21 +21,21 @@
 // whole population the threshold is drawn from, not just the sampled rows. Today's bytes are
 // the build's own encode (captureJobs' `today`), so only the winners are re-encoded.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { loadEngine } from '../bin/favseed.mjs';
-import { THRESHOLD_PCT } from '../test/lib/accuracy.mjs';
-import { decode, encode } from '../test/lib/png.mjs';
-import { corpusFiles } from './corpus/files.mjs';
-import { captureJobs } from './jobs.mjs';
-import { edgeError, rmse, ssim } from './lib/metrics.mjs';
-import { benchmarkPath } from './path.mjs';
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadEngine } from "../bin/favseed.mjs";
+import { THRESHOLD_PCT } from "../test/lib/accuracy.mjs";
+import { decode, encode } from "../test/lib/png.mjs";
+import { corpusFiles } from "./corpus/files.mjs";
+import { captureJobs } from "./jobs.mjs";
+import { edgeError, rmse, ssim } from "./lib/metrics.mjs";
+import { benchmarkPath } from "./path.mjs";
 
-const ROOT = fileURLToPath(new URL('../', import.meta.url));
-const RESULTS = join(ROOT, 'bench/out/search/results.json');
-const OUT_DIR = join(ROOT, 'bench/out/sheet');
-const IMG_DIR = join(OUT_DIR, 'img');
+const ROOT = fileURLToPath(new URL("../", import.meta.url));
+const RESULTS = join(ROOT, "bench/out/search/results.json");
+const OUT_DIR = join(ROOT, "bench/out/sheet");
+const IMG_DIR = join(OUT_DIR, "img");
 
 const COLOUR_SIZE_FLOOR = 180;
 const COLOUR_COUNT_CEILING = 8;
@@ -69,7 +69,7 @@ const jobId = (j) => `${j.corpus}/${j.name}#${j.kind}-${j.px}`;
 function eligibleJobs(results) {
   const out = [];
   for (const mark of results.marks) {
-    if (!mark.ok || mark.corpus === 'private') continue;
+    if (!mark.ok || mark.corpus === "private") continue;
     for (const job of mark.jobs) {
       const relative = job.today.bytes ? (job.today.bytes - job.exhaustive.bytes) / job.today.bytes : 0;
       out.push({ corpus: mark.corpus, name: mark.name, ...job, relative });
@@ -111,10 +111,10 @@ async function corpusPaths() {
   return new Map(files.map((f) => [`${f.corpus}/${f.name}`, f.path]));
 }
 
-const METRICS = ['rmse', 'ssim', 'edgeError'];
-const WORSE_DIRECTION = { rmse: 'higher', ssim: 'lower', edgeError: 'higher' };
+const METRICS = ["rmse", "ssim", "edgeError"];
+const WORSE_DIRECTION = { rmse: "higher", ssim: "lower", edgeError: "higher" };
 /** True when `a` is worse than `b` on `metric` (ssim: lower is worse; the others: higher). */
-const worse = (metric, a, b) => (metric === 'ssim' ? a < b : a > b);
+const worse = (metric, a, b) => (metric === "ssim" ? a < b : a > b);
 
 const metricsOf = (img, reference) => ({
   rmse: rmse(img, reference),
@@ -125,34 +125,34 @@ const metricsOf = (img, reference) => ({
 // ----------------------------------------------------------------------- html --
 
 const escapeHtml = (s) =>
-  String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const pct1 = (n) => n.toFixed(1);
 const safeId = (j) =>
   jobId(j)
-    .replace(/[^a-zA-Z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+    .replace(/[^a-zA-Z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 
 function imgTag(src, px, scale, tile) {
   const size = px * scale;
   return (
-    `<div class="tile tile-${tile}" style="width:${size}px;height:${size}px;background:${tile === 'light' ? '#f4f6f8' : '#111'}">` +
+    `<div class="tile tile-${tile}" style="width:${size}px;height:${size}px;background:${tile === "light" ? "#f4f6f8" : "#111"}">` +
     `<img src="${src}" width="${size}" height="${size}" style="image-rendering:pixelated" alt=""></div>`
   );
 }
 
 function rowHtml(j, m) {
   const id = safeId(j);
-  const deltaPct = j.today.bytes ? pct1(((j.today.bytes - j.exhaustive.bytes) / j.today.bytes) * 100) : '0.0';
+  const deltaPct = j.today.bytes ? pct1(((j.today.bytes - j.exhaustive.bytes) / j.today.bytes) * 100) : "0.0";
   const setting = j.exhaustive.setting;
-  const colours = setting.quality === 100 ? setting.colors : '—';
+  const colours = setting.quality === 100 ? setting.colors : "—";
   const sameAsBinary = j.binary.setting.quality === setting.quality && j.binary.setting.colors === setting.colors;
 
   const figure = (label, src) => `
     <div class="figure">
       <div class="figure-label">${label}</div>
       <div class="scales">
-        <div class="scale">${imgTag(src, j.px, 1, 'light')}${imgTag(src, j.px, 1, 'dark')}</div>
-        <div class="scale">${imgTag(src, j.px, 4, 'light')}${imgTag(src, j.px, 4, 'dark')}</div>
+        <div class="scale">${imgTag(src, j.px, 1, "light")}${imgTag(src, j.px, 1, "dark")}</div>
+        <div class="scale">${imgTag(src, j.px, 4, "light")}${imgTag(src, j.px, 4, "dark")}</div>
       </div>
     </div>`;
 
@@ -163,8 +163,8 @@ function rowHtml(j, m) {
       <div class="job">${escapeHtml(j.kind)} · ${j.px}px</div>
       <div class="bytes">${j.today.bytes.toLocaleString()} B &rarr; ${j.exhaustive.bytes.toLocaleString()} B (&minus;${deltaPct}%)</div>
       <div class="setting">pct ${j.today.pct.toFixed(3)}% today &rarr; ${j.exhaustive.pct.toFixed(3)}% · quality ${setting.quality} · colours ${colours}</div>
-      ${m.bytesMatch ? '' : `<div class="mismatch">re-encoded winner is ${m.winnerBytes.toLocaleString()} B, not the sweep's ${j.exhaustive.bytes.toLocaleString()} B</div>`}
-      <div class="binary">binary picked ${sameAsBinary ? 'the same setting' : 'a different setting'}</div>
+      ${m.bytesMatch ? "" : `<div class="mismatch">re-encoded winner is ${m.winnerBytes.toLocaleString()} B, not the sweep's ${j.exhaustive.bytes.toLocaleString()} B</div>`}
+      <div class="binary">binary picked ${sameAsBinary ? "the same setting" : "a different setting"}</div>
       <table class="metrics">
         <tr><th></th><th>today</th><th>winner</th></tr>
         <tr><td>rmse</td><td>${m.today.rmse.toFixed(3)}</td><td>${m.winner.rmse.toFixed(3)}</td></tr>
@@ -172,9 +172,9 @@ function rowHtml(j, m) {
         <tr><td>edgeError</td><td>${m.today.edgeError.toFixed(3)}</td><td>${m.winner.edgeError.toFixed(3)}</td></tr>
       </table>
     </td>
-    <td>${figure('reference', `img/${id}-reference.png`)}</td>
-    <td>${figure('today', `img/${id}-today.png`)}</td>
-    <td>${figure('winner', `img/${id}-winner.png`)}</td>
+    <td>${figure("reference", `img/${id}-reference.png`)}</td>
+    <td>${figure("today", `img/${id}-today.png`)}</td>
+    <td>${figure("winner", `img/${id}-winner.png`)}</td>
   </tr>`;
 }
 
@@ -185,7 +185,7 @@ function thresholdsHtml(thresholds, population, rowCount) {
         `<tr><td>${t.metric}</td><td>${t.worse}</td><td>${t.value.toFixed(4)}</td>` +
         `<td>${t.exceed} of ${rowCount}</td><td>${t.worseThanOwnToday} of ${rowCount}</td></tr>`,
     )
-    .join('\n');
+    .join("\n");
   return `<p>Thresholds: today's worst value per metric over the ${population} eligible jobs (fixtures
   and open, every kind and size) where today passes the bar.</p>
 <table class="thresholds">
@@ -241,13 +241,13 @@ function writeHtml(rows, header) {
 </div>
 <table class="sheet">
 <tbody>
-${rows.join('\n')}
+${rows.join("\n")}
 </tbody>
 </table>
 </body>
 </html>
 `;
-  const path = join(OUT_DIR, 'index.html');
+  const path = join(OUT_DIR, "index.html");
   writeFileSync(path, html);
   return path;
 }
@@ -256,7 +256,7 @@ ${rows.join('\n')}
 
 async function main() {
   const resultsPath = benchmarkPath(RESULTS);
-  const results = JSON.parse(readFileSync(resultsPath, 'utf8'));
+  const results = JSON.parse(readFileSync(resultsPath, "utf8"));
   const selected = selectJobs(results);
   const selectedIds = new Set(selected.map(jobId));
 
@@ -275,7 +275,7 @@ async function main() {
   // One capture per eligible mark, held only while its jobs are measured: every mark's raw
   // pixels at once would not fit comfortably in memory.
   for (const mark of results.marks) {
-    if (!mark.ok || mark.corpus === 'private') continue;
+    if (!mark.ok || mark.corpus === "private") continue;
     const key = `${mark.corpus}/${mark.name}`;
     const path = paths.get(key);
     if (!path) throw new Error(`sheet: no corpus file for ${key}`);
@@ -331,7 +331,7 @@ async function main() {
           metrics.winner.ssim,
           metrics.today.edgeError,
           metrics.winner.edgeError,
-        ].join(','),
+        ].join(","),
       );
       rowsById.set(jobId(j), rowHtml(j, { ...metrics, bytesMatch, winnerBytes: winnerBytes.length }));
     }
@@ -342,7 +342,7 @@ async function main() {
   const rowCount = order.length;
   const thresholds = (populationJobs ? METRICS : []).map((metric) => {
     const values = population[metric];
-    const value = metric === 'ssim' ? Math.min(...values) : Math.max(...values);
+    const value = metric === "ssim" ? Math.min(...values) : Math.max(...values);
     return {
       metric,
       worse: WORSE_DIRECTION[metric],
@@ -352,8 +352,8 @@ async function main() {
     };
   });
 
-  const csvHead = 'job,today_passes,bytes_match,rmse_today,rmse_winner,ssim_today,ssim_winner,edge_today,edge_winner';
-  writeFileSync(join(OUT_DIR, 'metrics.csv'), [csvHead, ...order.map((id) => csvById.get(id))].join('\n') + '\n');
+  const csvHead = "job,today_passes,bytes_match,rmse_today,rmse_winner,ssim_today,ssim_winner,edge_today,edge_winner";
+  writeFileSync(join(OUT_DIR, "metrics.csv"), [csvHead, ...order.map((id) => csvById.get(id))].join("\n") + "\n");
   const htmlPath = writeHtml(
     order.map((id) => rowsById.get(id)),
     thresholdsHtml(thresholds, populationJobs, rowCount),
@@ -368,8 +368,8 @@ async function main() {
     ),
     `sheet: ${mismatches} of ${rowCount} re-encoded winner(s) differ in bytes from the sweep`,
   ];
-  writeFileSync(join(OUT_DIR, 'summary.txt'), summary.join('\n') + '\n');
-  process.stderr.write(`\nsheet: ${htmlPath}\n${summary.join('\n')}\n`);
+  writeFileSync(join(OUT_DIR, "summary.txt"), summary.join("\n") + "\n");
+  process.stderr.write(`\nsheet: ${htmlPath}\n${summary.join("\n")}\n`);
 }
 
 main().catch((e) => {

@@ -1,11 +1,11 @@
 // favseed/vite: the favicon set as a Vite plugin. In dev it is built on the first request for
 // an icon and served from memory; in a build it is emitted at the output root. Nothing is
 // written to public/, and a file there with a name favseed emits is never shadowed.
-import { lstatSync, readFileSync, realpathSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
-import { join, relative, resolve, sep } from 'node:path';
+import { lstatSync, readFileSync, realpathSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { join, relative, resolve, sep } from "node:path";
 
-import { buildFiles, CONFIG_FILES, engineVersions, FavseedError, loadConfigFile } from '../bin/favseed.mjs';
+import { buildFiles, CONFIG_FILES, engineVersions, FavseedError, loadConfigFile } from "../bin/favseed.mjs";
 import {
   CONFIG_KEYS,
   configurationError,
@@ -13,9 +13,9 @@ import {
   normaliseOptions,
   resolveOptions,
   unknownOptions,
-} from '../lib/config.mjs';
-import { declaresIcon, DEFAULT_BG, linkTags, manifestIcons } from '../lib/core.mjs';
-import { cacheKey, favseedVersion, pruneCache, readSlot, writeSlot } from './cache.mjs';
+} from "../lib/config.mjs";
+import { declaresIcon, DEFAULT_BG, linkTags, manifestIcons } from "../lib/core.mjs";
+import { cacheKey, favseedVersion, pruneCache, readSlot, writeSlot } from "./cache.mjs";
 
 /**
  * Resolve a path the way Vite resolves `config.root` on Windows: through the OS's native
@@ -51,10 +51,10 @@ export const favseedIcons = ({ sizes, bg, base } = {}) => {
   return manifestIcons({ sizes: o.sizes, base: o.base, purpose: manifestPurpose(o.bg) });
 };
 
-const VIRTUAL = 'virtual:favseed';
-const RESOLVED = '\0virtual:favseed';
-const PWA = 'vite-plugin-pwa';
-const TYPES = { ico: 'image/x-icon', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json' };
+const VIRTUAL = "virtual:favseed";
+const RESOLVED = "\0virtual:favseed";
+const PWA = "vite-plugin-pwa";
+const TYPES = { ico: "image/x-icon", svg: "image/svg+xml", png: "image/png", webmanifest: "application/manifest+json" };
 // Options are an object here, so an error names `vars`, not the CLI's `--var`.
 const message = (e) =>
   e instanceof FavseedError ? `favseed: ${configurationError(e).message}` : String(e?.message ?? e);
@@ -64,12 +64,12 @@ const message = (e) =>
  * `dev` mode (its sync server), a `prerender` one and, for SSR, an `ssr` one; emitting there
  * leaves dead copies in dist/server/ or warns that emitFile is not supported in serve mode.
  */
-const emitsHere = (env) => env?.mode === 'build' && env.config?.consumer === 'client';
+const emitsHere = (env) => env?.mode === "build" && env.config?.consumer === "client";
 
-const PLUGIN_KEYS = CONFIG_KEYS.filter((key) => key !== 'out');
+const PLUGIN_KEYS = CONFIG_KEYS.filter((key) => key !== "out");
 
 export default function favseed(options = {}) {
-  if ('out' in options)
+  if ("out" in options)
     throw new FavseedError("the Vite plugin has no 'out': Vite's build.outDir decides where the files go");
   const unknown = unknownOptions(options, PLUGIN_KEYS);
   if (unknown) throw new FavseedError(unknown);
@@ -105,11 +105,11 @@ export default function favseed(options = {}) {
         `favseed: Vite's base '${viteBase}' is not a path, so the icon links use '/'; set base in the favseed options to change it`,
       );
     }
-    const merged = resolveOptions({ input: 'src/logo.svg', base: vitePath ?? '/' }, config, options);
+    const merged = resolveOptions({ input: "src/logo.svg", base: vitePath ?? "/" }, config, options);
     delete merged.out;
     merged.input = resolve(root, merged.input);
     // Dev serves one quick encode per raster; the build's own effort makes the shipped bytes.
-    if (dev) merged.effort = 'fast';
+    if (dev) merged.effort = "fast";
     if (merged.bg === undefined) {
       warnOnce(
         `favseed: bg not given, using ${DEFAULT_BG} for the padded icons (iOS composites transparent icons onto black)`,
@@ -118,24 +118,24 @@ export default function favseed(options = {}) {
     // vite-plugin-pwa writes and links its own manifest.webmanifest.
     if (pwa && merged.manifest) {
       warnOnce(
-        'favseed: vite-plugin-pwa writes the manifest, so favseed does not; pass favseedIcons() to its manifest.icons',
+        "favseed: vite-plugin-pwa writes the manifest, so favseed does not; pass favseedIcons() to its manifest.icons",
       );
     }
     if (pwa) merged.manifest = false;
     const o = normaliseOptions(merged);
     const names = [
-      'icon.svg',
-      'favicon.ico',
-      'apple-touch-icon.png',
+      "icon.svg",
+      "favicon.ico",
+      "apple-touch-icon.png",
       ...o.sizes.map((s) => `icon-${s}.png`),
-      ...(o.manifest ? ['site.webmanifest'] : []),
+      ...(o.manifest ? ["site.webmanifest"] : []),
     ];
     return { merged, o, names, links: linkTags(o.base, Boolean(o.manifest)) };
   };
 
   const settingsFor = (mode) => {
     if (!settings[mode]) {
-      settings[mode] = resolveSettings(mode === 'dev');
+      settings[mode] = resolveSettings(mode === "dev");
       // Awaited later, by the hook that needs it; this stops Node reporting the rejection
       // of a bad option as unhandled in the meantime.
       settings[mode].catch(() => {});
@@ -192,17 +192,17 @@ export default function favseed(options = {}) {
   const publicPath = (f) =>
     relative(toRealPath(root), join(toRealPath(publicDir), f.name))
       .split(sep)
-      .join('/');
+      .join("/");
 
   return {
-    name: 'favseed',
+    name: "favseed",
 
     configResolved(config) {
       root = config.root;
       publicDir = config.publicDir || null;
       viteBase = config.base;
       logger = config.logger;
-      cacheDir = join(root, 'node_modules', '.cache', 'favseed');
+      cacheDir = join(root, "node_modules", ".cache", "favseed");
       pwa = config.plugins.find((p) => p.name === PWA) ?? null;
     },
 
@@ -211,18 +211,18 @@ export default function favseed(options = {}) {
       // answer first.
       // eslint-disable-next-line no-async-endpoint-handlers -- every await is inside the try
       server.middlewares.use(async (req, res, next) => {
-        if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+        if (req.method !== "GET" && req.method !== "HEAD") return next();
         // Astro strips its base from req.url before later middleware; Connect keeps the original.
-        const path = (req.originalUrl ?? req.url ?? '').split('?')[0];
+        const path = (req.originalUrl ?? req.url ?? "").split("?")[0];
         let name, files;
         try {
           // favseed's base, not Vite's: the icons are served where the links point. Astro
           // leaves Vite's base at '/' in dev and handles its own base in a middleware.
-          const { names, o } = await settingsFor('dev');
+          const { names, o } = await settingsFor("dev");
           if (!path.startsWith(o.base)) return next();
           name = path.slice(o.base.length);
           if (!names.includes(name)) return next();
-          files = await setFor('dev');
+          files = await setFor("dev");
         } catch (e) {
           sets.dev = null; // try again on the next request or change
           warnOnce(message(e));
@@ -234,10 +234,10 @@ export default function favseed(options = {}) {
           warnOnce(`favseed: ${publicPath(f)} exists and is not the file favseed builds; serving yours`);
           return next();
         }
-        res.setHeader('Content-Type', TYPES[name.split('.').pop()]);
-        res.setHeader('Content-Length', f.bytes.byteLength);
-        res.setHeader('Cache-Control', 'no-cache');
-        res.end(req.method === 'HEAD' ? undefined : Buffer.from(f.bytes));
+        res.setHeader("Content-Type", TYPES[name.split(".").pop()]);
+        res.setHeader("Content-Length", f.bytes.byteLength);
+        res.setHeader("Cache-Control", "no-cache");
+        res.end(req.method === "HEAD" ? undefined : Buffer.from(f.bytes));
       });
 
       // The mark and the config file can sit outside the module graph, and outside the root.
@@ -245,7 +245,7 @@ export default function favseed(options = {}) {
       const watch = async () => {
         let s = null;
         try {
-          s = await settingsFor('dev');
+          s = await settingsFor("dev");
         } catch {
           /* a bad option: watch the config files */
         }
@@ -266,15 +266,15 @@ export default function favseed(options = {}) {
         const env = server.environments.client;
         const mod = env.moduleGraph.getModuleById(RESOLVED);
         if (mod) env.moduleGraph.invalidateModule(mod);
-        server.ws.send({ type: 'full-reload' });
+        server.ws.send({ type: "full-reload" });
       };
-      for (const event of ['change', 'add', 'unlink']) server.watcher.on(event, onChange);
+      for (const event of ["change", "add", "unlink"]) server.watcher.on(event, onChange);
     },
 
     async buildStart() {
       if (!emitsHere(this.environment)) return;
       try {
-        built = await setFor('build');
+        built = await setFor("build");
       } catch (e) {
         sets.build = null;
         this.error(message(e));
@@ -295,15 +295,15 @@ export default function favseed(options = {}) {
 
     generateBundle() {
       if (!emitsHere(this.environment) || !built) return;
-      for (const f of built) this.emitFile({ type: 'asset', fileName: f.name, source: f.bytes });
+      for (const f of built) this.emitFile({ type: "asset", fileName: f.name, source: f.bytes });
     },
 
     transformIndexHtml: {
-      order: 'post',
+      order: "post",
       async handler(html, ctx) {
-        if (declaresIcon(html) || !html.includes('</head>')) return html;
-        const { links } = await settingsFor(ctx.server ? 'dev' : 'build');
-        return html.replace('</head>', `${links}</head>`);
+        if (declaresIcon(html) || !html.includes("</head>")) return html;
+        const { links } = await settingsFor(ctx.server ? "dev" : "build");
+        return html.replace("</head>", `${links}</head>`);
       },
     },
 
@@ -311,8 +311,8 @@ export default function favseed(options = {}) {
 
     async load(id) {
       if (id !== RESOLVED) return null;
-      const { names, links, o } = await settingsFor(this.environment?.mode === 'dev' ? 'dev' : 'build');
-      const files = names.map((name) => ({ name, href: `${o.base}${name}`, type: TYPES[name.split('.').pop()] }));
+      const { names, links, o } = await settingsFor(this.environment?.mode === "dev" ? "dev" : "build");
+      const files = names.map((name) => ({ name, href: `${o.base}${name}`, type: TYPES[name.split(".").pop()] }));
       return `export const links = ${JSON.stringify(links)};\nexport const files = ${JSON.stringify(files)};\n`;
     },
   };

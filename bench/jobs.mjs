@@ -10,13 +10,13 @@
 // never a pooled or reused buffer. So each job's `raw` is a distinct object, and the `find` below
 // never matches the wrong job. `engine.render` is only called from that raster loop: the safe-zone
 // search (placement) measures with `engine.renderRgba` instead, which this wrapper leaves alone.
-import { readFileSync } from 'node:fs';
-import { basename } from 'node:path';
-import { loadEngine, optimiseSvg } from '../bin/favseed.mjs';
-import { normaliseOptions } from '../lib/config.mjs';
-import { APPLE_SIZE, ICO_SIZE } from '../lib/core.mjs';
-import { buildSet } from '../lib/pipeline.mjs';
-import { reference } from '../test/lib/accuracy.mjs';
+import { readFileSync } from "node:fs";
+import { basename } from "node:path";
+import { loadEngine, optimiseSvg } from "../bin/favseed.mjs";
+import { normaliseOptions } from "../lib/config.mjs";
+import { APPLE_SIZE, ICO_SIZE } from "../lib/core.mjs";
+import { buildSet } from "../lib/pipeline.mjs";
+import { reference } from "../test/lib/accuracy.mjs";
 
 /**
  * `name` is what a build failure's FavseedError message names (lib/core.mjs's "unresolved
@@ -47,20 +47,20 @@ export const captureJobs = async (path, { name = basename(path) } = {}) => {
   };
   let set;
   try {
-    const options = normaliseOptions({ input: path, manifest: false, effort: 'fast' });
-    set = await buildSet(readFileSync(path, 'utf8'), options, { engine: wrapped, optimiseSvg, name });
+    const options = normaliseOptions({ input: path, manifest: false, effort: "fast" });
+    set = await buildSet(readFileSync(path, "utf8"), options, { engine: wrapped, optimiseSvg, name });
   } catch (error) {
     // buildSet's own errors already say `name` (it was passed the override above), but
     // readFileSync's ENOENT (and any other fs error) fires before buildSet ever runs, and
     // embeds the real `path` Node was asked to open. Scrub both the full path and its bare
     // basename — never trust the caller's error message to already be safe.
-    const message = String(error?.message ?? error).split('\n')[0];
+    const message = String(error?.message ?? error).split("\n")[0];
     return { ok: false, error: message.split(path).join(name).split(basename(path)).join(name) };
   }
   for (const job of jobs) {
-    job.kind = job.bg === null && job.px === ICO_SIZE ? 'ico' : job.px === APPLE_SIZE ? 'apple' : 'icon';
+    job.kind = job.bg === null && job.px === ICO_SIZE ? "ico" : job.px === APPLE_SIZE ? "apple" : "icon";
     job.reference =
-      job.kind === 'ico'
+      job.kind === "ico"
         ? reference({ source: path, px: job.px, bg: null, vars: {}, fitted: false })
         : reference({ source: path, px: job.px, bg: job.bg, vars: {}, fitted: true });
     // Created eagerly, for every job, before any caller awaits it: without a handler attached

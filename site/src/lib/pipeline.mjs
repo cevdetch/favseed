@@ -1,10 +1,10 @@
 // A small page-side adapter. All SVG/raster/compression/archive work lives in the worker.
-import { normaliseOptions } from '../../../lib/config.mjs';
-import { createWorkerClient } from './worker-client.mjs';
-import { checkCapabilities } from './capabilities.mjs';
+import { normaliseOptions } from "../../../lib/config.mjs";
+import { createWorkerClient } from "./worker-client.mjs";
+import { checkCapabilities } from "./capabilities.mjs";
 
 const client = createWorkerClient({
-  createWorker: () => new Worker(new URL('./engine-worker.mjs', import.meta.url), { type: 'module' }),
+  createWorker: () => new Worker(new URL("./engine-worker.mjs", import.meta.url), { type: "module" }),
   checkCapabilities,
 });
 
@@ -20,6 +20,6 @@ const withArchive = ({ archiveBytes, ...result }) => ({ ...result, archive: () =
  */
 export async function buildInBrowser(source, options = {}, { onEarly, ...controls } = {}) {
   const normalized = normaliseOptions({ ...options, manifest: options.manifest ?? true });
-  const early = typeof onEarly === 'function' ? (set) => onEarly(withArchive(set)) : undefined;
+  const early = typeof onEarly === "function" ? (set) => onEarly(withArchive(set)) : undefined;
   return withArchive(await client.build(source, normalized, { ...controls, onEarly: early }));
 }

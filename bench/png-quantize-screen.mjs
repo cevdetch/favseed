@@ -1,30 +1,30 @@
 // Explore palette/speed choices; never relax production's accuracy policy from these results alone.
 // node bench/png-quantize-screen.mjs /fresh/results
-import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import * as image from '@napi-rs/image';
-import { engineVersions, loadEngine, optimiseSvg } from '../bin/favseed.mjs';
-import { normaliseOptions } from '../lib/config.mjs';
-import { ICO_SIZE } from '../lib/core.mjs';
-import { buildSet } from '../lib/pipeline.mjs';
-import { decode } from '../test/lib/png.mjs';
-import { reference, score } from '../test/lib/accuracy.mjs';
-import { benchmarkPath } from './path.mjs';
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as image from "@napi-rs/image";
+import { engineVersions, loadEngine, optimiseSvg } from "../bin/favseed.mjs";
+import { normaliseOptions } from "../lib/config.mjs";
+import { ICO_SIZE } from "../lib/core.mjs";
+import { buildSet } from "../lib/pipeline.mjs";
+import { decode } from "../test/lib/png.mjs";
+import { reference, score } from "../test/lib/accuracy.mjs";
+import { benchmarkPath } from "./path.mjs";
 
-assert.ok(process.argv[2], 'Pass a fresh result directory');
+assert.ok(process.argv[2], "Pass a fresh result directory");
 const out = benchmarkPath(process.argv[2]);
 mkdirSync(out, { recursive: true });
 assert.ok(!readdirSync(out).length);
 const engine = await loadEngine(),
   samples = [];
-const marks = ['general', 'flat', 'second', 'mask', 'heavy', 'animated', 'tiles', 'wide', 'gradient', 'smil', 'dark'];
-const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const marks = ["general", "flat", "second", "mask", "heavy", "animated", "tiles", "wide", "gradient", "smil", "dark"];
+const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 for (const mark of marks) {
-  const source = readFileSync(new URL(`../test/fixtures/${mark}.svg`, import.meta.url), 'utf8');
-  await buildSet(source, normaliseOptions({ effort: 'fast' }), {
+  const source = readFileSync(new URL(`../test/fixtures/${mark}.svg`, import.meta.url), "utf8");
+  await buildSet(source, normaliseOptions({ effort: "fast" }), {
     optimiseSvg,
     engine: {
       ...engine,
@@ -48,17 +48,17 @@ const choices = [
     name: `c${colors}-s1`,
     options: { colors, speed: 1, minQuality: 0, maxQuality: 100 },
   })),
-  { name: 'quality99-merge', options: { speed: 1, minQuality: 95, maxQuality: 99, mergeDown: true } },
+  { name: "quality99-merge", options: { speed: 1, minQuality: 95, maxQuality: 99, mergeDown: true } },
 ];
 for (const { name } of choices) mkdirSync(join(out, name));
-mkdirSync(join(out, 'inputs'));
+mkdirSync(join(out, "inputs"));
 const rows = [];
 for (const sample of samples) {
-  writeFileSync(join(out, 'inputs', `${sample.id}.png`), sample.raw);
+  writeFileSync(join(out, "inputs", `${sample.id}.png`), sample.raw);
   const ref = await reference({
     source: fileURLToPath(new URL(`../test/fixtures/${sample.mark}.svg`, import.meta.url)),
     px: sample.px,
-    bg: sample.px === ICO_SIZE ? null : '#000000',
+    bg: sample.px === ICO_SIZE ? null : "#000000",
     vars: {},
     fitted: sample.px !== ICO_SIZE,
   });
@@ -73,7 +73,7 @@ for (const sample of samples) {
         pixels = decode(png);
       const sourceAccuracy = score(pixels, ref),
         rawAccuracy = score(pixels, rawPixels);
-      const baseline = rows.find((r) => r.id === sample.id && r.name === 'c256-s1');
+      const baseline = rows.find((r) => r.id === sample.id && r.name === "c256-s1");
       const row = {
         id: sample.id,
         name,
@@ -96,14 +96,14 @@ for (const sample of samples) {
       rows.push({ id: sample.id, name, error: String(error) });
     }
   }
-  writeFileSync(join(out, 'rows.json'), JSON.stringify(rows, null, 2) + '\n');
+  writeFileSync(join(out, "rows.json"), JSON.stringify(rows, null, 2) + "\n");
   console.log(sample.id);
 }
 const summaries = choices.map(({ name, options }) => {
   const selected = rows.filter((r) => r.name === name),
     good = selected.filter((r) => !r.error);
   const nonIco = good.filter((r) => r.px !== ICO_SIZE),
-    nonGradient = nonIco.filter((r) => r.mark !== 'gradient');
+    nonGradient = nonIco.filter((r) => r.mark !== "gradient");
   return {
     name,
     options,
@@ -117,16 +117,16 @@ const summaries = choices.map(({ name, options }) => {
   };
 });
 writeFileSync(
-  join(out, 'summary.json'),
+  join(out, "summary.json"),
   JSON.stringify(
     {
       engine: engineVersions(),
-      note: 'Palette exploration; times cover quantization only, not lossless candidate/placement/finish. Single screening run, not controlled performance claims. SourceNoWorse requires both source error percentage and RMSE no higher than c256/speed1 baseline per file. Do not conceal existing gradient/ICO exceptions.',
+      note: "Palette exploration; times cover quantization only, not lossless candidate/placement/finish. Single screening run, not controlled performance claims. SourceNoWorse requires both source error percentage and RMSE no higher than c256/speed1 baseline per file. Do not conceal existing gradient/ICO exceptions.",
       summaries,
       rows,
     },
     null,
     2,
-  ) + '\n',
+  ) + "\n",
 );
 console.log(JSON.stringify(summaries));

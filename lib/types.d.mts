@@ -6,7 +6,7 @@ export type SvgVariables = Record<string, string | number> | Map<string, string 
  * Zopfli. `'default'`: a binary search for the smallest encode that passes the accuracy bar,
  * then Zopfli at 15 iterations. `'max'`: every candidate, then Zopfli at 120 iterations.
  */
-export type Effort = 'fast' | 'default' | 'max';
+export type Effort = "fast" | "default" | "max";
 
 /** Image options shared by Node, Vite and Astro. Ranges are checked at runtime. */
 export interface ImageOptions {
@@ -19,7 +19,7 @@ export interface ImageOptions {
   /** Ground of the padded icons. `null` (or `'none'`) keeps every PNG transparent: `icon-<size>.png` is then unpadded and declared `"any"` only, and `apple-touch-icon.png` still sits in the safe zone. Default: `'#000000'`. */
   bg?: string | null;
   /** Margin of each padded icon, as a percentage per side. Default: `'auto'`, measured per mark. */
-  padding?: number | 'auto';
+  padding?: number | "auto";
   /** CSS custom properties, with or without the leading `--`. */
   vars?: SvgVariables;
   /** `false` explicitly removes animation from icon.svg. Default: preserve it. */

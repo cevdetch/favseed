@@ -1,8 +1,8 @@
 // Pure helpers for bench/compare/run.mjs, kept free of the competitors and of favseed itself so
 // test/bench-compare.test.mjs can check them without installing anything.
-import { createHash } from 'node:crypto';
+import { createHash } from "node:crypto";
 
-const sha256 = (data) => createHash('sha256').update(data).digest('hex');
+const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 
 /**
  * One SHA-256 for a whole set: over the sorted `name:sha256(bytes)` lines of every file. Sorted,
@@ -15,7 +15,7 @@ export const setDigest = (files) =>
     files
       .map(({ name, bytes }) => `${name}:${sha256(bytes)}`)
       .toSorted()
-      .join('\n'),
+      .join("\n"),
   );
 
 /**
@@ -25,7 +25,7 @@ export const setDigest = (files) =>
  */
 export const classify = (name) => {
   const ext = /\.([^./]+)$/.exec(name)?.[1]?.toLowerCase();
-  return ext === 'png' || ext === 'ico' ? 'raster' : ext === 'svg' ? 'svg' : 'other';
+  return ext === "png" || ext === "ico" ? "raster" : ext === "svg" ? "svg" : "other";
 };
 
 /**
@@ -34,10 +34,10 @@ export const classify = (name) => {
  * error buffer is shared, and at times cut short), and a build that writes no bytes cannot write
  * different ones.
  */
-export const outcomeKey = (result) => (result.error ? 'error' : result.digest);
+export const outcomeKey = (result) => (result.error ? "error" : result.digest);
 
 export const median = (values) => {
-  if (!values.length) throw new Error('median of an empty list');
+  if (!values.length) throw new Error("median of an empty list");
   const sorted = values.toSorted((a, b) => a - b),
     mid = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
@@ -191,7 +191,7 @@ export const speedAgainst = (results, a, b) => {
   return {
     mean,
     ...headToHead(common, a, b),
-    flips: ['fixtures', 'open']
+    flips: ["fixtures", "open"]
       .map((group) => ({ group, a: perInput(summary[group], a), b: perInput(summary[group], b) }))
       .filter((flip) => Math.sign(flip.a - flip.b) !== Math.sign(mean[0] - mean[1])),
   };
@@ -218,7 +218,7 @@ export const likePassesOnCommon = (results, id, ref, sizes = [192, 512]) => {
  */
 export const startupImages = (fileNames) => {
   const sides = fileNames
-    .filter((name) => name.startsWith('apple-touch-startup-image'))
+    .filter((name) => name.startsWith("apple-touch-startup-image"))
     .map((name) => /(\d+)x(\d+)/.exec(name))
     .filter(Boolean)
     .map(([, w, h]) => Math.max(Number(w), Number(h)));
@@ -240,8 +240,8 @@ export const favseedMisses = (rows, accuracyPct) => {
   return {
     scored: scored.length,
     missed: missed.length,
-    fixtures: missed.filter((like) => like.corpus === 'fixtures').length,
-    open: missed.filter((like) => like.corpus === 'open').length,
+    fixtures: missed.filter((like) => like.corpus === "fixtures").length,
+    open: missed.filter((like) => like.corpus === "open").length,
     edgeOnly: missed.filter((like) => like.resvg.pct <= accuracyPct).length,
     kept: missed.filter((like) => !like.self.pass && like.self.quality === 80).length,
     agree: scored.filter((like) => like.self.pass === like.resvg.pass).length,
@@ -273,8 +273,8 @@ export const formatResults = (results) => {
   return (
     JSON.stringify({ ...head, inputs: [] }, null, 2).replace(
       '"inputs": []',
-      `"inputs": [\n${inputs.map((row) => `    ${JSON.stringify(row)}`).join(',\n')}\n  ]`,
-    ) + '\n'
+      `"inputs": [\n${inputs.map((row) => `    ${JSON.stringify(row)}`).join(",\n")}\n  ]`,
+    ) + "\n"
   );
 };
 
@@ -292,14 +292,14 @@ const fileRange = (rows, id) => {
  * names the render the renderer agreement uses: favseed's sharp reference (`tools[].sharpReference`).
  */
 export const scopeOf = (sharp) =>
-  'Top-level totals per tool (files, rasterBytes, svgBytes, otherBytes, totalMs, repsTotalMs) cover ' +
-  '`common.inputs`, the inputs every tool built. `own` covers the inputs each tool itself built and ' +
-  'is not comparable across tools. coldMs is the warm-up set, the same mark for every tool. ' +
-  'like.bytes covers `likeCommon.inputs`, the inputs every tool built a like-for-like pair for. ' +
+  "Top-level totals per tool (files, rasterBytes, svgBytes, otherBytes, totalMs, repsTotalMs) cover " +
+  "`common.inputs`, the inputs every tool built. `own` covers the inputs each tool itself built and " +
+  "is not comparable across tools. coldMs is the warm-up set, the same mark for every tool. " +
+  "like.bytes covers `likeCommon.inputs`, the inputs every tool built a like-for-like pair for. " +
   "Pass counts use each reference's own `scored` set: the inputs where that reference exists and " +
-  'the tool built both sizes; a pass means both sizes pass. renderers counts the inputs where the ' +
+  "the tool built both sizes; a pass means both sizes pass. renderers counts the inputs where the " +
   `resvg and ${sharp} references themselves agree within the bar, and passedBoth the pairs that pass ` +
-  'against both references on the inputs where they do not.';
+  "against both references on the inputs where they do not.";
 
 /**
  * One corpus group, summarised for every tool. The headline totals (bytes, time, like-for-like
@@ -323,9 +323,9 @@ export const groupSummary = (rows, runs, ids, sizes, sharp = "favseed's sharp") 
       failed: rows.filter((row) => row.tools[id].error).map((row) => row.name),
       likeFailed: rows.filter((row) => !likeBuilt(row.tools[id], sizes)).map((row) => row.name),
       files: fileRange(common, id),
-      rasterBytes: sumOf(common, id, 'rasterBytes'),
-      svgBytes: sumOf(common, id, 'svgBytes'),
-      otherBytes: sumOf(common, id, 'otherBytes'),
+      rasterBytes: sumOf(common, id, "rasterBytes"),
+      svgBytes: sumOf(common, id, "svgBytes"),
+      otherBytes: sumOf(common, id, "otherBytes"),
       totalMs: round(commonTiming.totalMs),
       repsTotalMs: commonTiming.repsTotalMs.map(round),
       coldMs: round(commonTiming.coldMs),
@@ -333,18 +333,18 @@ export const groupSummary = (rows, runs, ids, sizes, sharp = "favseed's sharp") 
       own: {
         inputs: built.length,
         files: fileRange(built, id),
-        rasterBytes: sumOf(built, id, 'rasterBytes'),
-        svgBytes: sumOf(built, id, 'svgBytes'),
-        otherBytes: sumOf(built, id, 'otherBytes'),
+        rasterBytes: sumOf(built, id, "rasterBytes"),
+        svgBytes: sumOf(built, id, "svgBytes"),
+        otherBytes: sumOf(built, id, "otherBytes"),
         totalMs: round(timing(runs[id], new Set(built.map((row) => row.name))).totalMs),
       },
       like: {
         bytes: Object.fromEntries(
           sizes.map((px) => [px, likeCommon.reduce((total, row) => total + row.tools[id].like[px].bytes, 0)]),
         ),
-        resvg: passCounts(rows, id, sizes, 'resvg'),
-        sharp: passCounts(rows, id, sizes, 'sharp'),
-        withoutVar: { resvg: passCounts(plain, id, sizes, 'resvg'), sharp: passCounts(plain, id, sizes, 'sharp') },
+        resvg: passCounts(rows, id, sizes, "resvg"),
+        sharp: passCounts(rows, id, sizes, "sharp"),
+        withoutVar: { resvg: passCounts(plain, id, sizes, "resvg"), sharp: passCounts(plain, id, sizes, "sharp") },
       },
     };
   }

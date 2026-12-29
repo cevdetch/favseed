@@ -27,7 +27,7 @@ function toLuma(rgb) {
 }
 
 const assertSameSize = (a, b) => {
-  if (a.width !== b.width || a.height !== b.height) throw new Error('metrics: size mismatch');
+  if (a.width !== b.width || a.height !== b.height) throw new Error("metrics: size mismatch");
 };
 
 /** Root mean square error over RGB of the composites, the worse (higher) of the two grounds. */

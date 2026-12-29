@@ -5,18 +5,18 @@
 //
 // What this misses: anything the integration does around favilib (its <head> middleware, the
 // Vite plugin that serves and emits the files). Neither changes a byte of the files.
-import { importDep, packageJson, pinned } from '../deps.mjs';
+import { importDep, packageJson, pinned } from "../deps.mjs";
 
-const pkg = pinned('astro-favicons', '3.1.8');
+const pkg = pinned("astro-favicons", "3.1.8");
 // favilib as astro-favicons resolves it (its dependency is ^1.0.5), not some other copy.
-pinned('favilib', '1.0.5', pkg.path);
-const { default: favilib } = await importDep('favilib', pkg.path);
+pinned("favilib", "1.0.5", pkg.path);
+const { default: favilib } = await importDep("favilib", pkg.path);
 
-export const id = 'astro-favicons';
+export const id = "astro-favicons";
 export const label = `astro-favicons ${pkg.version}`;
-const favilibPkg = packageJson('favilib', pkg.path);
+const favilibPkg = packageJson("favilib", pkg.path);
 export const engine = `favilib ${favilibPkg.version}`;
-export const versions = { 'astro-favicons': pkg.version, favilib: favilibPkg.version };
+export const versions = { "astro-favicons": pkg.version, favilib: favilibPkg.version };
 // favilib's own sharp copy (0.33.5, nested under it): its reference uses the same librsvg build.
 export const sharpFrom = favilibPkg.path;
 
@@ -29,17 +29,17 @@ const defaults = {
   short_name: null,
   icons: {
     android: [
-      'android-chrome-192x192.png',
+      "android-chrome-192x192.png",
       {
-        name: 'android-chrome-512x512.png',
+        name: "android-chrome-512x512.png",
         sizes: [{ width: 512, height: 512 }],
-        purpose: 'maskable',
+        purpose: "maskable",
         transparent: true,
         rotate: false,
         offset: 13,
       },
     ],
-    appleIcon: ['apple-touch-icon.png', 'apple-touch-icon-precomposed.png', 'safari-pinned-tab.svg'],
+    appleIcon: ["apple-touch-icon.png", "apple-touch-icon-precomposed.png", "safari-pinned-tab.svg"],
     appleStartup: false,
     favicons: true,
     windows: true,
@@ -63,7 +63,7 @@ const run = async (svgPath, options) => {
   return responses.flatMap((response) => [...response.images, ...response.files]);
 };
 
-const bytes = (contents) => new Uint8Array(typeof contents === 'string' ? Buffer.from(contents) : contents);
+const bytes = (contents) => new Uint8Array(typeof contents === "string" ? Buffer.from(contents) : contents);
 
 export async function wholeSet(svgPath) {
   // src/index.ts lines 27 and 40: `{ ...defaults, ...options }`, then withCapo from Astro's
@@ -79,7 +79,7 @@ export async function likeForLike(svgPath) {
     ...defaults,
     // Every platform named, the rest off: favilib turns on any platform its options leave out.
     icons: {
-      android: ['android-chrome-192x192.png', 'android-chrome-512x512.png'],
+      android: ["android-chrome-192x192.png", "android-chrome-512x512.png"],
       appleIcon: false,
       appleStartup: false,
       favicons: false,
@@ -88,5 +88,5 @@ export async function likeForLike(svgPath) {
     },
   });
   const pick = (name) => bytes(files.find((file) => file.name === name).contents);
-  return { 192: pick('android-chrome-192x192.png'), 512: pick('android-chrome-512x512.png') };
+  return { 192: pick("android-chrome-192x192.png"), 512: pick("android-chrome-512x512.png") };
 }

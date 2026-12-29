@@ -57,7 +57,7 @@ jobs:
       # Installs the packed tarball as an external consumer: static, dev and Node SSR.
       - run: bun run test:astro
         env:
-          ASTRO_TELEMETRY_DISABLED: '1'
+          ASTRO_TELEMETRY_DISABLED: "1"
       - run: bun test/hashes.mjs --check
 
   windows:

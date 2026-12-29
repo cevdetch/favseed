@@ -6,25 +6,25 @@
 // To revisit: that failure is silent, so find a source of dates that cannot vanish this way
 // (a date field in each page's front matter, as the other cevdet.ch sites use, or a build that
 // fails on a shallow clone) before the dates matter.
-import { execFileSync } from 'node:child_process';
+import { execFileSync } from "node:child_process";
 
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
 
-if (process.env.CF_PAGES === '1') {
+if (process.env.CF_PAGES === "1") {
   let shallow = false;
   try {
-    shallow = git('rev-parse', '--is-shallow-repository') === 'true';
+    shallow = git("rev-parse", "--is-shallow-repository") === "true";
   } catch {
     // Not a git checkout: there is no history to fetch.
   }
   if (!shallow) {
-    console.log('unshallow: not a shallow git clone, nothing to fetch');
+    console.log("unshallow: not a shallow git clone, nothing to fetch");
   } else {
     try {
-      git('fetch', '--unshallow', '--quiet');
-      console.log('unshallow: fetched the full git history, so pages carry their dates');
+      git("fetch", "--unshallow", "--quiet");
+      console.log("unshallow: fetched the full git history, so pages carry their dates");
     } catch {
-      console.log('unshallow: could not fetch the full git history, so pages carry no dates');
+      console.log("unshallow: could not fetch the full git history, so pages carry no dates");
     }
   }
 }

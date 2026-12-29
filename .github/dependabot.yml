@@ -13,8 +13,8 @@ updates:
     # and verified against, so the threaded and compatibility engines share one runtime. They
     # move with a rebuild, not with an independent bump.
     ignore:
-      - dependency-name: '@emnapi/*'
-      - dependency-name: '@napi-rs/wasm-runtime'
+      - dependency-name: "@emnapi/*"
+      - dependency-name: "@napi-rs/wasm-runtime"
 
   - package-ecosystem: github-actions
     directories:

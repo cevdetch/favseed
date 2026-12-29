@@ -10,7 +10,7 @@ const ERRORS = { RangeError, TypeError };
 export const createZopfliPool = ({
   loadWasm,
   size = 2,
-  spawn = () => new Worker(new URL('./zopfli-worker.mjs', import.meta.url), { type: 'module' }),
+  spawn = () => new Worker(new URL("./zopfli-worker.mjs", import.meta.url), { type: "module" }),
 } = {}) => {
   const idle = [],
     queue = [],
@@ -23,8 +23,8 @@ export const createZopfliPool = ({
     Promise.resolve()
       .then(loadWasm)
       .then(
-        (bytes) => worker.postMessage({ type: 'wasm', bytes }),
-        (error) => worker.postMessage({ type: 'wasm', error: error?.message ?? String(error) }),
+        (bytes) => worker.postMessage({ type: "wasm", bytes }),
+        (error) => worker.postMessage({ type: "wasm", error: error?.message ?? String(error) }),
       );
     worker.onmessage = ({ data: { result, error } }) => {
       const call = worker.current;
@@ -40,7 +40,7 @@ export const createZopfliPool = ({
       all.delete(worker);
       const at = idle.indexOf(worker);
       if (at >= 0) idle.splice(at, 1);
-      worker.current?.reject(new Error(`Zopfli worker failed: ${event.message ?? 'unknown error'}`));
+      worker.current?.reject(new Error(`Zopfli worker failed: ${event.message ?? "unknown error"}`));
       worker.current = null;
       worker.terminate();
       if (queue.length) run(start(), queue.shift());

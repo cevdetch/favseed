@@ -1,5 +1,5 @@
 // Shared options do not require the optional Astro peer.
-import type { ImageOptions } from '../lib/types.mjs';
+import type { ImageOptions } from "../lib/types.mjs";
 
 export interface FavseedOptions extends ImageOptions {
   /** The mark, relative to the project root. Default: `src/logo.svg`. */
@@ -10,5 +10,5 @@ export interface FavseedOptions extends ImageOptions {
    * `'component'` leaves it to `favseed/astro/Head.astro`. `false` logs the
    * block for you to paste.
    */
-  head?: true | 'inject' | 'component' | false;
+  head?: true | "inject" | "component" | false;
 }

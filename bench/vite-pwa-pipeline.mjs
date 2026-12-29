@@ -1,34 +1,34 @@
 // Real generator and Vite build measurements. Run each section sequentially on an idle CPU.
 // node bench/vite-pwa-pipeline.mjs /isolated/deps /fresh/results generator|plugin [marks] [comma-separated arms]
-import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { cpus } from 'node:os';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { decode } from '../test/lib/png.mjs';
-import { benchmarkPath } from './path.mjs';
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { cpus } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { decode } from "../test/lib/png.mjs";
+import { benchmarkPath } from "./path.mjs";
 
-assert.ok(process.argv[2] && process.argv[3], 'Pass isolated dependencies and fresh result directory');
+assert.ok(process.argv[2] && process.argv[3], "Pass isolated dependencies and fresh result directory");
 const dependencyDirectory = benchmarkPath(process.argv[2]);
 const out = benchmarkPath(process.argv[3]),
-  section = process.argv[4] ?? 'generator';
-const deps = createRequire(join(dependencyDirectory, 'package.json'));
-assert.ok(['generator', 'plugin'].includes(section));
-const selectedArms = process.argv[6]?.split(',');
+  section = process.argv[4] ?? "generator";
+const deps = createRequire(join(dependencyDirectory, "package.json"));
+assert.ok(["generator", "plugin"].includes(section));
+const selectedArms = process.argv[6]?.split(",");
 const selectArms = (available) => {
-  assert.ok(!selectedArms || selectedArms.every((arm) => available.includes(arm)), 'Unknown arm');
+  assert.ok(!selectedArms || selectedArms.every((arm) => available.includes(arm)), "Unknown arm");
   return selectedArms ?? available;
 };
 // Each favseed arm is one effort level: the default build, 'fast', and 'max' for the release
 // arm and the 5- and 0-iteration arms, which then override max's Zopfli iterations.
-const armEffort = (arm) => (arm === 'favseed-default' ? 'default' : arm === 'favseed-fast' ? 'fast' : 'max');
-const marks = (process.argv[5] ?? (section === 'generator' ? 'tiles,general,heavy,gradient' : 'general')).split(',');
-assert.ok(marks.every((m) => ['tiles', 'general', 'heavy', 'gradient'].includes(m)));
+const armEffort = (arm) => (arm === "favseed-default" ? "default" : arm === "favseed-fast" ? "fast" : "max");
+const marks = (process.argv[5] ?? (section === "generator" ? "tiles,general,heavy,gradient" : "general")).split(",");
+assert.ok(marks.every((m) => ["tiles", "general", "heavy", "gradient"].includes(m)));
 mkdirSync(out, { recursive: true });
-assert.ok(!readdirSync(out).length, 'Use a fresh result directory');
-const hash = (b) => createHash('sha256').update(b).digest('hex');
+assert.ok(!readdirSync(out).length, "Use a fresh result directory");
+const hash = (b) => createHash("sha256").update(b).digest("hex");
 const external = (name) => import(pathToFileURL(deps.resolve(name)));
 const importStart = performance.now();
 const [
@@ -40,38 +40,38 @@ const [
   { minimal2023Preset },
   { generateManifestIconsEntry },
 ] = await Promise.all([
-  import('../bin/favseed.mjs'),
-  import('../lib/pipeline.mjs'),
-  import('../lib/config.mjs'),
-  external('@vite-pwa/assets-generator/api/instructions'),
-  external('@vite-pwa/assets-generator/api/generate-assets'),
-  external('@vite-pwa/assets-generator/presets'),
-  external('@vite-pwa/assets-generator/api/generate-manifest-icons-entry'),
+  import("../bin/favseed.mjs"),
+  import("../lib/pipeline.mjs"),
+  import("../lib/config.mjs"),
+  external("@vite-pwa/assets-generator/api/instructions"),
+  external("@vite-pwa/assets-generator/api/generate-assets"),
+  external("@vite-pwa/assets-generator/presets"),
+  external("@vite-pwa/assets-generator/api/generate-manifest-icons-entry"),
 ]);
 const engine = await loadEngine();
 const importMs = performance.now() - importStart;
-assert.equal(deps('@vite-pwa/assets-generator/package.json').version, '2.0.0');
-assert.equal(deps('sharp').versions.sharp, '0.35.5');
+assert.equal(deps("@vite-pwa/assets-generator/package.json").version, "2.0.0");
+assert.equal(deps("sharp").versions.sharp, "0.35.5");
 const metadata = {
   node: process.version,
   cpu: cpus()[0]?.model,
   cores: cpus().length,
   section,
-  favseedVersion: JSON.parse(readFileSync(new URL('../package.json', import.meta.url))).version,
+  favseedVersion: JSON.parse(readFileSync(new URL("../package.json", import.meta.url))).version,
   sourceSha256: Object.fromEntries(
-    ['lib/engine.mjs', 'lib/pipeline.mjs', 'lib/core.mjs', 'lib/config.mjs'].map((name) => [
+    ["lib/engine.mjs", "lib/pipeline.mjs", "lib/core.mjs", "lib/config.mjs"].map((name) => [
       name,
       hash(readFileSync(new URL(`../${name}`, import.meta.url))),
     ]),
   ),
   engine: engineVersions(),
-  assetsGenerator: '2.0.0',
-  sharp: deps('sharp').versions,
+  assetsGenerator: "2.0.0",
+  sharp: deps("sharp").versions,
   importMs,
   repetitions: 3,
-  note: 'Full default presets differ in file counts, framing, backgrounds and SVG processing. Do not attribute their total byte differences to compression alone. Generator timings include source reads, instructions/buildSet, PNG/ICO writes and manifest serialization; exclude module imports and post-run validation. Plugin timings include the same minimal PWA service-worker setup in both arms; cache state is explicit.',
+  note: "Full default presets differ in file counts, framing, backgrounds and SVG processing. Do not attribute their total byte differences to compression alone. Generator timings include source reads, instructions/buildSet, PNG/ICO writes and manifest serialization; exclude module imports and post-run validation. Plugin timings include the same minimal PWA service-worker setup in both arms; cache state is explicit.",
 };
-writeFileSync(join(out, 'metadata.json'), JSON.stringify(metadata, null, 2) + '\n');
+writeFileSync(join(out, "metadata.json"), JSON.stringify(metadata, null, 2) + "\n");
 const presetFor = (quality) => ({
   ...structuredClone(minimal2023Preset),
   ...(quality ? { png: { quality, compressionLevel: 9 } } : {}),
@@ -83,10 +83,10 @@ const collect = (directory) =>
     .map((name) => {
       const bytes = readFileSync(join(directory, name));
       let dimensions;
-      if (name.endsWith('.png')) {
+      if (name.endsWith(".png")) {
         const decoded = decode(bytes);
         dimensions = { width: decoded.width, height: decoded.height, pixels: hash(decoded.data) };
-      } else if (name.endsWith('.ico')) {
+      } else if (name.endsWith(".ico")) {
         assert.equal(bytes.readUInt16LE(2), 1);
         const count = bytes.readUInt16LE(4);
         dimensions = { entries: count, width: bytes[6] || 256, height: bytes[7] || 256 };
@@ -103,7 +103,7 @@ const record = (row) => {
   row.rasterBytes = row.files.filter((f) => /\.(png|ico)$/.test(f.name)).reduce((n, f) => n + f.bytes, 0);
   row.iconBytes = row.files.reduce((n, f) => n + f.bytes, 0);
   rows.push(row);
-  writeFileSync(join(out, 'rows.json'), JSON.stringify(rows, null, 2) + '\n');
+  writeFileSync(join(out, "rows.json"), JSON.stringify(rows, null, 2) + "\n");
   console.log(
     JSON.stringify({
       section,
@@ -118,15 +118,15 @@ const record = (row) => {
   );
 };
 
-if (section === 'generator') {
+if (section === "generator") {
   const arms = selectArms([
-    'vite-default',
-    'vite-quality90',
-    'favseed-default',
-    'favseed-release',
-    'favseed-fast',
-    'favseed-5',
-    'favseed-0',
+    "vite-default",
+    "vite-quality90",
+    "favseed-default",
+    "favseed-release",
+    "favseed-fast",
+    "favseed-5",
+    "favseed-0",
   ]);
   // Initialize both render/encode paths with a small untimed image; full measurements retain placement work.
   await engine.encode(
@@ -141,11 +141,11 @@ if (section === 'generator') {
       Buffer.from(
         '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32"/></svg>',
       ),
-    imageName: 'logo.svg',
+    imageName: "logo.svg",
     preset: { transparent: { sizes: [32] }, maskable: { sizes: [] }, apple: { sizes: [] } },
     htmlLinks: {},
-    basePath: '/',
-    resolveSvgName: () => 'logo.svg',
+    basePath: "/",
+    resolveSvgName: () => "logo.svg",
   });
   await Object.values(tiny.transparent)[0].buffer();
   for (let rep = 0; rep < metadata.repetitions; rep++)
@@ -158,118 +158,118 @@ if (section === 'generator') {
         mkdirSync(directory, { recursive: true });
         const start = performance.now();
         const source = readFileSync(new URL(`../test/fixtures/${mark}.svg`, import.meta.url));
-        if (arm.startsWith('vite')) {
+        if (arm.startsWith("vite")) {
           const plan = await instructions({
             imageResolver: () => source,
-            imageName: 'logo.svg',
-            preset: presetFor(arm === 'vite-quality90' ? 90 : undefined),
+            imageName: "logo.svg",
+            preset: presetFor(arm === "vite-quality90" ? 90 : undefined),
             htmlLinks: {},
-            basePath: '/',
-            resolveSvgName: () => 'logo.svg',
+            basePath: "/",
+            resolveSvgName: () => "logo.svg",
           });
           await generateAssets(plan, true, directory);
-          writeFileSync(join(directory, 'logo.svg'), source);
+          writeFileSync(join(directory, "logo.svg"), source);
           writeFileSync(
-            join(directory, 'site.webmanifest'),
-            JSON.stringify(generateManifestIconsEntry('object', plan)),
+            join(directory, "site.webmanifest"),
+            JSON.stringify(generateManifestIconsEntry("object", plan)),
           );
         } else {
           const options = normaliseOptions({ effort: armEffort(arm), manifest: true });
-          if (arm === 'favseed-5' || arm === 'favseed-0') options.iterations = Number(arm.slice(8));
+          if (arm === "favseed-5" || arm === "favseed-0") options.iterations = Number(arm.slice(8));
           const result = await buildSet(source.toString(), options, { engine, optimiseSvg });
           for (const file of result.files) writeFileSync(join(directory, file.name), file.bytes);
         }
         const ms = performance.now() - start;
-        record({ rep, mark, arm, cache: 'no-result-cache', ms, files: collect(directory) });
+        record({ rep, mark, arm, cache: "no-result-cache", ms, files: collect(directory) });
       }
     }
 } else {
   const [{ build }, { VitePWA }, { default: favseed, favseedIcons }] = await Promise.all([
-    external('vite'),
-    external('vite-plugin-pwa'),
-    import('../vite/index.mjs'),
+    external("vite"),
+    external("vite-plugin-pwa"),
+    import("../vite/index.mjs"),
   ]);
-  metadata.vite = deps('vite/package.json').version;
-  metadata.vitePwa = deps('vite-plugin-pwa/package.json').version;
+  metadata.vite = deps("vite/package.json").version;
+  metadata.vitePwa = deps("vite-plugin-pwa/package.json").version;
   // Initialize common Workbox/Vite machinery before measuring empty icon caches.
-  const warmRoot = join(out, 'warmup');
+  const warmRoot = join(out, "warmup");
   mkdirSync(warmRoot);
   writeFileSync(
-    join(warmRoot, 'index.html'),
-    '<!doctype html><html><head><title>Warmup</title></head><body></body></html>',
+    join(warmRoot, "index.html"),
+    "<!doctype html><html><head><title>Warmup</title></head><body></body></html>",
   );
   await build({
     configFile: false,
     root: warmRoot,
-    logLevel: 'silent',
+    logLevel: "silent",
     plugins: VitePWA({
       injectRegister: null,
-      manifest: { name: 'Warmup', short_name: 'Warmup', icons: [] },
-      workbox: { globPatterns: [], globIgnores: ['**/*'] },
+      manifest: { name: "Warmup", short_name: "Warmup", icons: [] },
+      workbox: { globPatterns: [], globIgnores: ["**/*"] },
     }),
-    build: { outDir: 'dist', minify: false },
+    build: { outDir: "dist", minify: false },
   });
-  const arms = selectArms(['vite-default', 'vite-quality90', 'favseed-default', 'favseed-release', 'favseed-fast']);
+  const arms = selectArms(["vite-default", "vite-quality90", "favseed-default", "favseed-release", "favseed-fast"]);
   for (let rep = 0; rep < 3; rep++)
     for (const mark of marks)
       for (const arm of rep % 2 ? arms.toReversed() : arms) {
-        const root = join(out, 'projects', mark, arm),
-          publicDir = join(root, 'public'),
-          src = join(root, 'src');
+        const root = join(out, "projects", mark, arm),
+          publicDir = join(root, "public"),
+          src = join(root, "src");
         mkdirSync(publicDir, { recursive: true });
         mkdirSync(src, { recursive: true });
         const source = readFileSync(new URL(`../test/fixtures/${mark}.svg`, import.meta.url));
         writeFileSync(
-          join(root, 'index.html'),
-          '<!doctype html><html><head><title>Icon benchmark</title></head><body>Icon benchmark</body></html>',
+          join(root, "index.html"),
+          "<!doctype html><html><head><title>Icon benchmark</title></head><body>Icon benchmark</body></html>",
         );
-        writeFileSync(join(src, 'logo.svg'), source);
-        const isFavseed = arm.startsWith('favseed');
-        if (!isFavseed) writeFileSync(join(publicDir, 'logo.svg'), source);
+        writeFileSync(join(src, "logo.svg"), source);
+        const isFavseed = arm.startsWith("favseed");
+        if (!isFavseed) writeFileSync(join(publicDir, "logo.svg"), source);
         // A config file is how vite-plugin-pwa accepts a custom quality preset.
-        const config = join(root, 'pwa-assets.config.mjs');
+        const config = join(root, "pwa-assets.config.mjs");
         writeFileSync(
           config,
-          `export default ${JSON.stringify({ images: ['public/logo.svg'], preset: presetFor(arm === 'vite-quality90' ? 90 : undefined) })};\n`,
+          `export default ${JSON.stringify({ images: ["public/logo.svg"], preset: presetFor(arm === "vite-quality90" ? 90 : undefined) })};\n`,
         );
         const plugins = [];
         if (isFavseed)
           plugins.push(
             favseed({
-              input: 'src/logo.svg',
-              bg: '#000000',
+              input: "src/logo.svg",
+              bg: "#000000",
               effort: armEffort(arm),
             }),
           );
         plugins.push(
           ...VitePWA({
             injectRegister: null,
-            manifest: { name: 'Icon benchmark', short_name: 'Icon benchmark', icons: isFavseed ? favseedIcons() : [] },
+            manifest: { name: "Icon benchmark", short_name: "Icon benchmark", icons: isFavseed ? favseedIcons() : [] },
             pwaAssets: isFavseed ? { disabled: true } : { config },
-            workbox: { globPatterns: [], globIgnores: ['**/*'] },
+            workbox: { globPatterns: [], globIgnores: ["**/*"] },
           }),
         );
         const start = performance.now();
         await build({
           configFile: false,
           root,
-          logLevel: 'silent',
+          logLevel: "silent",
           plugins,
-          build: { outDir: 'dist', emptyOutDir: true, minify: false },
+          build: { outDir: "dist", emptyOutDir: true, minify: false },
         });
         const ms = performance.now() - start;
         record({
           rep,
           mark,
           arm,
-          cache: rep ? 'unchanged-input' : 'empty-icon-cache',
+          cache: rep ? "unchanged-input" : "empty-icon-cache",
           persistentIconCache: isFavseed,
           ms,
-          files: collect(join(root, 'dist')),
+          files: collect(join(root, "dist")),
         });
       }
 }
-writeFileSync(join(out, 'metadata.json'), JSON.stringify(metadata, null, 2) + '\n');
+writeFileSync(join(out, "metadata.json"), JSON.stringify(metadata, null, 2) + "\n");
 const summaries = [...new Set(rows.map((r) => r.arm))].map((arm) => ({
   arm,
   byRepetition: Array.from({ length: metadata.repetitions }, (_, rep) => {
@@ -282,5 +282,5 @@ const summaries = [...new Set(rows.map((r) => r.arm))].map((arm) => ({
     };
   }),
 }));
-writeFileSync(join(out, 'summary.json'), JSON.stringify({ metadata, summaries }, null, 2) + '\n');
+writeFileSync(join(out, "summary.json"), JSON.stringify({ metadata, summaries }, null, 2) + "\n");
 console.log(JSON.stringify(summaries));
